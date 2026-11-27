@@ -1,4 +1,4 @@
-# Sistema de reconocimiento de pictogramas y generación de narrativas
+# RobotUPS: robot de apoyo terapéutico con pictogramas
 
 Aplicación gráfica para Raspberry Pi 5 que combina visión por computador y generación de lenguaje natural. El sistema guía al usuario por una selección de nombre, género, edad y estado de ánimo; captura imágenes de una cámara, detecta un pictograma con un modelo YOLOv8 en formato ONNX y consulta servicios externos para clasificarlo, generar una narrativa breve y producir audio. La narrativa y sus parámetros se almacenan en Firebase.
 
@@ -40,11 +40,11 @@ El usuario que ejecuta la aplicación debe tener acceso a la cámara. Normalment
 ### 2. Descargar el proyecto
 
 ```bash
-git clone URL_DEL_REPOSITORIO tesis-yolo-v8
-cd tesis-yolo-v8
+git clone https://github.com/JordyAndresssE/roboups.git robotups
+cd robotups
 ```
 
-Reemplace `URL_DEL_REPOSITORIO` por la dirección Git del repositorio.
+Esto descarga el proyecto en la carpeta `robotups`.
 
 ### 3. Crear el entorno virtual fuera del proyecto
 
@@ -53,7 +53,7 @@ La estructura esperada es la siguiente:
 ```text
 carpeta-de-trabajo/
 ├── env/
-└── tesis-yolo-v8/
+└── robotups/
 ```
 
 Desde la carpeta que contiene el proyecto, cree el entorno llamado `env`:
@@ -68,7 +68,7 @@ Actívelo e instale el archivo `requirements.txt`:
 ```bash
 source env/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r tesis-yolo-v8/requirements.txt
+python -m pip install -r robotups/requirements.txt
 ```
 
 `requirements.txt` es una lista de paquetes y versiones requeridas. El comando anterior hace que `pip` lea esa lista e instale las dependencias dentro del entorno virtual, sin modificar la instalación global de Python.
@@ -78,7 +78,7 @@ python -m pip install -r tesis-yolo-v8/requirements.txt
 Entre en el proyecto y cree `.env` a partir de la plantilla:
 
 ```bash
-cd tesis-yolo-v8
+cd robotups
 cp .env.example .env
 nano .env
 ```
@@ -101,7 +101,7 @@ Con el entorno creado fuera del proyecto:
 ```bash
 cd /ruta/a/carpeta-de-trabajo
 source env/bin/activate
-cd tesis-yolo-v8
+cd robotups
 python main.py
 ```
 
@@ -116,7 +116,7 @@ deactivate
 El archivo `script.sh` localiza el proyecto, activa automáticamente `../env/bin/activate` y ejecuta `python main.py`. Dé permiso de ejecución una sola vez:
 
 ```bash
-cd /ruta/a/carpeta-de-trabajo/tesis-yolo-v8
+cd /ruta/a/carpeta-de-trabajo/robotups
 chmod +x script.sh
 ./script.sh
 ```
@@ -129,21 +129,21 @@ Como la aplicación tiene interfaz gráfica, el servicio debe iniciarse cuando e
 
 ```bash
 mkdir -p ~/.config/systemd/user
-nano ~/.config/systemd/user/tesis-yolo-v8.service
+nano ~/.config/systemd/user/robotups.service
 ```
 
 Contenido del archivo:
 
 ```ini
 [Unit]
-Description=Sistema de reconocimiento de pictogramas YOLOv8
+Description=RobotUPS - reconocimiento de pictogramas
 After=graphical-session.target network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/pi/tesis-yolo-v8
-ExecStart=/home/pi/tesis-yolo-v8/script.sh
+WorkingDirectory=/home/pi/robotups
+ExecStart=/home/pi/robotups/script.sh
 Restart=on-failure
 RestartSec=5
 
@@ -155,20 +155,20 @@ Active y pruebe el servicio desde una terminal abierta en la sesión gráfica:
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable --now tesis-yolo-v8.service
-systemctl --user status tesis-yolo-v8.service
+systemctl --user enable --now robotups.service
+systemctl --user status robotups.service
 ```
 
 Para consultar los mensajes de la aplicación:
 
 ```bash
-journalctl --user -u tesis-yolo-v8.service -f
+journalctl --user -u robotups.service -f
 ```
 
 Para detener y desactivar el inicio automático:
 
 ```bash
-systemctl --user disable --now tesis-yolo-v8.service
+systemctl --user disable --now robotups.service
 ```
 
 Si la interfaz no aparece al arrancar, compruebe que Raspberry Pi OS inicia sesión en el escritorio automáticamente y que las rutas `WorkingDirectory` y `ExecStart` coinciden con la ubicación real.
@@ -201,7 +201,7 @@ El uso de OpenAI, Ultralytics y Firebase requiere Internet y puede generar costo
 ## Estructura del proyecto
 
 ```text
-tesis-yolo-v8/
+robotups/
 ├── main.py                 # Entrada de la aplicación y navegación entre vistas
 ├── script.sh               # Activación del entorno y arranque
 ├── requirements.txt        # Dependencias de Python
@@ -217,9 +217,9 @@ tesis-yolo-v8/
 
 Durante la ejecución se crean `target.jpg` y la carpeta `audio/`; ambos están excluidos de Git.
 
-## Autoría
+## Créditos
 
-Este proyecto fue creado por **Joan David Encarnacion Diaz**.
-
-- Correo: [david.diaz190799@gmail.com](mailto:david.diaz190799@gmail.com)
-- Sitio web: [www.mecdevs.com](https://www.mecdevs.com)
+RobotUPS parte del código base del proyecto de tesis
+[tesis-yolo-v8](https://github.com/MrRocklion/tesis-yolo-v8), creado por
+**Joan David Encarnacion Diaz** ([www.mecdevs.com](https://www.mecdevs.com)).
+Sobre esa base se amplía el proyecto: interfaz renovada, ojos expresivos del robot y optimización del rendimiento.

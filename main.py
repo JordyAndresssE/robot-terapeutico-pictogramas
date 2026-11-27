@@ -16,7 +16,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.controller = MainController()
-        self.setWindowTitle("Reconocimiento de Patrones - Joan David Encarnacion Diaz")
+        self.setWindowTitle("RobotUPS")
         self.setMinimumSize(800, 300)
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
@@ -53,8 +53,8 @@ class MainWindow(QMainWindow):
     def get_stylesheet(self):
          return """
         QWidget {
-            background-color: #ecf0f1;
-            font-family: 'Segoe UI', sans-serif;
+            background-color: #FFF6EC;
+            font-family: "Nunito", "Segoe UI", "Noto Sans", sans-serif;
             font-size: 14px;
         }
 
