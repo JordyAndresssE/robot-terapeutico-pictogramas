@@ -44,7 +44,7 @@ class RobotEyes(QWidget):
     def __init__(self, parent=None, background="#FFFFFF"):
         super().__init__(parent)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        self.setMinimumSize(320, 180)
+        self.setMinimumSize(200, 110)
         self._bg = QColor(background)
 
         self._emotion = "neutral"
