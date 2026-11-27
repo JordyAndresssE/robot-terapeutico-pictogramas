@@ -1,129 +1,257 @@
-from PySide6.QtWidgets import ( QWidget, QVBoxLayout,
-    QLabel
-)
-from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtCore import Qt, QTimer
-import cv2
+"""Pantalla de captura: muestra la cámara y detecta el pictograma con YOLOv8.
+
+Rendimiento (Raspberry Pi 5):
+- La cámara se lee en su propio hilo y siempre se muestra el cuadro más
+  reciente, así el video no se atrasa aunque YOLO tarde.
+- YOLO corre en otro hilo, unas pocas veces por segundo y sobre el último
+  cuadro disponible; la interfaz nunca se bloquea.
+- Cámara y detector solo funcionan mientras esta pantalla está visible.
+"""
 import os
+import sys
+import threading
 import time
+
+import cv2
+from PySide6.QtCore import Qt, QThread, QTimer, Signal
+from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtWidgets import QLabel, QSizePolicy, QVBoxLayout, QWidget
+
 from yolov8 import YOLOv8
-current_dir = os.path.dirname(os.path.abspath(__file__))  
-project_root = os.path.abspath(os.path.join(current_dir, "..")) 
-model_path = os.path.join(project_root, "models", f"best.onnx")
-class CaptureScreen(QWidget):
-    def __init__(self, stacked_widget,controller):
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "best.onnx")
+
+CAMERA_INDEX = 0
+CAMERA_SIZE = (640, 480)
+DETECTION_FPS = 4          # máximo de detecciones por segundo
+DETECTION_THREADS = 2      # núcleos para YOLO (la Pi 5 tiene 4)
+SCORE_THRESHOLD = 0.8      # confianza para empezar a contar
+HOLD_SECONDS = 3           # tiempo que el pictograma debe mantenerse
+LOST_GRACE = 0.7           # tolera perder la detección este tiempo
+TARGET_IMAGE = "target.jpg"
+
+
+class SharedFrame:
+    """Último cuadro de la cámara y últimas cajas detectadas (thread-safe)."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._frame = None
+        self._frame_id = 0
+        self._boxes = []
+
+    def put_frame(self, frame):
+        with self._lock:
+            self._frame = frame
+            self._frame_id += 1
+
+    def latest_frame(self):
+        with self._lock:
+            return self._frame, self._frame_id
+
+    def set_boxes(self, boxes):
+        with self._lock:
+            self._boxes = boxes
+
+    def boxes(self):
+        with self._lock:
+            return list(self._boxes)
+
+
+class CameraThread(QThread):
+    frameReady = Signal(QImage)
+    failed = Signal(str)
+
+    def __init__(self, shared: SharedFrame):
         super().__init__()
-        #parametros yolo
-        self.yolov8_detector = YOLOv8("models/best.onnx", conf_thres=0.5, iou_thres=0.5)
-        self.start=False
-        self.detection_duration = 3
-        self.score_threshold = 0.8
-        self.image_path = "target.jpg"
-        self.detection_timers = {}
-        self.cooldown = 5
-        self.controller = controller
-        self.stacked_widget = stacked_widget
-        self.cap = None
-        self.timer = QTimer()
-        self.layout = QVBoxLayout()
-        self.image_label = QLabel("Iniciando cámara...")
-        self.image_label.setAlignment(Qt.AlignCenter)
-        self.layout.addWidget(self.image_label,4)
-        self.setLayout(self.layout)
-        self.controller.yoloChanged.connect(self.yoloActivate)
-        self.iniciar_camara()
+        self.shared = shared
 
-        
-
-    def enable_yolo(self, event):
-        super().showEvent(event)
-        self.start = True
-        
-
-    def iniciar_camara(self):
-        self.cap = cv2.VideoCapture(0)
-        if not self.cap.isOpened():
-            self.image_label.setText("No se pudo acceder a la cámara.")
-            self.start = False
-            self.stacked_widget.setCurrentIndex(1)
+    def run(self):
+        if sys.platform.startswith("linux"):
+            cap = cv2.VideoCapture(CAMERA_INDEX, cv2.CAP_V4L2)
+        else:
+            cap = cv2.VideoCapture(CAMERA_INDEX)
+        if not cap.isOpened():
+            self.failed.emit("No se pudo acceder a la cámara.")
             return
 
-        self.timer.timeout.connect(self.mostrar_frame)
-        self.timer.start(30)
+        # MJPG a 640x480: la cámara USB entrega cuadros ya comprimidos y
+        # livianos; un búfer de 1 evita mostrar cuadros viejos.
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_SIZE[0])
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
+        cap.set(cv2.CAP_PROP_FPS, 30)
+        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
-    def on_object_identified(self):
-        self.start = False
-        self.stacked_widget.setCurrentIndex(6)
-    
+        errors = 0
+        try:
+            while not self.isInterruptionRequested():
+                ok, frame = cap.read()
+                if not ok:
+                    errors += 1
+                    if errors > 50:
+                        self.failed.emit("La cámara dejó de responder.")
+                        return
+                    self.msleep(20)
+                    continue
+                errors = 0
+                self.shared.put_frame(frame)
+
+                view = frame
+                boxes = self.shared.boxes()
+                if boxes:
+                    view = frame.copy()
+                    for box in boxes:
+                        draw_box(view, *box)
+
+                rgb = cv2.cvtColor(view, cv2.COLOR_BGR2RGB)
+                h, w = rgb.shape[:2]
+                image = QImage(rgb.data, w, h, 3 * w, QImage.Format_RGB888).copy()
+                self.frameReady.emit(image)
+        finally:
+            cap.release()
 
 
-    def mostrar_frame(self):
-        ret, frame = self.cap.read()
-        if ret:
-            frame_start = time.time()
-            if self.start:
-                boxes, scores, class_ids = self.yolov8_detector(frame)
-            else:
-                boxes, scores, class_ids = [], [], []
-            current_time = time.time()
-            
+class DetectorThread(QThread):
+    pictogramFound = Signal()
+
+    def __init__(self, detector: YOLOv8, shared: SharedFrame):
+        super().__init__()
+        self.detector = detector
+        self.shared = shared
+
+    def run(self):
+        period = 1.0 / DETECTION_FPS
+        last_id = -1
+        started = {}    # class_id -> momento en que empezó a verse
+        last_seen = {}  # class_id -> última vez que se vio
+
+        while not self.isInterruptionRequested():
+            frame, frame_id = self.shared.latest_frame()
+            if frame is None or frame_id == last_id:
+                self.msleep(15)
+                continue
+            last_id = frame_id
+            t0 = time.monotonic()
+
+            boxes, scores, class_ids = self.detector(frame)
+            now = time.monotonic()
+            h, w = frame.shape[:2]
+            overlay = []
+
             for box, score, class_id in zip(boxes, scores, class_ids):
                 x1, y1, x2, y2 = map(int, box)
-                label = f"ID: {class_id} ({score:.2f})"
-                cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
-                cv2.putText(frame, label, (x1, max(y1 - 10, 10)),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+                x1, y1 = max(0, x1), max(0, y1)
+                x2, y2 = min(w, x2), min(h, y2)
+                progress = 0.0
+                if score >= SCORE_THRESHOLD:
+                    start = started.setdefault(class_id, now)
+                    last_seen[class_id] = now
+                    progress = min(1.0, (now - start) / HOLD_SECONDS)
+                    if progress >= 1.0:
+                        crop = frame[y1:y2, x1:x2]
+                        if crop.size > 0:
+                            cv2.imwrite(TARGET_IMAGE, crop)
+                            self.shared.set_boxes([])
+                            self.pictogramFound.emit()
+                            return
+                        print("Región de objeto vacía, no se guardó imagen.")
+                        started.pop(class_id, None)
+                overlay.append((x1, y1, x2, y2, float(score), progress))
 
-                # Manejo del temporizador para objetos con score alto
+            for class_id in list(started):
+                if now - last_seen.get(class_id, 0) > LOST_GRACE:
+                    started.pop(class_id, None)
+                    last_seen.pop(class_id, None)
 
-                if score >= self.score_threshold:
-                    if class_id not in self.detection_timers:
-                        self.detection_timers[class_id] = current_time
-                    else:
-                        elapsed = current_time - self.detection_timers[class_id]
-                        if elapsed >= self.detection_duration:
-                            # Extraer región del objeto y guardarla
-                            object_crop = frame[y1:y2, x1:x2]
-                            if object_crop.size > 0:
-                                cv2.imwrite('target.jpg', object_crop)
-                                self.on_object_identified()
-                            else:
-                                print("Región de objeto vacía, no se guardó imagen.")
-                            self.detection_timers[class_id] = float('inf')  # evitar múltiples disparos
-                else:
-                    self.detection_timers.pop(class_id, None) 
-            frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            height, width, channel = frame_rgb.shape
-            bytes_per_line = 3 * width
-            q_image = QImage(
-                frame_rgb.data, width, height, bytes_per_line, QImage.Format_RGB888
-            )
-            pixmap = QPixmap.fromImage(q_image)
-            self.image_label.setPixmap(pixmap.scaled(
-                self.image_label.width(), self.image_label.height(),
-                Qt.KeepAspectRatio
-            ))
-            frame_end = time.time()
-            fps = 1 / (frame_end - frame_start)
+            self.shared.set_boxes(overlay)
+
+            wait = period - (time.monotonic() - t0)
+            if wait > 0:
+                self.msleep(int(wait * 1000))
 
 
-    def crop_to_portrait(self,image, aspect_ratio=(4, 5)):
-        height, width, _ = image.shape
-        target_ratio = aspect_ratio[0] / aspect_ratio[1]
-        current_ratio = width / height
-
-        if current_ratio > target_ratio:
-            new_width = int(height * target_ratio)
-            x1 = (width - new_width) // 2
-            image_cropped = image[:, x1:x1 + new_width]
-        else:
-            new_height = int(width / target_ratio)
-            y1 = (height - new_height) // 2
-            image_cropped = image[y1:y1 + new_height, :]
-
-        return image_cropped
-        
-    def yoloActivate(self,data):
-        self.start = data
+def draw_box(image, x1, y1, x2, y2, score, progress):
+    color = (89, 196, 46) if progress > 0 else (255, 141, 76)   # BGR
+    cv2.rectangle(image, (x1, y1), (x2, y2), color, 3)
+    if progress > 0:
+        # barra que se llena mientras el niño mantiene el pictograma
+        bar_w = int((x2 - x1) * progress)
+        top = max(0, y1 - 14)
+        cv2.rectangle(image, (x1, top), (x2, top + 10), (235, 235, 235), -1)
+        cv2.rectangle(image, (x1, top), (x1 + bar_w, top + 10), color, -1)
 
 
+class CaptureScreen(QWidget):
+    def __init__(self, stacked_widget, controller):
+        super().__init__()
+        self.controller = controller
+        self.stacked_widget = stacked_widget
+        self.yolov8_detector = YOLOv8(MODEL_PATH, conf_thres=0.5, iou_thres=0.5,
+                                      threads=DETECTION_THREADS)
+        self.camera = None
+        self.detector = None
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(12, 8, 12, 12)
+        layout.setSpacing(6)
+
+        hint = QLabel("Muéstrame un pictograma y mantenlo quieto")
+        hint.setAlignment(Qt.AlignCenter)
+        hint.setStyleSheet("font-size: 24px; font-weight: 800; color: #2D3561;")
+
+        self.image_label = QLabel("Iniciando cámara...")
+        self.image_label.setAlignment(Qt.AlignCenter)
+        self.image_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Ignored)
+        self.image_label.setStyleSheet("font-size: 20px; color: #8A8FB0;")
+
+        layout.addWidget(hint)
+        layout.addWidget(self.image_label, 1)
+
+    # La cámara y YOLO solo trabajan mientras esta pantalla se ve.
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.start_capture()
+
+    def hideEvent(self, event):
+        self.stop_capture()
+        super().hideEvent(event)
+
+    def start_capture(self):
+        if self.camera is not None:
+            return
+        self.image_label.setText("Iniciando cámara...")
+        shared = SharedFrame()
+        self.camera = CameraThread(shared)
+        self.camera.frameReady.connect(self.show_frame)
+        self.camera.failed.connect(self.on_camera_failed)
+        self.detector = DetectorThread(self.yolov8_detector, shared)
+        self.detector.pictogramFound.connect(self.on_object_identified)
+        self.camera.start()
+        self.detector.start()
+
+    def stop_capture(self):
+        for thread in (self.detector, self.camera):
+            if thread is not None:
+                thread.requestInterruption()
+        for thread in (self.detector, self.camera):
+            if thread is not None:
+                thread.wait(3000)
+        self.camera = None
+        self.detector = None
+
+    def show_frame(self, image: QImage):
+        if self.camera is None:
+            return
+        pixmap = QPixmap.fromImage(image).scaled(
+            self.image_label.size(), Qt.KeepAspectRatio, Qt.FastTransformation)
+        self.image_label.setPixmap(pixmap)
+
+    def on_camera_failed(self, message):
+        self.image_label.setText(message)
+        QTimer.singleShot(2500, lambda: self.stacked_widget.setCurrentIndex(1))
+
+    def on_object_identified(self):
+        self.controller.set_yolo(False)
+        self.stacked_widget.setCurrentIndex(6)

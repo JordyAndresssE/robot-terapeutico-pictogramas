@@ -2,16 +2,17 @@ import time
 import cv2
 import numpy as np
 import onnxruntime
-import multiprocessing
-
 from yolov8.utils import xywh2xyxy, draw_detections, multiclass_nms
 # ocupar el hat de hailo v8
 
 class YOLOv8:
 
-    def __init__(self, path, conf_thres=0.7, iou_thres=0.5):
+    def __init__(self, path, conf_thres=0.7, iou_thres=0.5, threads=2):
         self.conf_threshold = conf_thres
         self.iou_threshold = iou_thres
+        # Pocos hilos: en la Raspberry, usar los 4 núcleos al 100 % calienta
+        # el equipo y deja sin CPU a la interfaz y a la cámara.
+        self.threads = threads
 
         # Initialize model
         self.initialize_model(path)
@@ -23,8 +24,10 @@ class YOLOv8:
     # Crear opciones de sesión
         options = onnxruntime.SessionOptions()
 
-        # Usar todos los núcleos disponibles
-        options.intra_op_num_threads = multiprocessing.cpu_count()
+        options.intra_op_num_threads = self.threads
+        options.inter_op_num_threads = 1
+        options.execution_mode = onnxruntime.ExecutionMode.ORT_SEQUENTIAL
+        options.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_ENABLE_ALL
 
         # Opcional: desactiva logs si quieres rendimiento máximo
         options.log_severity_level = 3
@@ -33,7 +36,7 @@ class YOLOv8:
         self.session = onnxruntime.InferenceSession(
             path,
             sess_options=options,
-            providers=onnxruntime.get_available_providers()
+            providers=["CPUExecutionProvider"]
         )
 
         # Obtener información del modelo
@@ -53,17 +56,13 @@ class YOLOv8:
     def prepare_input(self, image):
         self.img_height, self.img_width = image.shape[:2]
 
-        input_img = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-        # Resize input image
-        input_img = cv2.resize(input_img, (self.input_width, self.input_height))
-
-        # Scale input pixel values to 0 to 1
-        input_img = input_img / 255.0
-        input_img = input_img.transpose(2, 0, 1)
-        input_tensor = input_img[np.newaxis, :, :, :].astype(np.float32)
-
-        return input_tensor
+        # Redimensiona, pasa a RGB, escala a 0..1 y ordena a NCHW en un solo
+        # paso optimizado de OpenCV (mucho más rápido que hacerlo con numpy).
+        return cv2.dnn.blobFromImage(
+            image, scalefactor=1 / 255.0,
+            size=(self.input_width, self.input_height),
+            swapRB=True, crop=False,
+        )
 
 
     def inference(self, input_tensor):
