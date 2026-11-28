@@ -45,7 +45,7 @@ class PillButton(QPushButton):
                 border: none;
                 border-bottom: 6px solid {dark};
                 border-radius: {height // 2}px;
-                padding: 0 28px;
+                padding: 0 {"28px" if text else "0"};
                 font-size: {font_size}px;
                 font-weight: 800;
                 letter-spacing: 1px;
