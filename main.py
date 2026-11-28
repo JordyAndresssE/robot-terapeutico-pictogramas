@@ -2,7 +2,15 @@ from PySide6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout,
     QStackedWidget, QMainWindow
 )
+import faulthandler
+import signal
 import sys
+
+# Diagnóstico: si la app se congela, "kill -USR1 <pid>" escribe en el registro
+# en qué línea está cada hilo.
+faulthandler.enable()
+if hasattr(signal, "SIGUSR1"):
+    faulthandler.register(signal.SIGUSR1, all_threads=True)
 from controllers.main_controller import MainController
 from screens import routes
 from screens.menu_screen import MenuScreen

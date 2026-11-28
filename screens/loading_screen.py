@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QLabel, QWidget, QVBoxLayout
-from PySide6.QtCore import QObject, Qt, QThread, QTimer, Signal
+from PySide6.QtCore import QObject, Qt, QTimer, Signal
 import requests
 import threading
 import time
@@ -109,19 +109,30 @@ def save_to_firebase(data: dict):
         print(f"No se pudo guardar en Firebase: {e}", flush=True)
 
 
-class DataProcessor(QObject):
-    progress = Signal(str)
-    finished = Signal(str, str)   # texto, nombre del archivo de audio
-    not_recognized = Signal()
-    error = Signal(str)
+class ProcessorEvents(QObject):
+    """Avisos del procesamiento hacia la pantalla.
 
-    def __init__(self, controller):
-        super().__init__()
-        self.controller = controller
+    Vive siempre en el hilo principal. El trabajo corre en un hilo simple de
+    Python que solo emite estas señales: así ningún objeto de Qt se crea ni se
+    destruye en otro hilo (eso causaba que la app se congelara al pasar al
+    resultado).
+    """
+    progress = Signal(int, str)
+    finished = Signal(int, str, str)   # id, texto, nombre del archivo de audio
+    not_recognized = Signal(int)
+    error = Signal(int, str)
+
+
+class DataProcessor:
+    def __init__(self, profile: dict, events: ProcessorEvents, run_id: int):
+        self.profile = profile
+        self.events = events
+        self.run_id = run_id
 
     def run(self):
+        run_id, events, profile = self.run_id, self.events, self.profile
         try:
-            self.progress.emit("Mirando tu pictograma...")
+            events.progress.emit(run_id, "Mirando tu pictograma...")
             t0 = time.monotonic()
             with open("target.jpg", "rb") as f:
                 response = requests.post(
@@ -135,20 +146,20 @@ class DataProcessor(QObject):
             found = [(r["name"], round(r["confidence"], 2)) for r in result["images"][0]["results"]]
             print(f"Ultralytics ({time.monotonic() - t0:.1f}s): {found} -> {name_class}", flush=True)
             if name_class is None:
-                self.not_recognized.emit()
+                events.not_recognized.emit(run_id)
                 return
 
-            self.progress.emit("Pensando qué contarte...")
+            events.progress.emit(run_id, "Pensando qué contarte...")
             t0 = time.monotonic()
             file_name = f"salida_{datetime.now().strftime('%Y%m%d_%H%M%S')}.mp3"
             data_promt = {
-                "age": self.controller.get_age(),
-                "mood": self.controller.get_emotion(),
-                "gender": self.controller.get_gender(),
+                "age": profile["age"],
+                "mood": profile["mood"],
+                "gender": profile["gender"],
                 "class": name_class,
-                "name": self.controller.get_name(),
-                "condition": self.controller.get_condition(),
-                "level": self.controller.get_level(),
+                "name": profile["name"],
+                "condition": profile["condition"],
+                "level": profile["level"],
                 "prediction": "",
                 "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
                 "created_at": firestore.SERVER_TIMESTAMP,
@@ -166,10 +177,10 @@ class DataProcessor(QObject):
             # Guardar no debe hacer esperar al niño: va en segundo plano.
             threading.Thread(target=save_to_firebase, args=(data_promt,), daemon=True).start()
             # La voz se genera en la pantalla de resultado, mientras ya suena.
-            self.finished.emit(text, file_name)
+            events.finished.emit(run_id, text, file_name)
 
         except Exception as e:
-            self.error.emit(str(e))
+            events.error.emit(run_id, str(e))
 
 
 class LoadingScreen(QWidget):
@@ -188,31 +199,41 @@ class LoadingScreen(QWidget):
         layout.addWidget(self.eyes, 1)
         layout.addWidget(self.status)
 
+        # Se conectan una sola vez; cada procesamiento lleva su número (run_id)
+        # para ignorar respuestas viejas que lleguen tarde.
+        self.run_id = 0
+        self.events = ProcessorEvents()
+        self.events.progress.connect(self.on_progress)
+        self.events.finished.connect(self.on_processing_finished)
+        self.events.not_recognized.connect(self.on_not_recognized)
+        self.events.error.connect(self.on_processing_error)
+
     def process_data(self):
+        self.run_id += 1
         self.eyes.set_emotion("neutral")
         self.status.setText("Mirando tu pictograma...")
-        self.thread = QThread()
-        self.worker = DataProcessor(self.controller)
-        self.worker.moveToThread(self.thread)
+        c = self.controller
+        profile = {
+            "age": c.get_age(), "mood": c.get_emotion(), "gender": c.get_gender(),
+            "name": c.get_name(), "condition": c.get_condition(), "level": c.get_level(),
+        }
+        worker = DataProcessor(profile, self.events, self.run_id)
+        threading.Thread(target=worker.run, daemon=True).start()
 
-        self.thread.started.connect(self.worker.run)
-        self.worker.progress.connect(self.status.setText)
-        self.worker.finished.connect(self.on_processing_finished)
-        self.worker.not_recognized.connect(self.on_not_recognized)
-        self.worker.error.connect(self.on_processing_error)
-        for signal in (self.worker.finished, self.worker.not_recognized, self.worker.error):
-            signal.connect(self.thread.quit)
-            signal.connect(self.worker.deleteLater)
-        self.thread.finished.connect(self.thread.deleteLater)
+    def on_progress(self, run_id, text):
+        if run_id == self.run_id:
+            self.status.setText(text)
 
-        self.thread.start()
-
-    def on_processing_finished(self, text, file_name):
+    def on_processing_finished(self, run_id, text, file_name):
+        if run_id != self.run_id:
+            return
         self.controller.set_gpt_prediction(text)
         self.controller.set_file_name(file_name)
         self.stacked_widget.setCurrentIndex(routes.RESULT)
 
-    def on_not_recognized(self):
+    def on_not_recognized(self, run_id):
+        if run_id != self.run_id:
+            return
         self.eyes.set_emotion("surprised")
         self.status.setText("No reconocí el pictograma.\n¿Lo intentamos otra vez?")
         QTimer.singleShot(3000, self._back_to_camera)
@@ -221,7 +242,9 @@ class LoadingScreen(QWidget):
         self.controller.set_yolo(True)
         self.stacked_widget.setCurrentIndex(routes.CAPTURE)
 
-    def on_processing_error(self, error_message):
+    def on_processing_error(self, run_id, error_message):
+        if run_id != self.run_id:
+            return
         print(f"Error al procesar los datos: {error_message}", flush=True)
         self.eyes.set_emotion("sad")
         self.status.setText("Algo salió mal. Revisa la conexión a internet.")

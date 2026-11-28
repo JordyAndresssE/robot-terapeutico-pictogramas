@@ -22,4 +22,5 @@ fi
 cd "$PROJECT_DIR"
 # shellcheck disable=SC1091
 source "$VENV_DIR/bin/activate"
-exec python main.py
+# -u: el registro se escribe al instante
+exec python -u main.py
