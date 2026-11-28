@@ -76,8 +76,8 @@ Escribe estas órdenes en la consola de Thonny y presiona Enter:
 Si dice `MPU6050: NO ENCONTRADO`, revisa las soldaduras del MPU6050. Igual
 puedes seguir: el robot funciona sin él, solo pierde la protección contra vuelcos.
 
-Si en `E happy` el LED sale verde en vez de amarillo, cambia
-`LED_SWAP_RG = True` a `False` en `main.py`.
+Si en `E angry` el LED sale verde en vez de rojo, cambia `LED_SWAP_RG` en `main.py`
+(de `False` a `True` o al revés). En la placa del robot ya quedó en `False`.
 
 ## Paso 4: probar los motores (ruedas en el aire)
 

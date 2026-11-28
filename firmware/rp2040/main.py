@@ -41,7 +41,7 @@ PIN_LED = 16                      # LED RGB integrado de la RP2040-Zero
 LEFT_IS_A = True      # False si el motor A resulta ser el derecho
 INVERT_A = False      # True si el motor A gira al revés
 INVERT_B = False      # True si el motor B gira al revés
-LED_SWAP_RG = True    # el LED de la RP2040-Zero trae rojo y verde cambiados
+LED_SWAP_RG = False   # True si "E angry" se ve verde en vez de rojo
 
 MAX_SPEED = 70        # % máximo permitido
 PWM_FREQ = 20000      # Hz, por encima de lo audible
