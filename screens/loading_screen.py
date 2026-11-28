@@ -1,15 +1,16 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout
-from PySide6.QtCore import QObject, QThread, Signal
+from PySide6.QtWidgets import QLabel, QWidget, QVBoxLayout
+from PySide6.QtCore import QObject, Qt, QThread, QTimer, Signal
 import requests
+import threading
+import time
 from screens import routes
-from widgets.loading import LoadingWidget
+from widgets.robot_eyes import RobotEyes
 import os
 from openai import OpenAI
 from dotenv import load_dotenv
 import firebase_admin
 from firebase_admin import credentials, firestore
 from datetime import datetime
-import pathlib
 load_dotenv()
 api_key = os.getenv("OPENAI_API_KEY")
 ultralytics_api_key = os.getenv("ULTRALYTICS_API_KEY")
@@ -70,8 +71,48 @@ def build_prompt(data: dict) -> str:
         '''
 
 
+# Objetos que suelen ser el "soporte" del pictograma (la pantalla del celular,
+# un libro...) y no lo que el pictograma muestra.
+SUPPORT_CLASSES = {"tv", "laptop", "cell phone", "book", "remote"}
+
+
+def pick_class(result: dict):
+    """Elige qué muestra el pictograma entre lo que encontró Ultralytics.
+
+    Descarta el soporte (un aparato que ocupa casi toda la imagen) cuando hay
+    algo más adentro. Devuelve None si solo se ve el soporte o nada.
+    """
+    image = result["images"][0]
+    height, width = image["shape"][:2]
+    found = []
+    for item in image["results"]:
+        box = item["box"]
+        area = (box["x2"] - box["x1"]) * (box["y2"] - box["y1"]) / max(1, width * height)
+        found.append((item["name"], float(item["confidence"]), area))
+    if not found:
+        return None
+    inner = [f for f in found
+             if not (f[0] in SUPPORT_CLASSES and f[2] > 0.6) and f[2] <= 0.9]
+    if inner:
+        return max(inner, key=lambda f: f[1])[0]
+    # Algo grande que no es un aparato (p. ej. una foto de un gato que llena la tarjeta)
+    big = [f for f in found if f[0] not in SUPPORT_CLASSES]
+    if big:
+        return max(big, key=lambda f: f[1])[0]
+    return None
+
+
+def save_to_firebase(data: dict):
+    try:
+        db.collection("inferences").add(data)
+    except Exception as e:
+        print(f"No se pudo guardar en Firebase: {e}", flush=True)
+
+
 class DataProcessor(QObject):
-    finished = Signal(dict, str)  # resultado, clase detectada
+    progress = Signal(str)
+    finished = Signal(str, str)   # texto, nombre del archivo de audio
+    not_recognized = Signal()
     error = Signal(str)
 
     def __init__(self, controller):
@@ -80,18 +121,26 @@ class DataProcessor(QObject):
 
     def run(self):
         try:
-            headers = {"x-api-key": ultralytics_api_key}
-            data = {
-                "imgsz": 640,
-                "conf": 0.25,
-                "iou": 0.45
-            }
+            self.progress.emit("Mirando tu pictograma...")
+            t0 = time.monotonic()
             with open("target.jpg", "rb") as f:
-                response = requests.post(ultralytics_model_url, headers=headers, data=data, files={"file": f})
+                response = requests.post(
+                    ultralytics_model_url,
+                    headers={"x-api-key": ultralytics_api_key},
+                    data={"imgsz": 640, "conf": 0.25, "iou": 0.45},
+                    files={"file": f}, timeout=40)
             response.raise_for_status()
             result = response.json()
+            name_class = pick_class(result)
+            found = [(r["name"], round(r["confidence"], 2)) for r in result["images"][0]["results"]]
+            print(f"Ultralytics ({time.monotonic() - t0:.1f}s): {found} -> {name_class}", flush=True)
+            if name_class is None:
+                self.not_recognized.emit()
+                return
 
-            name_class = result['images'][0]['results'][0]['name']
+            self.progress.emit("Pensando qué contarte...")
+            t0 = time.monotonic()
+            file_name = f"salida_{datetime.now().strftime('%Y%m%d_%H%M%S')}.mp3"
             data_promt = {
                 "age": self.controller.get_age(),
                 "mood": self.controller.get_emotion(),
@@ -100,35 +149,24 @@ class DataProcessor(QObject):
                 "name": self.controller.get_name(),
                 "condition": self.controller.get_condition(),
                 "level": self.controller.get_level(),
-                "prediction":"",
+                "prediction": "",
                 "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
                 "created_at": firestore.SERVER_TIMESTAMP,
-                "file_name":""
+                "file_name": file_name,
             }
-            prompt = build_prompt(data_promt)
-
             response = client.chat.completions.create(
-                model="gpt-4o",  
-                messages=[
-                    {"role": "user", "content": prompt}
-                ],
+                model="gpt-4o",
+                messages=[{"role": "user", "content": build_prompt(data_promt)}],
                 temperature=0.7,
             )
-            chat_gtp_response = response.choices[0].message.content
-            data_promt["prediction"] = chat_gtp_response
-            db.collection("inferences").add(data_promt)
-            carpeta_audio = pathlib.Path("audio")
-            carpeta_audio.mkdir(parents=True, exist_ok=True)
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            ruta_salida = carpeta_audio / f"salida_{timestamp}.mp3"
-            with client.audio.speech.with_streaming_response.create(
-                model="gpt-4o-mini-tts",
-                voice="alloy",
-                input=chat_gtp_response,
-            ) as respuesta:
-                respuesta.stream_to_file(ruta_salida)
-            data_promt["file_name"] = f"salida_{timestamp}.mp3"
-            self.finished.emit(data_promt, chat_gtp_response)
+            text = response.choices[0].message.content
+            data_promt["prediction"] = text
+            print(f"OpenAI texto ({time.monotonic() - t0:.1f}s)", flush=True)
+
+            # Guardar no debe hacer esperar al niño: va en segundo plano.
+            threading.Thread(target=save_to_firebase, args=(data_promt,), daemon=True).start()
+            # La voz se genera en la pantalla de resultado, mientras ya suena.
+            self.finished.emit(text, file_name)
 
         except Exception as e:
             self.error.emit(str(e))
@@ -140,34 +178,51 @@ class LoadingScreen(QWidget):
         self.controller = controller
         self.stacked_widget = stacked_widget
 
-        layout = QVBoxLayout()
-        loading = LoadingWidget()
-        layout.addWidget(loading)
-        self.setLayout(layout)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 20, 20, 30)
+        self.eyes = RobotEyes(background="#FFF6EC")
+        self.status = QLabel("")
+        self.status.setAlignment(Qt.AlignCenter)
+        self.status.setWordWrap(True)
+        self.status.setStyleSheet("font-size: 30px; font-weight: 900; color: #2D3561;")
+        layout.addWidget(self.eyes, 1)
+        layout.addWidget(self.status)
 
     def process_data(self):
+        self.eyes.set_emotion("neutral")
+        self.status.setText("Mirando tu pictograma...")
         self.thread = QThread()
         self.worker = DataProcessor(self.controller)
         self.worker.moveToThread(self.thread)
 
         self.thread.started.connect(self.worker.run)
+        self.worker.progress.connect(self.status.setText)
         self.worker.finished.connect(self.on_processing_finished)
+        self.worker.not_recognized.connect(self.on_not_recognized)
         self.worker.error.connect(self.on_processing_error)
-        self.worker.finished.connect(self.thread.quit)
-        self.worker.error.connect(self.thread.quit)
-        self.worker.finished.connect(self.worker.deleteLater)
-        self.worker.error.connect(self.worker.deleteLater)
+        for signal in (self.worker.finished, self.worker.not_recognized, self.worker.error):
+            signal.connect(self.thread.quit)
+            signal.connect(self.worker.deleteLater)
         self.thread.finished.connect(self.thread.deleteLater)
 
         self.thread.start()
 
-    def on_processing_finished(self, data_promt, chat_gtp_response):
-        print(data_promt)
-        self.controller.set_gpt_prediction(chat_gtp_response)
-        self.controller.set_file_name(data_promt['file_name'])
+    def on_processing_finished(self, text, file_name):
+        self.controller.set_gpt_prediction(text)
+        self.controller.set_file_name(file_name)
         self.stacked_widget.setCurrentIndex(routes.RESULT)
 
+    def on_not_recognized(self):
+        self.eyes.set_emotion("surprised")
+        self.status.setText("No reconocí el pictograma.\n¿Lo intentamos otra vez?")
+        QTimer.singleShot(3000, self._back_to_camera)
+
+    def _back_to_camera(self):
+        self.controller.set_yolo(True)
+        self.stacked_widget.setCurrentIndex(routes.CAPTURE)
 
     def on_processing_error(self, error_message):
-        print(f"Error al procesar los datos: {error_message}")
-        self.stacked_widget.setCurrentIndex(routes.MENU)
+        print(f"Error al procesar los datos: {error_message}", flush=True)
+        self.eyes.set_emotion("sad")
+        self.status.setText("Algo salió mal. Revisa la conexión a internet.")
+        QTimer.singleShot(3500, lambda: self.stacked_widget.setCurrentIndex(routes.MENU))

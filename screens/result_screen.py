@@ -1,14 +1,17 @@
 """Resultado: el robot "habla" la explicación con subtítulos y voz.
 
-El texto se muestra por frases cortas, en letra grande, al ritmo del audio:
-se mide la duración real del MP3 y se reparte entre las frases según su
-cantidad de palabras. Sin parlantes, los subtítulos igual avanzan solos.
+El texto se muestra por frases cortas, en letra grande, al ritmo de la voz.
+La primera vez, la voz se descarga de OpenAI y suena mientras llega (no hay
+que esperar el archivo completo); "Repetir" usa el archivo ya guardado y
+sincroniza con su duración real. Sin parlantes, los subtítulos igual avanzan.
 """
+import os
 import pathlib
 import re
 import subprocess
+import threading
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
@@ -17,7 +20,10 @@ from widgets.pill_button import PillButton
 from widgets.robot_eyes import RobotEyes
 
 BACKGROUND = "#FFF6EC"
-WORDS_PER_SECOND = 2.3   # ritmo de la voz de OpenAI si no se puede medir el audio
+WORDS_PER_SECOND = 2.25  # ritmo medido de la voz de OpenAI (33 palabras en 14,7 s)
+TTS_MODEL = "gpt-4o-mini-tts"
+TTS_VOICE = "alloy"
+AUDIO_DIR = pathlib.Path("audio")
 MAX_CHUNK_WORDS = 9      # palabras por subtítulo
 END_PAUSE_MS = 600       # pausa al final de cada frase
 
@@ -51,6 +57,12 @@ def audio_duration(path: pathlib.Path) -> float | None:
         return None
 
 
+class SpeechEvents(QObject):
+    """Avisos del hilo que descarga la voz hacia la interfaz."""
+    started = Signal(int)          # llegó el primer audio (id de reproducción)
+    finished = Signal(int, bool)   # terminó la descarga (id, archivo completo)
+
+
 class ResultScreen(QWidget):
     def __init__(self, stacked_widget, controller):
         super().__init__()
@@ -60,6 +72,10 @@ class ResultScreen(QWidget):
         self.audio_file = ""
         self.player = None
         self.timers = []
+        self.play_id = 0
+        self.events = SpeechEvents()
+        self.events.started.connect(self._on_speech_started)
+        self.events.finished.connect(self._on_speech_finished)
 
         screen = QGuiApplication.primaryScreen()
         compact = screen is not None and screen.size().height() < 700
@@ -126,29 +142,100 @@ class ResultScreen(QWidget):
         super().hideEvent(event)
 
     # ------------------------------------------------- voz + subtítulos
+    def audio_path(self):
+        return AUDIO_DIR / self.audio_file if self.audio_file else None
+
     def play(self):
         self.stop()
-        chunks = split_subtitles(self.text)
-        if not chunks:
+        self.chunks = split_subtitles(self.text)
+        if not self.chunks:
             self.subtitle.setText("")
             return
-
-        path = pathlib.Path("audio") / self.audio_file if self.audio_file else None
-        duration = audio_duration(path) if path and path.exists() else None
-        total_words = sum(len(c.split()) for c in chunks)
-        if not duration:
-            duration = total_words / WORDS_PER_SECOND + END_PAUSE_MS / 1000 * len(chunks)
-
-        if path and path.exists():
-            self._start_audio(path)
-
         self.eyes.set_emotion("happy")
+        path = self.audio_path()
+
+        if path is not None and path.exists():
+            # Repetir: el audio ya está guardado y se conoce su duración.
+            self._start_audio_file(path)
+            self._run_subtitles(audio_duration(path))
+        elif path is not None:
+            # Primera vez: descargar la voz y reproducirla mientras llega.
+            self.subtitle.setText("...")
+            play_id = self.play_id
+            threading.Thread(target=self._stream_speech, args=(play_id, self.text, path),
+                             daemon=True).start()
+            # Si la voz no llega pronto (sin internet), los subtítulos igual empiezan.
+            self._at(4000, lambda: self._on_speech_started(play_id))
+        else:
+            self._run_subtitles(None)
+
+    def _on_speech_started(self, play_id):
+        if play_id != self.play_id or getattr(self, "_subtitles_running", False):
+            return
+        self._run_subtitles(None)
+
+    def _on_speech_finished(self, play_id, ok):
+        if not ok and play_id == self.play_id:
+            print("No se pudo generar la voz; se muestran solo los subtítulos.", flush=True)
+
+    def _run_subtitles(self, duration):
+        self._subtitles_running = True
+        total_words = sum(len(c.split()) for c in self.chunks)
+        if not duration:
+            duration = total_words / WORDS_PER_SECOND
         elapsed_ms = 0
-        for chunk in chunks:
+        for chunk in self.chunks:
             self._at(elapsed_ms, lambda c=chunk: self.subtitle.setText(c))
             elapsed_ms += int(duration * 1000 * len(chunk.split()) / total_words)
         # al terminar queda la última frase; "Repetir" vuelve a empezar
         self._at(elapsed_ms + 400, lambda: self.eyes.set_emotion("relaxed"))
+
+    def _stream_speech(self, play_id, text, path):
+        """Hilo: descarga la voz, la reproduce mientras llega y la guarda."""
+        from screens.loading_screen import client  # misma conexión a OpenAI
+
+        player = None
+        tmp = path.with_suffix(".part")
+        ok = False
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                player = subprocess.Popen(["mpg123", "-q", "-"], stdin=subprocess.PIPE,
+                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.player = player
+            except OSError:
+                player = None  # sin mpg123 (p. ej. en Windows): solo se guarda
+            with client.audio.speech.with_streaming_response.create(
+                    model=TTS_MODEL, voice=TTS_VOICE, input=text,
+                    response_format="mp3") as response, open(tmp, "wb") as f:
+                first = True
+                for chunk in response.iter_bytes(4096):
+                    if play_id != self.play_id:
+                        break  # el usuario salió o tocó Repetir
+                    if first:
+                        self.events.started.emit(play_id)
+                        first = False
+                    f.write(chunk)
+                    if player is not None:
+                        try:
+                            player.stdin.write(chunk)
+                        except (BrokenPipeError, OSError):
+                            player = None
+                else:
+                    ok = True
+            if ok:
+                os.replace(tmp, path)
+        except Exception as e:
+            print(f"Error al generar la voz: {e}", flush=True)
+        finally:
+            if player is not None and player.stdin:
+                try:
+                    player.stdin.close()  # deja que termine de sonar
+                except OSError:
+                    pass
+            if not ok and tmp.exists():
+                tmp.unlink(missing_ok=True)
+            self.events.finished.emit(play_id, ok)
 
     def _at(self, ms, func):
         timer = QTimer(self)
@@ -158,6 +245,8 @@ class ResultScreen(QWidget):
         self.timers.append(timer)
 
     def stop(self):
+        self.play_id += 1          # cancela la descarga en curso
+        self._subtitles_running = False
         for timer in self.timers:
             timer.stop()
             timer.deleteLater()
@@ -166,7 +255,7 @@ class ResultScreen(QWidget):
             self.player.terminate()
         self.player = None
 
-    def _start_audio(self, path: pathlib.Path):
+    def _start_audio_file(self, path: pathlib.Path):
         try:
             self.player = subprocess.Popen(
                 ["mpg123", "-q", str(path)],
