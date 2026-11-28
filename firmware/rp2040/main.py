@@ -12,7 +12,7 @@
 #                       si no recibe otra orden en 1 segundo)
 #   S                -> detener todo
 #   V <grados>       -> mover el servo, 0..180
-#   T A | T B        -> probar un motor: 1 s adelante, 1 s atrás
+#   T A | T B [vel]  -> probar un motor: 1 s adelante, 1 s atrás (vel por defecto 50)
 #   I                -> leer el MPU6050 (aceleración en g e inclinación)
 #   HELP             -> lista de órdenes
 #
@@ -195,12 +195,14 @@ class Robot:
         self.manual_until = time.ticks_add(time.ticks_ms(), WATCHDOG_MS)
         self.drive(left, right)
 
-    def test_motor(self, which):
+    def test_motor(self, which, speed=50):
         motor = self.motor_a if which == "A" else self.motor_b
         self.stop()
-        motor.set(40)
+        motor.set(speed)
         time.sleep_ms(1000)
-        motor.set(-40)
+        motor.set(0)
+        time.sleep_ms(300)
+        motor.set(-speed)
         time.sleep_ms(1000)
         motor.set(0)
 
@@ -253,16 +255,17 @@ class Robot:
             if cmd == "V" and len(parts) == 2:
                 self.servo.set(int(parts[1]))
                 return "OK V %d" % self.servo.angle
-            if cmd == "T" and len(parts) == 2 and parts[1].upper() in ("A", "B"):
-                self.test_motor(parts[1].upper())
-                return "OK T " + parts[1].upper()
+            if cmd == "T" and len(parts) in (2, 3) and parts[1].upper() in ("A", "B"):
+                speed = int(parts[2]) if len(parts) == 3 else 50
+                self.test_motor(parts[1].upper(), speed)
+                return "OK T %s %d" % (parts[1].upper(), min(abs(speed), MAX_SPEED))
             if cmd == "I":
                 if not self.imu.ok:
                     return "ERR MPU6050 no encontrado"
                 ax, ay, az = self.imu.accel()
                 return "I %.2f %.2f %.2f %s" % (ax, ay, az, "VOLCADO" if self.tipped else "OK")
             if cmd in ("HELP", "?"):
-                return "Ordenes: PING, E <emocion>, M <izq> <der>, S, V <grados>, T A|B, I"
+                return "Ordenes: PING, E <emocion>, M <izq> <der>, S, V <grados>, T A|B [vel], I"
         except ValueError:
             return "ERR numero invalido"
         return "ERR orden desconocida: " + line.strip()

@@ -84,7 +84,7 @@ Si en `E happy` el LED sale verde en vez de amarillo, cambia
 1. **Pon el robot encima de algo para que las ruedas no toquen la mesa.**
 2. Conecta la batería de 12 V a la placa (CN3 y VM).
 3. Con el USB conectado, escribe:
-   - `T A` → un motor gira 1 s hacia adelante y 1 s hacia atrás.
+   - `T A` → un motor gira 1 s hacia adelante y 1 s hacia atrás. Si no alcanza a arrancar, prueba con más fuerza: `T A 65`.
    - `T B` → el otro motor hace lo mismo.
 4. Anota qué rueda se movió y hacia dónde fue primero. Luego ajusta al inicio
    de `main.py` y vuelve a guardar en la placa:
