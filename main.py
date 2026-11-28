@@ -4,12 +4,11 @@ from PySide6.QtWidgets import (
 )
 import sys
 from controllers.main_controller import MainController
+from screens import routes
 from screens.menu_screen import MenuScreen
-from screens.age_screen  import AgeScreen
 from screens.settings_screen import SettingScreen
 from screens.capture_screen import CaptureScreen
 from screens.feeling_screen import FeelingScreen
-from screens.gender_screen import GenderScreen
 from screens.result_screen import ResultScreen
 from screens.loading_screen import LoadingScreen
 class MainWindow(QMainWindow):
@@ -26,25 +25,22 @@ class MainWindow(QMainWindow):
         #contenedor de vistas
         self.stack = QStackedWidget()
         self.settings_view = SettingScreen(stacked_widget=self.stack,controller=self.controller)
-        self.menu_view = MenuScreen(stacked_widget=self.stack)
-        self.gender_view = GenderScreen(stacked_widget=self.stack,controller=self.controller)
-        self.age_view = AgeScreen(stacked_widget=self.stack,controller=self.controller)
+        self.menu_view = MenuScreen(stacked_widget=self.stack,controller=self.controller)
         self.feeling_view = FeelingScreen(stacked_widget=self.stack,controller=self.controller)
         self.capture_view = CaptureScreen(stacked_widget=self.stack,controller=self.controller)
         self.loading_view = LoadingScreen(stacked_widget=self.stack,controller=self.controller)
         self.result_view = ResultScreen(stacked_widget=self.stack,controller=self.controller)
 
 
-        self.stack.addWidget(self.settings_view)    #index 0
-        self.stack.addWidget(self.menu_view) #index 1
-        self.stack.addWidget(self.gender_view) #index 2
-        self.stack.addWidget(self.age_view) #index 3
-        self.stack.addWidget(self.feeling_view) #index 4
-        self.stack.addWidget(self.capture_view) #index 5
-        self.stack.addWidget(self.loading_view) #index 6
-        self.stack.addWidget(self.result_view) #index 7
+        # El orden debe coincidir con screens/routes.py
+        self.stack.addWidget(self.settings_view)  # routes.SETTINGS
+        self.stack.addWidget(self.menu_view)      # routes.MENU
+        self.stack.addWidget(self.feeling_view)   # routes.FEELING
+        self.stack.addWidget(self.capture_view)   # routes.CAPTURE
+        self.stack.addWidget(self.loading_view)   # routes.LOADING
+        self.stack.addWidget(self.result_view)    # routes.RESULT
         self.stack.currentChanged.connect(self.on_view_changed)
-        self.stack.setCurrentIndex(1)
+        self.stack.setCurrentIndex(routes.MENU)
         
         main_layout.addWidget(self.stack)
 
@@ -64,7 +60,7 @@ class MainWindow(QMainWindow):
         }
         """
     def on_view_changed(self, index):
-        if index == 6:
+        if index == routes.LOADING:
             self.loading_view.process_data()
 
         

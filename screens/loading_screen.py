@@ -1,6 +1,7 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 from PySide6.QtCore import QObject, QThread, Signal
 import requests
+from screens import routes
 from widgets.loading import LoadingWidget
 import os
 from openai import OpenAI
@@ -38,6 +39,37 @@ firebase_admin.initialize_app(cred)
 
 db = firestore.client()
 
+CONDITION_TEXT = {
+    "tea": "Autism Spectrum Disorder (ASD)",
+    "tdah": "Attention Deficit Hyperactivity Disorder (ADHD)",
+    "di": "an intellectual disability",
+}
+LEVEL_TEXT = {
+    "very_simple": "Use very short sentences of at most 8 words each and only very common words. "
+                   "Limit the paragraph to no more than 40 words.",
+    "simple": "Use short, simple and concrete sentences. Limit the paragraph to no more than 60 words.",
+    "normal": "Use simple, clear and concrete language. Limit the paragraph to no more than 80 words.",
+}
+GENDER_TEXT = {"male": "a boy", "female": "a girl"}
+
+
+def build_prompt(data: dict) -> str:
+    """Instrucciones para OpenAI según el perfil del niño y su emoción."""
+    condition = CONDITION_TEXT.get(data["condition"], CONDITION_TEXT["tea"])
+    level = LEVEL_TEXT.get(data["level"], LEVEL_TEXT["simple"])
+    gender = GENDER_TEXT.get(data["gender"], "a child")
+    return f'''
+        Generate an explanatory paragraph in Spanish for a child named {data["name"]} who has {condition},
+        about the object "{data["class"]}". The object name comes from an English detector: explain the
+        Spanish word for it and do not mention English or translations.
+        The child is {data["age"]} years old, {gender}, and currently feeling {data["mood"]}.
+        Help the child understand what it is and how it relates to their daily life, with examples that make
+        sense for their age and emotional state. Be friendly, calm and supportive.
+        {level}
+        Give a direct explanation, without placeholders or fields in brackets like [name].
+        '''
+
+
 class DataProcessor(QObject):
     finished = Signal(dict, str)  # resultado, clase detectada
     error = Signal(str)
@@ -66,30 +98,14 @@ class DataProcessor(QObject):
                 "gender": self.controller.get_gender(),
                 "class": name_class,
                 "name": self.controller.get_name(),
+                "condition": self.controller.get_condition(),
+                "level": self.controller.get_level(),
                 "prediction":"",
                 "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
                 "created_at": firestore.SERVER_TIMESTAMP,
                 "file_name":""
             }
-            # prompt = f'''
-            #     Generate an explanatory paragraph in spanish adapted for a child diagnosed with Autism Spectrum Disorder (ASD), about the word "{data_promt["class"]}". 
-            #     The explanation should:
-            #     - Use simple, clear, and concrete language.
-            #     - Describe what the word means and how it is used in daily life.
-            #     - Include examples that relate to the childs world and help improve their semantic understanding.
-            #     Take into account:
-            #     - The child's current mood: {data_promt["mood"]}
-            #     - The child's age: {data_promt["age"]} years old
-            #     - The child's gender: {data_promt["gender"]}
-            #     Make the explanation friendly, supportive, and emotionally sensitive based on the child's mood.
-            #     '''
-            prompt = f'''
-                    Generate an explanatory paragraph in spanish adapted for a child named {data_promt['name']} diagnosed with Autism Spectrum Disorder (ASD), about the word "{data_promt["class"]}".
-                    The child is {data_promt["age"]} years old, {data_promt["gender"]}, and currently feeling {data_promt["mood"]}.
-                    Use simple, clear, and concrete language. Help the child understand what the word means and how it relates to their daily life. Give examples that make sense for a child of that age and emotional state.
-                    The explanation should be friendly and supportive. Please give a direct explanation — do not include placeholders or fields in brackets like [name]
-                    **Limit the explanatory paragraph to no more than 80 words.**
-                    '''
+            prompt = build_prompt(data_promt)
 
             response = client.chat.completions.create(
                 model="gpt-4o",  
@@ -149,9 +165,9 @@ class LoadingScreen(QWidget):
         print(data_promt)
         self.controller.set_gpt_prediction(chat_gtp_response)
         self.controller.set_file_name(data_promt['file_name'])
-        self.stacked_widget.setCurrentIndex(7)
+        self.stacked_widget.setCurrentIndex(routes.RESULT)
 
 
     def on_processing_error(self, error_message):
         print(f"Error al procesar los datos: {error_message}")
-        self.stacked_widget.setCurrentIndex(1)
+        self.stacked_widget.setCurrentIndex(routes.MENU)

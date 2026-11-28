@@ -1,77 +1,76 @@
-from PySide6.QtWidgets import (
-    QWidget,QVBoxLayout,QLabel,QHBoxLayout
-)
-from PySide6.QtCore import Qt
-from widgets.menu_btn import MenuButton
+"""¿Cómo te sientes hoy? Única pregunta al niño; los ojos imitan su emoción."""
+from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+
+from screens import routes
 from widgets.emotion_button import EmotionButton
+from widgets.robot_eyes import RobotEyes
+
+EMOTIONS = [
+    ("happy", "Contento"),
+    ("angry", "Enojado"),
+    ("sad", "Triste"),
+    ("bored", "Aburrido"),
+    ("relaxed", "Relajado"),
+]
+BACKGROUND = "#FFF6EC"
+
+
 class FeelingScreen(QWidget):
-    def __init__(self, stacked_widget,controller):
+    def __init__(self, stacked_widget, controller):
         super().__init__()
         self.controller = controller
         self.stacked_widget = stacked_widget
-        layout = QVBoxLayout()
-        layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._choosing = False
 
-        title = QLabel("¿Como te Sientes Hoy?")
-        title.setStyleSheet("""
-            font-size: 64px;
-            font-weight: bold;
-            color: #34495e;
-            font-family: 'Segoe UI', sans-serif;
-        """)
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        #agregamos una fila de botones
-        file_buttons_1 = QHBoxLayout()
-        file_buttons_1.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        happy_btn = EmotionButton(text="Contento", name="happy")
-        happy_btn.clicked.connect(lambda: self.select_feeling("happy"))
+        screen = QGuiApplication.primaryScreen()
+        compact = screen is not None and screen.size().height() < 700
+        icon = 96 if compact else 150
 
-        angry_btn = EmotionButton(text="Enojado", name="angry")
-        angry_btn.clicked.connect(lambda: self.select_feeling("angry"))
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 10, 16, 14)
+        layout.setSpacing(6)
 
-        sad_btn = EmotionButton(text="Triste", name="sad")
-        sad_btn.clicked.connect(lambda: self.select_feeling("sad"))
+        self.eyes = RobotEyes(background=BACKGROUND)
+        self.eyes.setMinimumHeight(110)
 
-        bored_btn = EmotionButton(text="Aburrido", name="bored")
-        bored_btn.clicked.connect(lambda: self.select_feeling("bored"))
+        self.title = QLabel()
+        self.title.setAlignment(Qt.AlignCenter)
+        self.title.setStyleSheet(
+            f"font-size: {30 if compact else 44}px; font-weight: 900; color: #2D3561;")
 
-        relaxed_btn = EmotionButton(text="Relajado", name="relaxed")
-        relaxed_btn.clicked.connect(lambda: self.select_feeling("relaxed"))
-       
-        file_buttons_1.addWidget(happy_btn)
-        file_buttons_1.addWidget(angry_btn)
-        file_buttons_1.addWidget(sad_btn)
-        file_buttons_1.addWidget(bored_btn)
-        file_buttons_1.addWidget(relaxed_btn)
+        buttons = QHBoxLayout()
+        buttons.setSpacing(4)
+        buttons.addStretch(1)
+        for key, text in EMOTIONS:
+            btn = EmotionButton(text=text, name=key)
+            btn.setIconSize(QSize(icon, icon))
+            btn.setMinimumSize(icon + 20, icon + 44)
+            btn.clicked.connect(lambda _=False, k=key: self.select_feeling(k))
+            buttons.addWidget(btn)
+        buttons.addStretch(1)
 
+        layout.addWidget(self.eyes, 1)
+        layout.addWidget(self.title)
+        layout.addLayout(buttons)
 
-        return_btn = MenuButton("Regresar al Inicio")
-        return_btn.setFixedSize(160, 50)
-        return_btn.clicked.connect(lambda: self.change_view(1))
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._choosing = False
+        name = self.controller.get_name()
+        self.title.setText(f"{name}, ¿cómo te sientes hoy?" if name else "¿Cómo te sientes hoy?")
+        self.eyes.set_emotion("neutral")
 
-        return_layout = QHBoxLayout()
-        return_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        return_layout.addWidget(return_btn)
-
-        layout.addWidget(title)
-        layout.addSpacing(20)
-        layout.addLayout(file_buttons_1)
-        layout.addSpacing(40)
-
-
-        self.setLayout(layout)
-
-    
-    def change_view(self,index):
-        self.stacked_widget.setCurrentIndex(index)
-
-    def select_feeling(self,emotion):
+    def select_feeling(self, emotion):
+        if self._choosing:
+            return
+        self._choosing = True
+        # El robot imita la emoción elegida antes de pasar a la cámara.
+        self.eyes.set_emotion(emotion)
         self.controller.set_emotion(emotion)
+        QTimer.singleShot(1400, self._go_to_capture)
+
+    def _go_to_capture(self):
         self.controller.set_yolo(True)
-        self.stacked_widget.setCurrentIndex(5)
-
-        
-
-
-
-
+        self.stacked_widget.setCurrentIndex(routes.CAPTURE)

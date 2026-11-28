@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QHBoxLayout
 from PySide6.QtCore import Qt
+from screens import routes
 from widgets.custom_btn import CustomButton
 import pathlib
 import threading
@@ -27,7 +28,7 @@ class ResultScreen(QWidget):
         # BOTONES
         self.btn_retry = CustomButton("Reintentar", base_color="#6200EE")
         self.btn_back = CustomButton("Volver al menú", base_color="#58d68d")
-        self.btn_back.clicked.connect(lambda: self.stacked_widget.setCurrentIndex(1))
+        self.btn_back.clicked.connect(lambda: self.stacked_widget.setCurrentIndex(routes.MENU))
         self.btn_retry.clicked.connect(lambda: self.retry_event())
 
         horizontal_layout = QHBoxLayout()
@@ -48,7 +49,7 @@ class ResultScreen(QWidget):
         self.result_label.setText(prediction)
 
     def retry_event(self):
-        self.stacked_widget.setCurrentIndex(5)
+        self.stacked_widget.setCurrentIndex(routes.CAPTURE)
         self.controller.set_yolo(True)
 
     def reproducir_audio(self, file_name):

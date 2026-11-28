@@ -1,4 +1,23 @@
+import json
+import os
+
 from PySide6.QtCore import QObject, Signal
+
+PROFILE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profile.json")
+
+# Opciones del perfil: clave interna -> texto que se muestra
+GENDERS = {"male": "Niño", "female": "Niña"}
+CONDITIONS = {"tea": "TEA", "tdah": "TDAH", "di": "Discapacidad intelectual"}
+LEVELS = {"very_simple": "Muy simple", "simple": "Simple", "normal": "Normal"}
+
+DEFAULT_PROFILE = {
+    "name": "",
+    "age": 8,
+    "gender": "male",
+    "condition": "tea",
+    "level": "simple",
+}
+
 
 class MainController(QObject):
     ageChanged = Signal(int)
@@ -10,88 +29,106 @@ class MainController(QObject):
     gptPredictionChanged = Signal(str)
     fileNameChanged = Signal(str)
     nameChanged = Signal(str)
+    profileChanged = Signal(dict)
 
     def __init__(self):
         super().__init__()
-        self._age = 0
-        self._gender = "masculino"
-        self._emotion = "relajado"
+        self._emotion = "relaxed"
         self._class_yolo = ""
         self._yolo = False
         self._gpt_prediction = ""
         self._file_name = ""
-        self._name = "David"
+        self._profile = dict(DEFAULT_PROFILE)
+        self.load_profile()
 
-    def set_name(self, name: str):
-        self._name = name
-        self.nameChanged.emit(name)
+    # ---------------------------------------------------------- perfil
+    # El terapeuta lo llena una vez en Ajustes; se guarda en profile.json
+    # para que no se pierda al reiniciar la Raspberry.
+    def load_profile(self):
+        try:
+            with open(PROFILE_PATH, encoding="utf-8") as f:
+                data = json.load(f)
+            for key in DEFAULT_PROFILE:
+                if key in data:
+                    self._profile[key] = data[key]
+        except (OSError, ValueError):
+            pass
+
+    def save_profile(self, profile: dict):
+        for key in DEFAULT_PROFILE:
+            if key in profile:
+                self._profile[key] = profile[key]
+        try:
+            with open(PROFILE_PATH, "w", encoding="utf-8") as f:
+                json.dump(self._profile, f, ensure_ascii=False, indent=2)
+        except OSError as e:
+            print(f"No se pudo guardar el perfil: {e}")
+        self.profileChanged.emit(self.get_profile())
         self.nameChanged.emit(self.get_name())
+
+    def get_profile(self) -> dict:
+        return dict(self._profile)
+
+    def has_profile(self) -> bool:
+        return bool(self._profile["name"].strip())
+
+    # ---------------------------------------------------------- sesión
+    def set_name(self, name: str):
+        self.save_profile({"name": name})
 
     def set_yolo(self, yolo: bool):
         self._yolo = yolo
         self.yoloChanged.emit(yolo)
-        self.yoloChanged.emit(self.get_yolo())
-
-    def set_age(self, age: int):
-        self._age = age
-        self.ageChanged.emit(age)
-        self.dataChanged.emit(self.get_user_data())
-
-    def set_gender(self, gender: str):
-        self._gender = gender
-        self.genderChanged.emit(gender)
-        self.dataChanged.emit(self.get_user_data())
 
     def set_emotion(self, emotion: str):
         self._emotion = emotion
         self.emotionChanged.emit(emotion)
         self.dataChanged.emit(self.get_user_data())
-    
+
     def set_class_object(self, class_yolo: str):
         self._class_yolo = class_yolo
         self.classObjectChanged.emit(class_yolo)
         self.dataChanged.emit(self.get_user_data())
-    
+
     def set_gpt_prediction(self, prediction: str):
         self._gpt_prediction = prediction
         self.gptPredictionChanged.emit(prediction)
-        self.gptPredictionChanged.emit(self.get_gpt_prediction())
-    
+
     def set_file_name(self, file_name: str):
         self._file_name = file_name
         self.fileNameChanged.emit(file_name)
-        self.fileNameChanged.emit(self.get_file_name())
-        
 
     def get_age(self) -> int:
-        return self._age
+        return int(self._profile["age"])
 
     def get_gender(self) -> str:
-        return self._gender
+        return self._profile["gender"]
+
+    def get_condition(self) -> str:
+        return self._profile["condition"]
+
+    def get_level(self) -> str:
+        return self._profile["level"]
 
     def get_emotion(self) -> str:
         return self._emotion
 
     def get_name(self) -> str:
-        return self._name
+        return self._profile["name"]
 
     def get_user_data(self) -> dict:
         return {
-            "age": self._age,
-            "gender": self._gender,
+            "age": self.get_age(),
+            "gender": self.get_gender(),
             "emotion": self._emotion,
-            "class_yolo": self._class_yolo  
+            "class_yolo": self._class_yolo,
         }
+
     def get_yolo(self) -> bool:
         return self._yolo
-    
+
     def get_gpt_prediction(self) -> str:
         return self._gpt_prediction
-    
+
     def get_file_name(self) -> str:
         return self._file_name
-
-    def reset(self):
-        self.set_age(0)
-        self.set_gender("masculino")
-        self.set_emotion("relajado")

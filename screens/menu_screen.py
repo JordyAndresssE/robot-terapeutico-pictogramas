@@ -4,6 +4,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
+from screens import routes
 from widgets.pill_button import PillButton
 from widgets.robot_eyes import RobotEyes
 
@@ -14,9 +15,10 @@ BACKGROUND = "#FFF6EC"  # mismo color de fondo que el resto de la app
 class MenuScreen(QWidget):
     """Pantalla de inicio: la cara del robot y los botones principales."""
 
-    def __init__(self, stacked_widget):
+    def __init__(self, stacked_widget, controller):
         super().__init__()
         self.stacked_widget = stacked_widget
+        self.controller = controller
 
         # Pantallas pequeñas (p. ej. la táctil de 800x480 de la Raspberry)
         # usan medidas más compactas.
@@ -40,7 +42,7 @@ class MenuScreen(QWidget):
         # Ajustes y salir: botones redondos discretos, solo con ícono.
         settings_btn = PillButton("", "#9AA3C7", icon="gear.svg", height=round_h)
         settings_btn.setFixedWidth(round_h)
-        settings_btn.clicked.connect(lambda: self.change_view(0))
+        settings_btn.clicked.connect(lambda: self.change_view(routes.SETTINGS))
         exit_btn = PillButton("", "#FF8FA3", icon="exit.svg", height=round_h)
         exit_btn.setFixedWidth(round_h)
         exit_btn.clicked.connect(QApplication.instance().quit)
@@ -74,7 +76,9 @@ class MenuScreen(QWidget):
 
     def on_start(self):
         self.eyes.flash_emotion("happy", 1.0)
-        QTimer.singleShot(450, lambda: self.change_view(2))
+        # Sin perfil cargado, primero se pide en Ajustes.
+        target = routes.FEELING if self.controller.has_profile() else routes.SETTINGS
+        QTimer.singleShot(450, lambda: self.change_view(target))
 
     def change_view(self, index):
         self.stacked_widget.setCurrentIndex(index)

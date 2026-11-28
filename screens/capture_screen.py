@@ -17,6 +17,7 @@ from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QLabel, QSizePolicy, QVBoxLayout, QWidget
 
+from screens import routes
 from yolov8 import YOLOv8
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -250,8 +251,8 @@ class CaptureScreen(QWidget):
 
     def on_camera_failed(self, message):
         self.image_label.setText(message)
-        QTimer.singleShot(2500, lambda: self.stacked_widget.setCurrentIndex(1))
+        QTimer.singleShot(2500, lambda: self.stacked_widget.setCurrentIndex(routes.MENU))
 
     def on_object_identified(self):
         self.controller.set_yolo(False)
-        self.stacked_widget.setCurrentIndex(6)
+        self.stacked_widget.setCurrentIndex(routes.LOADING)
