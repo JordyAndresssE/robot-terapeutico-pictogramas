@@ -217,6 +217,12 @@ robotups/
 
 Durante la ejecución se crean `target.jpg` y la carpeta `audio/`; ambos están excluidos de Git.
 
+## Movimiento del robot (RP2040-Zero)
+
+Los motores, el servo y el MPU6050 los controla una RP2040-Zero con MicroPython.
+El programa y la guía paso a paso para instalarlo y probarlo están en
+[`firmware/rp2040/`](firmware/rp2040/README.md).
+
 ## Créditos
 
 RobotUPS parte del código base del proyecto de tesis

@@ -1,0 +1,313 @@
+# RobotUPS - firmware de la RP2040-Zero (MicroPython)
+#
+# La Raspberry Pi decide QUÉ hacer (la emoción); esta placa decide CÓMO
+# moverse. Recibe órdenes de texto, una por línea, por dos caminos a la vez:
+#   - USB (consola de Thonny en el PC), para probar.
+#   - UART0 (GP0 TX / GP1 RX, conector J2), para la Raspberry Pi.
+#
+# Órdenes (mayúsculas o minúsculas):
+#   PING             -> responde "OK RobotUPS"
+#   E <emocion>      -> baile de la emoción: happy sad angry bored relaxed surprised neutral
+#   M <izq> <der>    -> mover las ruedas, velocidad -100..100 (se detiene solo
+#                       si no recibe otra orden en 1 segundo)
+#   S                -> detener todo
+#   V <grados>       -> mover el servo, 0..180
+#   T A | T B        -> probar un motor: 1 s adelante, 1 s atrás
+#   I                -> leer el MPU6050 (aceleración en g e inclinación)
+#   HELP             -> lista de órdenes
+#
+# Seguridad (lo usan niños):
+#   - Velocidad máxima limitada (MAX_SPEED).
+#   - Con "M", si no llega otra orden en WATCHDOG_MS, se detiene.
+#   - Si el MPU6050 detecta que el robot está volcado, apaga los motores.
+
+import sys
+import time
+import select
+import neopixel
+from machine import Pin, PWM, UART, SoftI2C
+
+# ----------------------------------------------------------------------
+# CONFIGURACIÓN (ajustar después de las pruebas con "T A" y "T B")
+# ----------------------------------------------------------------------
+# Pines según el esquema de la placa (RZ7886: BI = atrás, FI = adelante)
+MOTOR_A_BI, MOTOR_A_FI = 10, 9    # PWMA1, PWMA2 -> U2 -> P1
+MOTOR_B_BI, MOTOR_B_FI = 12, 11   # PWMB1, PWMB2 -> U5 -> P2
+PIN_SERVO = 6
+PIN_SDA, PIN_SCL = 8, 7           # buses I2C distintos en hardware: se usa SoftI2C
+PIN_TX, PIN_RX = 0, 1
+PIN_LED = 16                      # LED RGB integrado de la RP2040-Zero
+
+LEFT_IS_A = True      # False si el motor A resulta ser el derecho
+INVERT_A = False      # True si el motor A gira al revés
+INVERT_B = False      # True si el motor B gira al revés
+LED_SWAP_RG = True    # el LED de la RP2040-Zero trae rojo y verde cambiados
+
+MAX_SPEED = 70        # % máximo permitido
+PWM_FREQ = 20000      # Hz, por encima de lo audible
+WATCHDOG_MS = 1000
+TILT_LIMIT = 0.5      # si la gravedad en Z baja de 0.5 g, el robot está volcado
+UART_BAUD = 115200
+
+# ----------------------------------------------------------------------
+# Bailes de cada emoción: lista de (izquierda, derecha, milisegundos)
+# ----------------------------------------------------------------------
+DANCES = {
+    "happy":     [(45, -45, 180), (-45, 45, 180)] * 3,
+    "sad":       [(-25, -25, 900)],
+    "angry":     [(55, 55, 140), (-55, -55, 140)] * 2,
+    "bored":     [(20, -20, 300), (0, 0, 500), (-20, 20, 300)],
+    "relaxed":   [(25, -25, 1200)],
+    "surprised": [(-55, -55, 250), (0, 0, 150), (20, 20, 150)],
+    "neutral":   [],
+}
+
+COLORS = {
+    "happy": (255, 180, 0),
+    "sad": (0, 60, 255),
+    "angry": (255, 0, 0),
+    "bored": (90, 90, 90),
+    "relaxed": (0, 200, 80),
+    "surprised": (170, 0, 255),
+    "neutral": (40, 40, 40),
+}
+
+
+# ----------------------------------------------------------------------
+# Hardware
+# ----------------------------------------------------------------------
+class Motor:
+    """Un canal del RZ7886: PWM en FI = adelante, PWM en BI = atrás."""
+
+    def __init__(self, pin_bi, pin_fi, inverted=False):
+        self.bi = PWM(Pin(pin_bi))
+        self.fi = PWM(Pin(pin_fi))
+        self.bi.freq(PWM_FREQ)
+        self.fi.freq(PWM_FREQ)
+        self.inverted = inverted
+        self.set(0)
+
+    def set(self, speed):
+        speed = max(-MAX_SPEED, min(MAX_SPEED, int(speed)))
+        if self.inverted:
+            speed = -speed
+        duty = int(abs(speed) * 65535 / 100)
+        if speed > 0:
+            self.bi.duty_u16(0)
+            self.fi.duty_u16(duty)
+        elif speed < 0:
+            self.fi.duty_u16(0)
+            self.bi.duty_u16(duty)
+        else:
+            self.fi.duty_u16(0)   # ambos en 0: rueda libre
+            self.bi.duty_u16(0)
+
+
+class Servo:
+    def __init__(self, pin):
+        self.pwm = PWM(Pin(pin))
+        self.pwm.freq(50)
+        self.angle = None
+
+    def set(self, angle):
+        angle = max(0, min(180, int(angle)))
+        # 0.5 ms .. 2.5 ms dentro de un periodo de 20 ms
+        pulse_us = 500 + angle * 2000 // 180
+        self.pwm.duty_u16(pulse_us * 65535 // 20000)
+        self.angle = angle
+
+
+class IMU:
+    """MPU6050 mínimo: solo acelerómetro, para saber si el robot se volcó."""
+    ADDR = 0x68
+
+    def __init__(self, i2c):
+        self.i2c = i2c
+        self.ok = False
+        try:
+            self.i2c.writeto_mem(self.ADDR, 0x6B, b"\x00")  # despertar
+            self.ok = True
+        except OSError:
+            pass
+
+    def accel(self):
+        data = self.i2c.readfrom_mem(self.ADDR, 0x3B, 6)
+        values = []
+        for i in (0, 2, 4):
+            v = (data[i] << 8) | data[i + 1]
+            if v > 32767:
+                v -= 65536
+            values.append(v / 16384)  # rango por defecto: +-2 g
+        return values
+
+
+class Led:
+    def __init__(self, pin):
+        self.np = neopixel.NeoPixel(Pin(pin), 1)
+
+    def set(self, rgb):
+        r, g, b = rgb
+        self.np[0] = (g, r, b) if LED_SWAP_RG else (r, g, b)
+        self.np.write()
+
+
+# ----------------------------------------------------------------------
+# Robot
+# ----------------------------------------------------------------------
+class Robot:
+    def __init__(self):
+        motor_a = Motor(MOTOR_A_BI, MOTOR_A_FI, INVERT_A)
+        motor_b = Motor(MOTOR_B_BI, MOTOR_B_FI, INVERT_B)
+        self.left, self.right = (motor_a, motor_b) if LEFT_IS_A else (motor_b, motor_a)
+        self.motor_a, self.motor_b = motor_a, motor_b
+        self.servo = Servo(PIN_SERVO)
+        self.imu = IMU(SoftI2C(sda=Pin(PIN_SDA), scl=Pin(PIN_SCL), freq=400000))
+        self.led = Led(PIN_LED)
+        self.steps = []          # pasos pendientes del baile
+        self.step_end = 0
+        self.manual_until = 0    # vigilancia de la orden "M"
+        self.tipped = False
+        self.next_imu = 0
+
+    # --- movimiento
+    def drive(self, left, right):
+        if self.tipped:
+            left = right = 0
+        self.left.set(left)
+        self.right.set(right)
+
+    def stop(self):
+        self.steps = []
+        self.manual_until = 0
+        self.drive(0, 0)
+
+    def emotion(self, name):
+        if name not in DANCES:
+            return False
+        self.stop()
+        self.led.set(COLORS[name])
+        self.steps = list(DANCES[name])
+        self.step_end = 0
+        return True
+
+    def manual(self, left, right):
+        self.steps = []
+        self.manual_until = time.ticks_add(time.ticks_ms(), WATCHDOG_MS)
+        self.drive(left, right)
+
+    def test_motor(self, which):
+        motor = self.motor_a if which == "A" else self.motor_b
+        self.stop()
+        motor.set(40)
+        time.sleep_ms(1000)
+        motor.set(-40)
+        time.sleep_ms(1000)
+        motor.set(0)
+
+    # --- se llama muchas veces por segundo
+    def update(self):
+        now = time.ticks_ms()
+
+        if self.manual_until and time.ticks_diff(now, self.manual_until) > 0:
+            self.manual_until = 0
+            self.drive(0, 0)           # no llegaron más órdenes: frenar
+
+        if self.steps and time.ticks_diff(now, self.step_end) >= 0:
+            left, right, ms = self.steps.pop(0)
+            self.drive(left, right)
+            self.step_end = time.ticks_add(now, ms)
+        elif not self.steps and self.step_end and time.ticks_diff(now, self.step_end) >= 0:
+            self.step_end = 0
+            self.drive(0, 0)           # terminó el baile
+
+        if self.imu.ok and time.ticks_diff(now, self.next_imu) >= 0:
+            self.next_imu = time.ticks_add(now, 100)
+            try:
+                _, _, az = self.imu.accel()
+                tipped = az < TILT_LIMIT
+                if tipped and not self.tipped:
+                    self.stop()
+                    self.led.set((255, 0, 0))
+                self.tipped = tipped
+            except OSError:
+                pass
+
+    # --- órdenes de texto
+    def handle(self, line):
+        parts = line.strip().split()
+        if not parts:
+            return None
+        cmd = parts[0].upper()
+        try:
+            if cmd == "PING":
+                return "OK RobotUPS"
+            if cmd == "S":
+                self.stop()
+                return "OK S"
+            if cmd == "E" and len(parts) == 2:
+                name = parts[1].lower()
+                return "OK E " + name if self.emotion(name) else "ERR emocion desconocida"
+            if cmd == "M" and len(parts) == 3:
+                self.manual(int(parts[1]), int(parts[2]))
+                return "OK M"
+            if cmd == "V" and len(parts) == 2:
+                self.servo.set(int(parts[1]))
+                return "OK V %d" % self.servo.angle
+            if cmd == "T" and len(parts) == 2 and parts[1].upper() in ("A", "B"):
+                self.test_motor(parts[1].upper())
+                return "OK T " + parts[1].upper()
+            if cmd == "I":
+                if not self.imu.ok:
+                    return "ERR MPU6050 no encontrado"
+                ax, ay, az = self.imu.accel()
+                return "I %.2f %.2f %.2f %s" % (ax, ay, az, "VOLCADO" if self.tipped else "OK")
+            if cmd in ("HELP", "?"):
+                return "Ordenes: PING, E <emocion>, M <izq> <der>, S, V <grados>, T A|B, I"
+        except ValueError:
+            return "ERR numero invalido"
+        return "ERR orden desconocida: " + line.strip()
+
+
+# ----------------------------------------------------------------------
+# Programa principal
+# ----------------------------------------------------------------------
+def main():
+    robot = Robot()
+    uart = UART(0, baudrate=UART_BAUD, tx=Pin(PIN_TX), rx=Pin(PIN_RX))
+    usb = select.poll()
+    usb.register(sys.stdin, select.POLLIN)
+    usb_buf = ""
+    uart_buf = b""
+
+    robot.led.set(COLORS["neutral"])
+    print("RobotUPS listo. MPU6050:", "OK" if robot.imu.ok else "NO ENCONTRADO")
+    print("Escribe HELP para ver las ordenes.")
+
+    while True:
+        # Órdenes desde el USB (consola de Thonny)
+        while usb.poll(0):
+            ch = sys.stdin.read(1)
+            if ch in ("\n", "\r"):
+                reply = robot.handle(usb_buf)
+                usb_buf = ""
+                if reply:
+                    print(reply)
+            else:
+                usb_buf += ch
+
+        # Órdenes desde la Raspberry Pi (UART)
+        if uart.any():
+            uart_buf += uart.read()
+            while b"\n" in uart_buf:
+                line, uart_buf = uart_buf.split(b"\n", 1)
+                reply = robot.handle(line.decode("utf-8", "ignore"))
+                if reply:
+                    uart.write(reply + "\n")
+            if len(uart_buf) > 200:   # basura sin fin de línea
+                uart_buf = b""
+
+        robot.update()
+        time.sleep_ms(5)
+
+
+main()
