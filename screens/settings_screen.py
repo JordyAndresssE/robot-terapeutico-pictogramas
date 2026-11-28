@@ -1,5 +1,5 @@
 """Ajustes: el terapeuta carga aquí el perfil del niño una sola vez."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import (
     QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget,
 )
@@ -8,10 +8,12 @@ from controllers.main_controller import CONDITIONS, GENDERS, LEVELS
 from screens import routes
 from widgets.choice_group import ChoiceGroup
 from widgets.custom_line_edit import CustomLineEdit
+from widgets.on_screen_keyboard import OnScreenKeyboard
 from widgets.pill_button import PillButton
 
 MIN_AGE, MAX_AGE = 3, 18
 LABEL_STYLE = "font-size: 18px; font-weight: 800; color: #2D3561;"
+LABEL_WIDTH = 120
 
 
 class SettingScreen(QWidget):
@@ -39,15 +41,31 @@ class SettingScreen(QWidget):
         header.addSpacing(10)
         header.addWidget(save_btn)
 
-        # --- formulario
-        form = QGridLayout()
+        # --- nombre (al tocarlo aparece el teclado en pantalla)
+        self.name = CustomLineEdit(placeholder_text="Toca aquí para escribir el nombre")
+        self.name.setMinimumHeight(48)
+        self.name.setStyleSheet(self.name.styleSheet() + "QLineEdit { font-size: 20px; }")
+        self.name.installEventFilter(self)
+        name_row = QHBoxLayout()
+        name_row.setSpacing(18)
+        name_label = QLabel("Nombre")
+        name_label.setFixedWidth(LABEL_WIDTH)
+        name_label.setStyleSheet(LABEL_STYLE)
+        name_row.addWidget(name_label)
+        name_row.addWidget(self.name, 1)
+
+        self.keyboard = OnScreenKeyboard(key_height=50)
+        self.keyboard.target = self.name
+        self.keyboard.done.connect(self.hide_keyboard)
+        self.keyboard.hide()
+
+        # --- resto del perfil (se oculta mientras se escribe)
+        self.options = QWidget()
+        form = QGridLayout(self.options)
+        form.setContentsMargins(0, 0, 0, 0)
         form.setHorizontalSpacing(18)
         form.setVerticalSpacing(12)
         form.setColumnStretch(1, 1)
-
-        self.name = CustomLineEdit(placeholder_text="Nombre del niño")
-        self.name.setMinimumHeight(48)
-        self.name.setStyleSheet(self.name.styleSheet() + "QLineEdit { font-size: 20px; }")
 
         self.age = 8
         self.age_label = QLabel()
@@ -70,7 +88,6 @@ class SettingScreen(QWidget):
         self.level = ChoiceGroup(LEVELS, color="#2EC4A6")
 
         rows = [
-            ("Nombre", self.name),
             ("Edad", age_row),
             ("Es", self.gender),
             ("Condición", self.condition),
@@ -78,6 +95,7 @@ class SettingScreen(QWidget):
         ]
         for row, (text, widget) in enumerate(rows):
             label = QLabel(text)
+            label.setFixedWidth(LABEL_WIDTH)
             label.setStyleSheet(LABEL_STYLE)
             form.addWidget(label, row, 0, Qt.AlignVCenter)
             if isinstance(widget, QHBoxLayout):
@@ -90,7 +108,9 @@ class SettingScreen(QWidget):
 
         layout.addLayout(header)
         layout.addSpacing(4)
-        layout.addLayout(form)
+        layout.addLayout(name_row)
+        layout.addWidget(self.options)
+        layout.addWidget(self.keyboard)
         layout.addWidget(self.error)
         layout.addStretch(1)
 
@@ -108,6 +128,23 @@ class SettingScreen(QWidget):
         """)
         return btn
 
+    def eventFilter(self, obj, event):
+        if obj is self.name and event.type() == QEvent.MouseButtonPress:
+            self.show_keyboard()
+        return super().eventFilter(obj, event)
+
+    def show_keyboard(self):
+        self.name.set_error(False)
+        self.error.setText("")
+        self.options.hide()
+        self.keyboard.show()
+        self.name.setFocus()
+
+    def hide_keyboard(self):
+        self.keyboard.hide()
+        self.options.show()
+        self.name.clearFocus()
+
     def set_age(self, age):
         self.age = max(MIN_AGE, min(MAX_AGE, age))
         self.age_label.setText(f"{self.age} años")
@@ -115,6 +152,7 @@ class SettingScreen(QWidget):
     # Cada vez que se abre, muestra el perfil guardado.
     def showEvent(self, event):
         super().showEvent(event)
+        self.hide_keyboard()
         profile = self.controller.get_profile()
         self.name.setText(profile["name"])
         self.name.set_error(False)
@@ -125,6 +163,7 @@ class SettingScreen(QWidget):
         self.level.set_value(profile["level"])
 
     def save(self):
+        self.hide_keyboard()
         name = self.name.text().strip()
         if not name:
             self.name.set_error(True)
