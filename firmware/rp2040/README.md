@@ -46,6 +46,21 @@ Se avanza **de a un paso**: no pases al siguiente hasta que el anterior funcione
 
    El LED de la placa se enciende de color blanco suave.
 
+### Alternativa sin Thonny
+
+Con la placa conectada por USB y Thonny cerrado, desde PowerShell en la carpeta del repo:
+
+```powershell
+.\firmware\rp2040\subir.ps1 -Port COM4
+```
+
+El script sube `main.py`, comprueba que quedó idéntico, reinicia la placa y
+termina mostrando `OK RobotUPS`. El número de puerto (`COM4`) aparece en el
+Administrador de dispositivos, en "Puertos (COM y LPT)".
+
+> Si una carga se corta a la mitad, desconecta y vuelve a conectar la placa
+> antes de reintentar. Un intento cortado puede dejar `main.py` vacío al reiniciar.
+
 ## Paso 3: probar sin motores (solo USB)
 
 Escribe estas órdenes en la consola de Thonny y presiona Enter:
