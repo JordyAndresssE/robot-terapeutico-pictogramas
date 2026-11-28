@@ -221,7 +221,7 @@ class CaptureScreen(QWidget):
         self.image_label.setStyleSheet("font-size: 20px; color: #8A8FB0;")
 
         # Botón para girar la cámara 90° (queda guardado en device.json)
-        rotate_btn = PillButton("↻", "#9AA3C7", height=48, font_size=26)
+        rotate_btn = PillButton("", "#9AA3C7", icon="rotate.svg", height=48)
         rotate_btn.setFixedWidth(48)
         rotate_btn.clicked.connect(self.rotate_camera)
         top = QHBoxLayout()
