@@ -11,6 +11,14 @@ if [[ ! -f "$VENV_DIR/bin/activate" ]]; then
     exit 1
 fi
 
+# Solo una copia de RobotUPS a la vez (dos copias pelearían por la cámara).
+# El candado se libera solo cuando la app se cierra.
+exec 9>"/tmp/robotups.lock"
+if ! flock -n 9; then
+    echo "RobotUPS ya está abierto." >&2
+    exit 0
+fi
+
 cd "$PROJECT_DIR"
 # shellcheck disable=SC1091
 source "$VENV_DIR/bin/activate"
