@@ -81,3 +81,7 @@ htmlcov/
 # Entorno virtual local
 .venv/
 env/
+
+# Archivos generados por test/probar_servicios.py
+test/prueba_pictograma.jpg
+test/prueba_audio.mp3
