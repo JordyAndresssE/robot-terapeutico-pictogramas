@@ -119,6 +119,10 @@ def step_camera_yolo(image_arg):
         return image_arg
 
     box, score, frame, ms = best
+    if image_arg:
+        # Una foto dada a mano ya suele ser el pictograma: se envía tal cual.
+        print(f"   {OK} Pictograma detectado con confianza {score:.2f} ({ms:.0f} ms por detección)")
+        return image_arg
     h, w = frame.shape[:2]
     x1, y1, x2, y2 = map(int, box)
     crop = frame[max(0, y1):min(h, y2), max(0, x1):min(w, x2)]
