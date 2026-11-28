@@ -15,9 +15,10 @@ import time
 import cv2
 from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import QLabel, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from screens import routes
+from widgets.pill_button import PillButton
 from yolov8 import YOLOv8
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -31,6 +32,11 @@ SCORE_THRESHOLD = 0.8      # confianza para empezar a contar
 HOLD_SECONDS = 3           # tiempo que el pictograma debe mantenerse
 LOST_GRACE = 0.7           # tolera perder la detección este tiempo
 TARGET_IMAGE = "target.jpg"
+ROTATIONS = {
+    90: cv2.ROTATE_90_CLOCKWISE,
+    180: cv2.ROTATE_180,
+    270: cv2.ROTATE_90_COUNTERCLOCKWISE,
+}
 
 
 class SharedFrame:
@@ -64,9 +70,11 @@ class CameraThread(QThread):
     frameReady = Signal(QImage)
     failed = Signal(str)
 
-    def __init__(self, shared: SharedFrame):
+    def __init__(self, shared: SharedFrame, rotation: int = 0):
         super().__init__()
         self.shared = shared
+        # Se puede cambiar en vivo desde la pantalla (botón de girar).
+        self.rotation = rotation
 
     def run(self):
         if sys.platform.startswith("linux"):
@@ -97,6 +105,11 @@ class CameraThread(QThread):
                     self.msleep(20)
                     continue
                 errors = 0
+                # Se gira antes de todo, así YOLO y Ultralytics ven la
+                # imagen derecha aunque la cámara esté montada de cabeza.
+                rotate = ROTATIONS.get(self.rotation)
+                if rotate is not None:
+                    frame = cv2.rotate(frame, rotate)
                 self.shared.put_frame(frame)
 
                 view = frame
@@ -207,7 +220,16 @@ class CaptureScreen(QWidget):
         self.image_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Ignored)
         self.image_label.setStyleSheet("font-size: 20px; color: #8A8FB0;")
 
-        layout.addWidget(hint)
+        # Botón para girar la cámara 90° (queda guardado en device.json)
+        rotate_btn = PillButton("↻", "#9AA3C7", height=48, font_size=26)
+        rotate_btn.setFixedWidth(48)
+        rotate_btn.clicked.connect(self.rotate_camera)
+        top = QHBoxLayout()
+        top.addSpacing(48)
+        top.addWidget(hint, 1)
+        top.addWidget(rotate_btn)
+
+        layout.addLayout(top)
         layout.addWidget(self.image_label, 1)
 
     # La cámara y YOLO solo trabajan mientras esta pantalla se ve.
@@ -224,7 +246,8 @@ class CaptureScreen(QWidget):
             return
         self.image_label.setText("Iniciando cámara...")
         shared = SharedFrame()
-        self.camera = CameraThread(shared)
+        self.shared = shared
+        self.camera = CameraThread(shared, self.controller.get_camera_rotation())
         self.camera.frameReady.connect(self.show_frame)
         self.camera.failed.connect(self.on_camera_failed)
         self.detector = DetectorThread(self.yolov8_detector, shared)
@@ -241,6 +264,13 @@ class CaptureScreen(QWidget):
                 thread.wait(3000)
         self.camera = None
         self.detector = None
+
+    def rotate_camera(self):
+        degrees = (self.controller.get_camera_rotation() + 90) % 360
+        self.controller.set_camera_rotation(degrees)
+        if self.camera is not None:
+            self.camera.rotation = degrees
+            self.shared.set_boxes([])
 
     def show_frame(self, image: QImage):
         if self.camera is None:

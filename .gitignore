@@ -88,3 +88,6 @@ test/prueba_audio.mp3
 
 # Perfil del nino (datos personales, no se suben)
 profile.json
+
+# Ajustes del equipo (rotacion de camara)
+device.json

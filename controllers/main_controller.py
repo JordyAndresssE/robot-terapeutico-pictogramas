@@ -4,6 +4,9 @@ import os
 from PySide6.QtCore import QObject, Signal
 
 PROFILE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profile.json")
+# Ajustes del equipo (no del niño), p. ej. cómo está montada la cámara
+DEVICE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "device.json")
+DEFAULT_DEVICE = {"camera_rotation": 0}
 
 # Opciones del perfil: clave interna -> texto que se muestra
 GENDERS = {"male": "Niño", "female": "Niña"}
@@ -40,6 +43,8 @@ class MainController(QObject):
         self._file_name = ""
         self._profile = dict(DEFAULT_PROFILE)
         self.load_profile()
+        self._device = dict(DEFAULT_DEVICE)
+        self.load_device()
 
     # ---------------------------------------------------------- perfil
     # El terapeuta lo llena una vez en Ajustes; se guarda en profile.json
@@ -65,6 +70,27 @@ class MainController(QObject):
             print(f"No se pudo guardar el perfil: {e}")
         self.profileChanged.emit(self.get_profile())
         self.nameChanged.emit(self.get_name())
+
+    def load_device(self):
+        try:
+            with open(DEVICE_PATH, encoding="utf-8") as f:
+                data = json.load(f)
+            for key in DEFAULT_DEVICE:
+                if key in data:
+                    self._device[key] = data[key]
+        except (OSError, ValueError):
+            pass
+
+    def get_camera_rotation(self) -> int:
+        return int(self._device["camera_rotation"]) % 360
+
+    def set_camera_rotation(self, degrees: int):
+        self._device["camera_rotation"] = int(degrees) % 360
+        try:
+            with open(DEVICE_PATH, "w", encoding="utf-8") as f:
+                json.dump(self._device, f, indent=2)
+        except OSError as e:
+            print(f"No se pudo guardar la rotación de la cámara: {e}")
 
     def get_profile(self) -> dict:
         return dict(self._profile)
