@@ -40,7 +40,7 @@ El usuario que ejecuta la aplicación debe tener acceso a la cámara. Normalment
 ### 2. Descargar el proyecto
 
 ```bash
-git clone https://github.com/JordyAndresssE/roboups.git robotups
+git clone https://github.com/JordyAndresssE/robot-terapeutico-pictogramas.git robotups
 cd robotups
 ```
 
