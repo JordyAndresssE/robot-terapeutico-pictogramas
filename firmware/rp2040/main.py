@@ -44,6 +44,9 @@ INVERT_B = False      # True si el motor B gira al revés
 LED_SWAP_RG = False   # True si "E angry" se ve verde en vez de rojo
 
 MAX_SPEED = 70        # % máximo permitido
+MIN_SPEED = 35        # % mínimo: con menos, el motor solo zumba y no gira (probado)
+KICK_SPEED = 70       # impulso al arrancar desde quieto o al cambiar de sentido
+KICK_MS = 80
 PWM_FREQ = 1000       # Hz: a 20 kHz los motores no se movian con el RZ7886
 WATCHDOG_MS = 1000
 TILT_LIMIT = 0.5      # si la gravedad en Z baja de 0.5 g, el robot está volcado
@@ -54,11 +57,11 @@ UART_BAUD = 115200
 # ----------------------------------------------------------------------
 DANCES = {
     "happy":     [(45, -45, 180), (-45, 45, 180)] * 3,
-    "sad":       [(-25, -25, 900)],
-    "angry":     [(55, 55, 140), (-55, -55, 140)] * 2,
-    "bored":     [(20, -20, 300), (0, 0, 500), (-20, 20, 300)],
-    "relaxed":   [(25, -25, 1200)],
-    "surprised": [(-55, -55, 250), (0, 0, 150), (20, 20, 150)],
+    "sad":       [(-35, -35, 1000)],
+    "angry":     [(60, 60, 250), (0, 0, 100), (-60, -60, 250), (0, 0, 100)] * 2,
+    "bored":     [(35, -35, 350), (0, 0, 500), (-35, 35, 350)],
+    "relaxed":   [(35, -35, 1200)],
+    "surprised": [(-60, -60, 300), (0, 0, 150), (35, 35, 200)],
     "neutral":   [],
 }
 
@@ -85,10 +88,14 @@ class Motor:
         self.bi.freq(PWM_FREQ)
         self.fi.freq(PWM_FREQ)
         self.inverted = inverted
+        self.current = 0
         self.set(0)
 
     def set(self, speed):
         speed = max(-MAX_SPEED, min(MAX_SPEED, int(speed)))
+        if 0 < abs(speed) < MIN_SPEED:
+            speed = MIN_SPEED if speed > 0 else -MIN_SPEED
+        self.current = speed
         if self.inverted:
             speed = -speed
         duty = int(abs(speed) * 65535 / 100)
@@ -173,6 +180,15 @@ class Robot:
     def drive(self, left, right):
         if self.tipped:
             left = right = 0
+        # Impulso: una rueda que arranca desde quieta o cambia de sentido
+        # recibe KICK_SPEED un instante; las dos a la vez, para ir parejas.
+        kick = False
+        for motor, target in ((self.left, left), (self.right, right)):
+            if target and (motor.current == 0 or (motor.current > 0) != (target > 0)):
+                motor.set(KICK_SPEED if target > 0 else -KICK_SPEED)
+                kick = True
+        if kick:
+            time.sleep_ms(KICK_MS)
         self.left.set(left)
         self.right.set(right)
 
