@@ -69,6 +69,7 @@ class FeelingScreen(QWidget):
         # El robot imita la emoción elegida antes de pasar a la cámara.
         self.eyes.set_emotion(emotion)
         self.controller.set_emotion(emotion)
+        self.controller.robot.send_emotion(emotion)   # el robot baila esa emoción
         QTimer.singleShot(1400, self._go_to_capture)
 
     def _go_to_capture(self):

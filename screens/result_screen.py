@@ -152,6 +152,7 @@ class ResultScreen(QWidget):
             self.subtitle.setText("")
             return
         self.eyes.set_emotion("happy")
+        self.controller.robot.send_emotion("happy")
         path = self.audio_path()
 
         if path is not None and path.exists():

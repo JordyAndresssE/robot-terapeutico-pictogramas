@@ -3,6 +3,8 @@ import os
 
 from PySide6.QtCore import QObject, Signal
 
+from controllers.robot_link import RobotLink
+
 PROFILE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profile.json")
 # Ajustes del equipo (no del niño), p. ej. cómo está montada la cámara
 DEVICE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "device.json")
@@ -45,6 +47,8 @@ class MainController(QObject):
         self.load_profile()
         self._device = dict(DEFAULT_DEVICE)
         self.load_device()
+        # Motores del robot (RP2040). Si no está conectada, no hace nada.
+        self.robot = RobotLink()
 
     # ---------------------------------------------------------- perfil
     # El terapeuta lo llena una vez en Ajustes; se guarda en profile.json

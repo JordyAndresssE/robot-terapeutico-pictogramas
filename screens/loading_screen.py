@@ -235,6 +235,7 @@ class LoadingScreen(QWidget):
         if run_id != self.run_id:
             return
         self.eyes.set_emotion("surprised")
+        self.controller.robot.send_emotion("surprised")
         self.status.setText("No reconocí el pictograma.\n¿Lo intentamos otra vez?")
         QTimer.singleShot(3000, self._back_to_camera)
 
