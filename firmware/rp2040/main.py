@@ -44,7 +44,7 @@ INVERT_B = False      # True si el motor B gira al revés
 LED_SWAP_RG = False   # True si "E angry" se ve verde en vez de rojo
 
 MAX_SPEED = 70        # % máximo permitido
-PWM_FREQ = 20000      # Hz, por encima de lo audible
+PWM_FREQ = 1000       # Hz: a 20 kHz los motores no se movian con el RZ7886
 WATCHDOG_MS = 1000
 TILT_LIMIT = 0.5      # si la gravedad en Z baja de 0.5 g, el robot está volcado
 UART_BAUD = 115200

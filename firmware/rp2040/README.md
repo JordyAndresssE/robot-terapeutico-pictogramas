@@ -11,7 +11,7 @@ Se avanza **de a un paso**: no pases al siguiente hasta que el anterior funcione
 | 1. Instalar MicroPython | Solo la RP2040 al PC por USB | Ninguno |
 | 2. Cargar el programa | Solo la RP2040 al PC por USB | Ninguno |
 | 3. LED y sensor | Placa completa, solo USB | Ninguno |
-| 4. Motores | Batería de 12 V, **ruedas en el aire** | Bajo |
+| 4. Motores | 5 V del regulador en CN3, **ruedas en el aire** | Bajo |
 | 5. Emociones | Robot en el piso | Bajo |
 | 6. Conectar a la Raspberry | 3 cables (TX, RX, GND) | Revisar bien los cables |
 
@@ -82,7 +82,9 @@ Si en `E angry` el LED sale verde en vez de rojo, cambia `LED_SWAP_RG` en `main.
 ## Paso 4: probar los motores (ruedas en el aire)
 
 1. **Pon el robot encima de algo para que las ruedas no toquen la mesa.**
-2. Conecta la batería de 12 V a la placa (CN3 y VM).
+2. Alimenta **CN3 con 5 V** desde la salida del regulador XY-3606.
+   **Nunca conectes los 12 V de la batería directo a CN3:** en el esquema esa
+   línea es "5v" y también llega al servo (J1).
 3. Con el USB conectado, escribe:
    - `T A` → un motor gira 1 s hacia adelante y 1 s hacia atrás. Si no alcanza a arrancar, prueba con más fuerza: `T A 65`.
    - `T B` → el otro motor hace lo mismo.
@@ -97,6 +99,27 @@ Si en `E angry` el LED sale verde en vez de rojo, cambia `LED_SWAP_RG` en `main.
 > RP2040-Zero también se alimenta desde el USB. Pregúntale a Cristhian si la
 > placa está pensada para tener **USB y batería a la vez**. Si no, haz las
 > pruebas de motores desconectando el USB después de cargar el programa.
+
+### Pruebas de motores sin USB
+
+Estos programas se cargan **temporalmente** en lugar de `main.py`, para
+probar los motores solo con la batería (USB desconectado). Después hay que
+volver a cargar `main.py`:
+
+```powershell
+.\firmware\rp2040\subir.ps1 -Port COM4 -Source .\firmware\rp2040\prueba_pines.py
+```
+
+| Archivo | Qué hace |
+|---|---|
+| `prueba_pines.py` | Prende un pin a la vez, fijo, 8 s cada uno. LED rojo, amarillo, azul y verde |
+| `prueba_motores.py` | Arranca cada motor de a poco con PWM y anota cada paso en `diag.txt` |
+
+> No dejes estas pruebas corriendo **solo con el USB**: sin la batería, el
+> motor intenta alimentarse desde los pines de la RP2040 y la reinicia.
+
+**Resultado en el robot:** el motor A (P1) es la rueda izquierda, GP9 y GP11
+mueven hacia adelante, y el PWM funciona a 1 000 Hz (a 20 kHz no se movían).
 
 ## Paso 5: emociones (robot en el piso, lejos del borde de la mesa)
 
