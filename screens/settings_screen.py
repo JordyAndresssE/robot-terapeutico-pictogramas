@@ -13,7 +13,7 @@ from widgets.pill_button import PillButton
 
 MIN_AGE, MAX_AGE = 3, 18
 LABEL_STYLE = "font-size: 18px; font-weight: 800; color: #2D3561;"
-LABEL_WIDTH = 120
+LABEL_WIDTH = 145
 
 
 class SettingScreen(QWidget):
