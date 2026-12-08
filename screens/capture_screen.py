@@ -1,4 +1,12 @@
-"""Pantalla de captura: muestra la cámara y detecta el pictograma con YOLOv8.
+"""Pantalla de captura: muestra la cámara y reconoce el pictograma.
+
+Dos modos (DETECTOR en el .env):
+- "recuadro" (por defecto si CLIP está disponible): en pantalla hay un
+  recuadro fijo; CLIP mira lo que hay adentro unas veces por segundo y,
+  cuando da la misma respuesta CONFIRMACIONES veces seguidas, lo acepta.
+  No necesita tarjeta con marco.
+- "yolo": el detector original (models/best.onnx) busca la tarjeta con
+  marco y la acepta si la ve con 80 % durante 3 segundos.
 
 Rendimiento (Raspberry Pi 5):
 - La cámara se lee en su propio hilo y siempre se muestra el cuadro más
@@ -21,6 +29,14 @@ from screens import routes
 from widgets.pill_button import PillButton
 from yolov8 import YOLOv8
 
+try:   # el reconocedor CLIP se carga una sola vez, en loading_screen
+    from screens.loading_screen import clip as CLIP
+except Exception:
+    CLIP = None
+DETECTOR = os.getenv("DETECTOR", "recuadro" if CLIP is not None else "yolo").strip().lower()
+if DETECTOR == "recuadro" and CLIP is None:
+    DETECTOR = "yolo"
+
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "best.onnx")
 
@@ -32,6 +48,16 @@ SCORE_THRESHOLD = 0.8      # confianza para empezar a contar
 HOLD_SECONDS = 3           # tiempo que el pictograma debe mantenerse
 LOST_GRACE = 0.7           # tolera perder la detección este tiempo
 TARGET_IMAGE = "target.jpg"
+RECUADRO = 0.72            # lado del recuadro, respecto del lado corto de la imagen
+CLIP_FPS = 4               # cuántas veces por segundo mira CLIP el recuadro
+CONFIRMACIONES = 3         # misma respuesta seguida para aceptarla (~0,75 s)
+
+
+def caja_central(h, w):
+    """Recuadro fijo, centrado, donde va el pictograma."""
+    lado = int(min(h, w) * RECUADRO)
+    x1, y1 = (w - lado) // 2, (h - lado) // 2
+    return x1, y1, x1 + lado, y1 + lado
 ROTATIONS = {
     90: cv2.ROTATE_90_CLOCKWISE,
     180: cv2.ROTATE_180,
@@ -114,6 +140,9 @@ class CameraThread(QThread):
 
                 view = frame
                 boxes = self.shared.boxes()
+                if DETECTOR == "recuadro" and not boxes:
+                    # recuadro guía, aunque todavía no haya nada adentro
+                    boxes = [(*caja_central(*frame.shape[:2]), 0.0, 0.0)]
                 if boxes:
                     view = frame.copy()
                     for box in boxes:
@@ -186,6 +215,49 @@ class DetectorThread(QThread):
                 self.msleep(int(wait * 1000))
 
 
+class ClipDetectorThread(QThread):
+    """Mira el recuadro con CLIP y acepta cuando la respuesta se repite."""
+    pictogramFound = Signal()
+    guess = Signal(str)
+
+    def __init__(self, shared: SharedFrame):
+        super().__init__()
+        self.shared = shared
+
+    def run(self):
+        from PIL import Image
+        period = 1.0 / CLIP_FPS
+        last_id = -1
+        anterior, seguidas = None, 0
+        while not self.isInterruptionRequested():
+            frame, frame_id = self.shared.latest_frame()
+            if frame is None or frame_id == last_id:
+                self.msleep(15)
+                continue
+            last_id = frame_id
+            t0 = time.monotonic()
+            x1, y1, x2, y2 = caja_central(*frame.shape[:2])
+            recorte = frame[y1:y2, x1:x2].copy()
+            palabra, _, _, _ = CLIP.clasificar(
+                Image.fromarray(cv2.cvtColor(recorte, cv2.COLOR_BGR2RGB)))
+            if palabra is not None and palabra == anterior:
+                seguidas += 1
+            else:
+                seguidas = 1 if palabra is not None else 0
+            anterior = palabra
+            self.guess.emit(palabra or "")
+            progreso = min(1.0, seguidas / CONFIRMACIONES)
+            self.shared.set_boxes([(x1, y1, x2, y2, 1.0, progreso)])
+            if seguidas >= CONFIRMACIONES:
+                cv2.imwrite(TARGET_IMAGE, recorte)
+                self.shared.set_boxes([])
+                self.pictogramFound.emit()
+                return
+            wait = period - (time.monotonic() - t0)
+            if wait > 0:
+                self.msleep(int(wait * 1000))
+
+
 def draw_box(image, x1, y1, x2, y2, score, progress):
     color = (89, 196, 46) if progress > 0 else (255, 141, 76)   # BGR
     cv2.rectangle(image, (x1, y1), (x2, y2), color, 3)
@@ -202,8 +274,10 @@ class CaptureScreen(QWidget):
         super().__init__()
         self.controller = controller
         self.stacked_widget = stacked_widget
-        self.yolov8_detector = YOLOv8(MODEL_PATH, conf_thres=0.5, iou_thres=0.5,
-                                      threads=DETECTION_THREADS)
+        self.yolov8_detector = None
+        if DETECTOR == "yolo":
+            self.yolov8_detector = YOLOv8(MODEL_PATH, conf_thres=0.5, iou_thres=0.5,
+                                          threads=DETECTION_THREADS)
         self.camera = None
         self.detector = None
 
@@ -211,7 +285,10 @@ class CaptureScreen(QWidget):
         layout.setContentsMargins(12, 8, 12, 12)
         layout.setSpacing(6)
 
-        hint = QLabel("Muéstrame un pictograma y mantenlo quieto")
+        hint = QLabel("Pon el pictograma dentro del recuadro" if DETECTOR == "recuadro"
+                      else "Muéstrame un pictograma y mantenlo quieto")
+        self.hint = hint
+        self.hint_base = hint.text()
         hint.setAlignment(Qt.AlignCenter)
         hint.setStyleSheet("font-size: 24px; font-weight: 800; color: #2D3561;")
 
@@ -250,8 +327,13 @@ class CaptureScreen(QWidget):
         self.camera = CameraThread(shared, self.controller.get_camera_rotation())
         self.camera.frameReady.connect(self.show_frame)
         self.camera.failed.connect(self.on_camera_failed)
-        self.detector = DetectorThread(self.yolov8_detector, shared)
+        if DETECTOR == "recuadro":
+            self.detector = ClipDetectorThread(shared)
+            self.detector.guess.connect(self.on_guess)
+        else:
+            self.detector = DetectorThread(self.yolov8_detector, shared)
         self.detector.pictogramFound.connect(self.on_object_identified)
+        self.hint.setText(self.hint_base)
         self.camera.start()
         self.detector.start()
 
@@ -278,6 +360,10 @@ class CaptureScreen(QWidget):
         pixmap = QPixmap.fromImage(image).scaled(
             self.image_label.size(), Qt.KeepAspectRatio, Qt.FastTransformation)
         self.image_label.setPixmap(pixmap)
+
+    def on_guess(self, palabra):
+        # Lo que CLIP cree ver, en vivo
+        self.hint.setText(f"Veo: {palabra}..." if palabra else self.hint_base)
 
     def on_camera_failed(self, message):
         self.image_label.setText(message)
