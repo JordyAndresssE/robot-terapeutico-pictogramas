@@ -24,7 +24,9 @@ MEDIA = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
 DESVIO = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 
 SIMILITUD_MINIMA = 0.80   # imagen de ARASAAC (medido con evaluar.py)
-SEGURIDAD_MINIMA = 0.35   # palabras
+SEGURIDAD_MINIMA = 0.20   # palabras: la primera debe tener al menos esto...
+MARGEN_MINIMO = 0.10      # ...y sacarle esta ventaja a la segunda. Con 511 palabras
+                          # la seguridad se reparte: un gato real dio 21 % contra 9 %.
 
 
 def preprocesar(imagen: Image.Image) -> np.ndarray:
@@ -85,5 +87,6 @@ class ReconocedorCLIP:
         orden = np.argsort(-prob)[:n]
         por_texto = [(self.palabras_txt[i], float(prob[i])) for i in orden]
         ms = (time.perf_counter() - t0) * 1000
-        ok = por_texto[0][1] >= SEGURIDAD_MINIMA
+        ok = (por_texto[0][1] >= SEGURIDAD_MINIMA
+              and por_texto[0][1] - por_texto[1][1] >= MARGEN_MINIMO)
         return (por_texto[0][0] if ok else None), por_texto, "palabras", ms
