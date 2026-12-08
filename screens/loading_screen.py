@@ -87,6 +87,32 @@ def build_prompt(data: dict) -> str:
         '''
 
 
+STORY_LEVEL_TEXT = {
+    "very_simple": "Use very short sentences of at most 8 words each and only very common words. "
+                   "The story must have no more than 50 words.",
+    "simple": "Use short, simple and concrete sentences. The story must have no more than 70 words.",
+    "normal": "Use simple, clear and concrete language. The story must have no more than 100 words.",
+}
+
+
+def build_story_prompt(data: dict) -> str:
+    """Historia corta con varios pictogramas, en el orden en que se mostraron."""
+    condition = CONDITION_TEXT.get(data["condition"], CONDITION_TEXT["tea"])
+    level = STORY_LEVEL_TEXT.get(data["level"], STORY_LEVEL_TEXT["simple"])
+    gender = GENDER_TEXT.get(data["gender"], "a child")
+    lista = ", ".join(f'"{p}"' for p in data["pictograms"])
+    return f'''
+        Write a very short story in Spanish for a child named {data["name"]} who has {condition}.
+        The child showed these pictograms, in this order: {lista}.
+        The story must use every pictogram, in that same order, and connect them in a simple, logical way,
+        like a sentence strip in augmentative communication (PECS).
+        The child is {data["age"]} years old, {gender}, and currently feeling {data["mood"]}.
+        Make the story friendly, calm, concrete and related to the child's daily life.
+        {level}
+        Give the story directly, without a title, placeholders or fields in brackets like [name].
+        '''
+
+
 # Objetos que suelen ser el "soporte" del pictograma (la pantalla del celular,
 # un libro...) y no lo que el pictograma muestra.
 SUPPORT_CLASSES = {"tv", "laptop", "cell phone", "book", "remote"}
@@ -164,9 +190,14 @@ class DataProcessor:
     def run(self):
         run_id, events, profile = self.run_id, self.events, self.profile
         try:
-            events.progress.emit(run_id, "Mirando tu pictograma...")
             t0 = time.monotonic()
-            if clip is not None:
+            pictogramas = profile.get("pictogramas") or []
+            if pictogramas:
+                # Ya reconocidos en la cámara (recuadro + CLIP)
+                name_class = ", ".join(pictogramas)
+                print(f"Pictogramas de la camara: {pictogramas}", flush=True)
+            elif clip is not None:
+                events.progress.emit(run_id, "Mirando tu pictograma...")
                 from PIL import Image
                 name_class, top, fuente, ms = clip.clasificar(Image.open("target.jpg").convert("RGB"))
                 found = [(w, round(v, 2)) for w, v in top]
@@ -177,7 +208,8 @@ class DataProcessor:
                 events.not_recognized.emit(run_id)
                 return
 
-            events.progress.emit(run_id, "Pensando qué contarte...")
+            events.progress.emit(run_id, "Pensando una historia..." if len(pictogramas) > 1
+                                 else "Pensando qué contarte...")
             t0 = time.monotonic()
             file_name = f"salida_{datetime.now().strftime('%Y%m%d_%H%M%S')}.mp3"
             data_promt = {
@@ -185,6 +217,7 @@ class DataProcessor:
                 "mood": profile["mood"],
                 "gender": profile["gender"],
                 "class": name_class,
+                "pictograms": pictogramas or [name_class],
                 "recognizer": "clip" if clip is not None else "ultralytics",
                 "name": profile["name"],
                 "condition": profile["condition"],
@@ -196,7 +229,9 @@ class DataProcessor:
             }
             response = client.chat.completions.create(
                 model="gpt-4o",
-                messages=[{"role": "user", "content": build_prompt(data_promt)}],
+                messages=[{"role": "user", "content": (build_story_prompt(data_promt)
+                                                        if len(pictogramas) > 1
+                                                        else build_prompt(data_promt))}],
                 temperature=0.7,
             )
             text = response.choices[0].message.content
@@ -245,6 +280,7 @@ class LoadingScreen(QWidget):
         profile = {
             "age": c.get_age(), "mood": c.get_emotion(), "gender": c.get_gender(),
             "name": c.get_name(), "condition": c.get_condition(), "level": c.get_level(),
+            "pictogramas": c.get_pictogramas(),
         }
         worker = DataProcessor(profile, self.events, self.run_id)
         threading.Thread(target=worker.run, daemon=True).start()

@@ -217,12 +217,14 @@ class DetectorThread(QThread):
 
 class ClipDetectorThread(QThread):
     """Mira el recuadro con CLIP y acepta cuando la respuesta se repite."""
-    pictogramFound = Signal()
+    pictogramFound = Signal(str)
     guess = Signal(str)
 
-    def __init__(self, shared: SharedFrame):
+    def __init__(self, shared: SharedFrame, evitar: str = ""):
         super().__init__()
         self.shared = shared
+        # en una historia: no aceptar otra vez el pictograma recién tomado
+        self.evitar = evitar
 
     def run(self):
         from PIL import Image
@@ -240,18 +242,23 @@ class ClipDetectorThread(QThread):
             recorte = frame[y1:y2, x1:x2].copy()
             palabra, _, _, _ = CLIP.clasificar(
                 Image.fromarray(cv2.cvtColor(recorte, cv2.COLOR_BGR2RGB)))
+            repetido = palabra is not None and palabra == self.evitar
+            if repetido:
+                self.guess.emit(palabra + " (ya lo tengo)")
+                palabra = None
+            else:
+                self.guess.emit(palabra or "")
             if palabra is not None and palabra == anterior:
                 seguidas += 1
             else:
                 seguidas = 1 if palabra is not None else 0
             anterior = palabra
-            self.guess.emit(palabra or "")
             progreso = min(1.0, seguidas / CONFIRMACIONES)
             self.shared.set_boxes([(x1, y1, x2, y2, 1.0, progreso)])
             if seguidas >= CONFIRMACIONES:
                 cv2.imwrite(TARGET_IMAGE, recorte)
                 self.shared.set_boxes([])
-                self.pictogramFound.emit()
+                self.pictogramFound.emit(palabra)
                 return
             wait = period - (time.monotonic() - t0)
             if wait > 0:
@@ -306,7 +313,14 @@ class CaptureScreen(QWidget):
         top.addWidget(hint, 1)
         top.addWidget(rotate_btn)
 
+        # Historia de varios pictogramas: "Historia (2 de 3): gallina · comer"
+        self.fichas = QLabel("")
+        self.fichas.setAlignment(Qt.AlignCenter)
+        self.fichas.setStyleSheet("font-size: 20px; font-weight: 800; color: #9B6BDF;")
+        self.fichas.hide()
+
         layout.addLayout(top)
+        layout.addWidget(self.fichas)
         layout.addWidget(self.image_label, 1)
 
     # La cámara y YOLO solo trabajan mientras esta pantalla se ve.
@@ -334,6 +348,7 @@ class CaptureScreen(QWidget):
             self.detector = DetectorThread(self.yolov8_detector, shared)
         self.detector.pictogramFound.connect(self.on_object_identified)
         self.hint.setText(self.hint_base)
+        self.actualizar_fichas()
         self.camera.start()
         self.detector.start()
 
@@ -361,6 +376,22 @@ class CaptureScreen(QWidget):
             self.image_label.size(), Qt.KeepAspectRatio, Qt.FastTransformation)
         self.image_label.setPixmap(pixmap)
 
+    def tamano_historia(self):
+        # La historia de varios pictogramas necesita el recuadro con CLIP
+        return self.controller.get_story_size() if DETECTOR == "recuadro" else 1
+
+    def actualizar_fichas(self):
+        n = self.tamano_historia()
+        tomados = self.controller.get_pictogramas()
+        if n <= 1:
+            self.fichas.hide()
+            return
+        texto = f"Historia ({min(len(tomados) + 1, n)} de {n})"
+        if tomados:
+            texto += ":  " + "  ·  ".join(tomados)
+        self.fichas.setText(texto)
+        self.fichas.show()
+
     def on_guess(self, palabra):
         # Lo que CLIP cree ver, en vivo
         self.hint.setText(f"Veo: {palabra}..." if palabra else self.hint_base)
@@ -369,6 +400,28 @@ class CaptureScreen(QWidget):
         self.image_label.setText(message)
         QTimer.singleShot(2500, lambda: self.stacked_widget.setCurrentIndex(routes.MENU))
 
-    def on_object_identified(self):
+    def on_object_identified(self, palabra=""):
+        n = self.tamano_historia()
+        if palabra:
+            self.controller.add_pictograma(palabra)
+        tomados = self.controller.get_pictogramas()
+        if n > 1 and len(tomados) < n and self.camera is not None:
+            # Falta pictograma: la cámara sigue, y CLIP vuelve a mirar en un rato
+            self.hint.setText(f"¡{palabra.capitalize()}! Muéstrame el siguiente")
+            self.actualizar_fichas()
+            self.controller.robot.send_emotion("happy")
+            QTimer.singleShot(1500, lambda: self.siguiente_pictograma(palabra))
+            return
         self.controller.set_yolo(False)
         self.stacked_widget.setCurrentIndex(routes.LOADING)
+
+    def siguiente_pictograma(self, ultimo):
+        if self.camera is None or not self.isVisible():
+            return
+        if self.detector is not None:
+            self.detector.wait(1000)
+        self.detector = ClipDetectorThread(self.shared, evitar=ultimo)
+        self.detector.guess.connect(self.on_guess)
+        self.detector.pictogramFound.connect(self.on_object_identified)
+        self.hint.setText(self.hint_base)
+        self.detector.start()

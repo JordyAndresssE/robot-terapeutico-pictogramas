@@ -14,6 +14,9 @@ DEFAULT_DEVICE = {"camera_rotation": 0}
 GENDERS = {"male": "Niño", "female": "Niña"}
 CONDITIONS = {"tea": "TEA", "tdah": "TDAH", "di": "Discapacidad intelectual"}
 LEVELS = {"very_simple": "Muy simple", "simple": "Simple", "normal": "Normal"}
+# Cuántos pictogramas muestra el niño antes de que el robot hable:
+# 1 = explica ese pictograma; 2 o 3 = cuenta una historia con todos, en orden.
+STORY_SIZES = {"1": "1 (explicar)", "2": "2", "3": "3"}
 
 DEFAULT_PROFILE = {
     "name": "",
@@ -21,6 +24,7 @@ DEFAULT_PROFILE = {
     "gender": "male",
     "condition": "tea",
     "level": "simple",
+    "story_size": "1",
 }
 
 
@@ -40,6 +44,7 @@ class MainController(QObject):
         super().__init__()
         self._emotion = "relaxed"
         self._class_yolo = ""
+        self._pictogramas = []   # pictogramas reconocidos en esta historia, en orden
         self._yolo = False
         self._gpt_prediction = ""
         self._file_name = ""
@@ -139,6 +144,23 @@ class MainController(QObject):
 
     def get_level(self) -> str:
         return self._profile["level"]
+
+    def get_story_size(self) -> int:
+        try:
+            return max(1, min(3, int(self._profile.get("story_size", 1))))
+        except (TypeError, ValueError):
+            return 1
+
+    # --- pictogramas de la historia en curso
+    def reset_pictogramas(self):
+        self._pictogramas = []
+
+    def add_pictograma(self, palabra: str):
+        if palabra:
+            self._pictogramas.append(palabra)
+
+    def get_pictogramas(self) -> list:
+        return list(self._pictogramas)
 
     def get_emotion(self) -> str:
         return self._emotion

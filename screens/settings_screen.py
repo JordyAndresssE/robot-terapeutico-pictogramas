@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (
     QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget,
 )
 
-from controllers.main_controller import CONDITIONS, GENDERS, LEVELS
+from controllers.main_controller import CONDITIONS, GENDERS, LEVELS, STORY_SIZES
 from screens import routes
 from widgets.choice_group import ChoiceGroup
 from widgets.custom_line_edit import CustomLineEdit
@@ -86,12 +86,14 @@ class SettingScreen(QWidget):
         self.gender = ChoiceGroup(GENDERS, color="#FF7A59")
         self.condition = ChoiceGroup(CONDITIONS, color="#4C8DFF")
         self.level = ChoiceGroup(LEVELS, color="#2EC4A6")
+        self.story_size = ChoiceGroup(STORY_SIZES, color="#9B6BDF")
 
         rows = [
             ("Edad", age_row),
             ("Es", self.gender),
             ("Condición", self.condition),
             ("Lenguaje", self.level),
+            ("Pictogramas", self.story_size),
         ]
         for row, (text, widget) in enumerate(rows):
             label = QLabel(text)
@@ -161,6 +163,7 @@ class SettingScreen(QWidget):
         self.gender.set_value(profile["gender"])
         self.condition.set_value(profile["condition"])
         self.level.set_value(profile["level"])
+        self.story_size.set_value(str(profile.get("story_size", "1")))
 
     def save(self):
         self.hide_keyboard()
@@ -175,6 +178,7 @@ class SettingScreen(QWidget):
             "gender": self.gender.value(),
             "condition": self.condition.value(),
             "level": self.level.value(),
+            "story_size": self.story_size.value() or "1",
         })
         self.stacked_widget.setCurrentIndex(routes.MENU)
 

@@ -266,5 +266,6 @@ class ResultScreen(QWidget):
             self.player = None
 
     def retry_event(self):
+        self.controller.reset_pictogramas()
         self.controller.set_yolo(True)
         self.stacked_widget.setCurrentIndex(routes.CAPTURE)
