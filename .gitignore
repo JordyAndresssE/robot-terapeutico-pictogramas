@@ -98,3 +98,7 @@ experimentos/clip_webcam/arasaac/catalogo_es.json
 experimentos/clip_webcam/arasaac/indice.npz
 experimentos/clip_webcam/arasaac/catalogo_en.json
 experimentos/clip_webcam/arasaac/indice_textos.npz
+
+# Modelos CLIP (grandes; se copian a mano a la Raspberry)
+experimentos/clip_webcam/modelos/
+models/clip/

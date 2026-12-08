@@ -30,10 +30,23 @@ service_account_info = {
 }
 if not api_key:
     raise ValueError("La variable de entorno OPENAI_API_KEY no está definida.")
-if not ultralytics_api_key:
-    raise ValueError("La variable de entorno ULTRALYTICS_API_KEY no está definida.")
-if not ultralytics_model_url:
-    raise ValueError("La variable de entorno ULTRALYTICS_MODEL_URL no está definida.")
+# Reconocimiento del pictograma:
+#   "clip"        -> en la Raspberry, sin internet (reconocimiento/clip_onnx.py) [por defecto]
+#   "ultralytics" -> servicio en la nube (necesita ULTRALYTICS_API_KEY y ULTRALYTICS_MODEL_URL)
+# Se elige con RECONOCEDOR en el .env. Si faltan los archivos de CLIP, se usa Ultralytics.
+CLIP_CARPETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "clip")
+RECONOCEDOR = os.getenv("RECONOCEDOR", "clip").strip().lower()
+clip = None
+if RECONOCEDOR == "clip":
+    try:
+        from reconocimiento.clip_onnx import ReconocedorCLIP
+        clip = ReconocedorCLIP(CLIP_CARPETA, hilos=2)
+        print("Reconocedor: CLIP local", flush=True)
+    except Exception as e:
+        print(f"Reconocedor: no se pudo cargar CLIP ({e}); se usa Ultralytics", flush=True)
+        RECONOCEDOR = "ultralytics"
+if RECONOCEDOR != "clip" and not (ultralytics_api_key and ultralytics_model_url):
+    raise ValueError("Faltan ULTRALYTICS_API_KEY / ULTRALYTICS_MODEL_URL en el .env.")
 client = OpenAI(api_key=api_key)
 cred = credentials.Certificate(service_account_info)
 firebase_admin.initialize_app(cred)
@@ -54,6 +67,10 @@ LEVEL_TEXT = {
 GENDER_TEXT = {"male": "a boy", "female": "a girl"}
 
 
+ENGLISH_NOTE = (" The word comes from an English detector: explain the Spanish word for it"
+                " and do not mention English or translations.")
+
+
 def build_prompt(data: dict) -> str:
     """Instrucciones para OpenAI según el perfil del niño y su emoción."""
     condition = CONDITION_TEXT.get(data["condition"], CONDITION_TEXT["tea"])
@@ -61,8 +78,7 @@ def build_prompt(data: dict) -> str:
     gender = GENDER_TEXT.get(data["gender"], "a child")
     return f'''
         Generate an explanatory paragraph in Spanish for a child named {data["name"]} who has {condition},
-        about the object "{data["class"]}". The object name comes from an English detector: explain the
-        Spanish word for it and do not mention English or translations.
+        about "{data["class"]}".{ENGLISH_NOTE if data.get("recognizer") == "ultralytics" else ""}
         The child is {data["age"]} years old, {gender}, and currently feeling {data["mood"]}.
         Help the child understand what it is and how it relates to their daily life, with examples that make
         sense for their age and emotional state. Be friendly, calm and supportive.
@@ -109,6 +125,22 @@ def save_to_firebase(data: dict):
         print(f"No se pudo guardar en Firebase: {e}", flush=True)
 
 
+def reconocer_ultralytics(t0):
+    """Reconocimiento en la nube (el de la tesis original)."""
+    with open("target.jpg", "rb") as f:
+        response = requests.post(
+            ultralytics_model_url,
+            headers={"x-api-key": ultralytics_api_key},
+            data={"imgsz": 640, "conf": 0.25, "iou": 0.45},
+            files={"file": f}, timeout=40)
+    response.raise_for_status()
+    result = response.json()
+    name_class = pick_class(result)
+    found = [(r["name"], round(r["confidence"], 2)) for r in result["images"][0]["results"]]
+    print(f"Ultralytics ({time.monotonic() - t0:.1f}s): {found} -> {name_class}", flush=True)
+    return name_class
+
+
 class ProcessorEvents(QObject):
     """Avisos del procesamiento hacia la pantalla.
 
@@ -134,17 +166,13 @@ class DataProcessor:
         try:
             events.progress.emit(run_id, "Mirando tu pictograma...")
             t0 = time.monotonic()
-            with open("target.jpg", "rb") as f:
-                response = requests.post(
-                    ultralytics_model_url,
-                    headers={"x-api-key": ultralytics_api_key},
-                    data={"imgsz": 640, "conf": 0.25, "iou": 0.45},
-                    files={"file": f}, timeout=40)
-            response.raise_for_status()
-            result = response.json()
-            name_class = pick_class(result)
-            found = [(r["name"], round(r["confidence"], 2)) for r in result["images"][0]["results"]]
-            print(f"Ultralytics ({time.monotonic() - t0:.1f}s): {found} -> {name_class}", flush=True)
+            if clip is not None:
+                from PIL import Image
+                name_class, top, fuente, ms = clip.clasificar(Image.open("target.jpg").convert("RGB"))
+                found = [(w, round(v, 2)) for w, v in top]
+                print(f"CLIP ({ms:.0f} ms, {fuente}): {found} -> {name_class}", flush=True)
+            else:
+                name_class = reconocer_ultralytics(t0)
             if name_class is None:
                 events.not_recognized.emit(run_id)
                 return
@@ -157,6 +185,7 @@ class DataProcessor:
                 "mood": profile["mood"],
                 "gender": profile["gender"],
                 "class": name_class,
+                "recognizer": "clip" if clip is not None else "ultralytics",
                 "name": profile["name"],
                 "condition": profile["condition"],
                 "level": profile["level"],
