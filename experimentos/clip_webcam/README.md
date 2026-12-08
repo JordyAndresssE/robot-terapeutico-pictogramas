@@ -16,11 +16,21 @@ Con 499 pictogramas y "fotos simuladas" de cámara (`evaluar.py`):
 La gallina que capturó el robot: **gallina** (Ultralytics había dicho "pájaro").
 Fotos que no son pictogramas: similitud ≤ 0,67, por eso el mínimo es 0,80.
 
+## Cómo decide
+
+1. Compara la imagen con los **499 pictogramas de ARASAAC**. Si alguno se
+   parece mucho (similitud ≥ 0,80), responde ese. Pantalla: `[ARASAAC]`.
+2. Si no, puede ser una **foto, un objeto real u otra tarjeta**: la compara
+   con **511 palabras** (los nombres de los 499 en inglés + `vocabulario.txt`).
+   Si una palabra llega al 35 %, responde esa. Pantalla: `[palabras]`.
+3. Si ninguna llega, dice **"No estoy seguro"**.
+
 ## Cómo armarlo
 
 ```powershell
 .venv\Scripts\python.exe bajar_arasaac.py arasaac   # descarga las 500 imágenes (~5 MB)
-.venv\Scripts\python.exe indexar.py                 # ~4 min, crea arasaac\indice.npz
+.venv\Scripts\python.exe indexar.py                 # ~4 min, crea los índices de imágenes y palabras
+.venv\Scripts\python.exe indexar.py --solo-textos   # si solo cambiaste vocabulario.txt (segundos)
 .venv\Scripts\python.exe evaluar.py                 # mide la puntería
 .venv\Scripts\python.exe reconocer.py               # prueba con la webcam (Q para salir)
 ```

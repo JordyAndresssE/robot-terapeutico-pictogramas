@@ -1,5 +1,5 @@
 # Vocabulario de pictogramas: una palabra por linea.
-# Formato:  palabra en espanol | descripcion en ingles para CLIP
+# Formato:  palabra en español | descripción en inglés para CLIP
 # CLIP entiende mejor el ingles; la palabra en espanol es la que se muestra.
 # Agrega, borra o corrige lineas libremente. Las lineas con # se ignoran.
 
@@ -7,7 +7,7 @@
 gallina | a hen
 gato | a cat
 perro | a dog
-pajaro | a small bird
+pájaro | a small bird
 pez | a fish
 vaca | a cow
 caballo | a horse
@@ -33,7 +33,7 @@ mesa | a table
 zapato | a shoe
 cepillo de dientes | a toothbrush
 libro | a book
-lapiz | a pencil
+lápiz | a pencil
 mochila | a school backpack
 carro | a car
 juguete | a toy
@@ -44,7 +44,7 @@ beber | a child drinking from a glass
 dormir | a child sleeping in bed
 lavarse los dientes | a child brushing teeth
 lavarse las manos | a child washing hands
-banarse | a child taking a bath
+bañarse | a child taking a bath
 jugar | a child playing with toys
 leer | a child reading a book
 caminar | a child walking

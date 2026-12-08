@@ -17,7 +17,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from reconocer import MODELO, CARPETA
+from reconocer import MODELO, CARPETA, PLANTILLAS, leer_vocabulario
 from transformers import CLIPModel, CLIPProcessor
 
 ARASAAC = os.path.join(CARPETA, "arasaac")
@@ -37,6 +37,43 @@ def sobre_blanco(ruta, escala=1.0):
         lienzo.paste(chica, ((lado - chica.size[0]) // 2, (lado - chica.size[1]) // 2))
         img = lienzo
     return img
+
+
+def sin_tildes(texto):
+    import unicodedata
+    t = unicodedata.normalize("NFD", texto.lower().strip())
+    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+
+
+def textos(modelo=None, proc=None):
+    """Resumen de cada PALABRA (para fotos, objetos u otras tarjetas).
+
+    Junta el nombre en ingles de los pictogramas de ARASAAC con las
+    descripciones de vocabulario.txt (estas tienen prioridad: estan
+    escritas a mano y describen mejor las acciones).
+    """
+    modelo = modelo or CLIPModel.from_pretrained(MODELO).eval()
+    proc = proc or CLIPProcessor.from_pretrained(MODELO)
+    descripcion = {}
+    for s in json.load(open(os.path.join(ARASAAC, "seleccion_500.json"), encoding="utf-8")):
+        if s.get("ingles"):
+            descripcion.setdefault(s["palabra"], s["ingles"])
+    # Misma palabra con o sin tilde ("lapiz" = "lápiz"): se usa la de ARASAAC
+    # con la descripcion de vocabulario.txt.
+    por_clave = {sin_tildes(w): w for w in descripcion}
+    for es, en in zip(*leer_vocabulario()):
+        descripcion[por_clave.get(sin_tildes(es), es)] = en
+    palabras = list(descripcion)
+    frases = [p.format(descripcion[w]) for w in palabras for p in PLANTILLAS]
+    with torch.no_grad():
+        ent = proc(text=frases, return_tensors="pt", padding=True)
+        e = modelo.text_projection(modelo.text_model(**ent).pooler_output)
+        e = e / e.norm(dim=-1, keepdim=True)
+        e = e.reshape(len(palabras), len(PLANTILLAS), -1).mean(dim=1)
+        e = e / e.norm(dim=-1, keepdim=True)
+    np.savez_compressed(os.path.join(ARASAAC, "indice_textos.npz"),
+                        embeddings=e.numpy().astype(np.float32), palabras=np.array(palabras))
+    print(f"{len(palabras)} palabras con su resumen de texto")
 
 
 def main():
@@ -70,4 +107,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--solo-textos" not in sys.argv:
+        main()
+    textos()

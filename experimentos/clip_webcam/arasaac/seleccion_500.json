@@ -7,7 +7,8 @@
    "corporal hygiene",
    "hygiene product",
    "routine"
-  ]
+  ],
+  "ingles": "brush teeth"
  },
  {
   "id": 8975,
@@ -16,7 +17,8 @@
    "verb",
    "corporal hygiene",
    "routine"
-  ]
+  ],
+  "ingles": "wash the hands"
  },
  {
   "id": 2271,
@@ -25,7 +27,8 @@
    "verb",
    "corporal hygiene",
    "building facility"
-  ]
+  ],
+  "ingles": "bathe"
  },
  {
   "id": 2371,
@@ -34,7 +37,8 @@
    "verb",
    "corporal hygiene",
    "routine"
-  ]
+  ],
+  "ingles": "have a shower"
  },
  {
   "id": 2430,
@@ -43,7 +47,8 @@
    "building facility",
    "construction",
    "residential building"
-  ]
+  ],
+  "ingles": "toilet"
  },
  {
   "id": 2781,
@@ -55,7 +60,8 @@
    "routine",
    "fashion",
    "accessories"
-  ]
+  ],
+  "ingles": "dress"
  },
  {
   "id": 2512,
@@ -66,7 +72,8 @@
    "hygiene product",
    "hairdresser",
    "routine"
-  ]
+  ],
+  "ingles": "comb"
  },
  {
   "id": 4625,
@@ -75,7 +82,8 @@
    "verb",
    "event",
    "feeding"
-  ]
+  ],
+  "ingles": "breakfast"
  },
  {
   "id": 28206,
@@ -84,7 +92,8 @@
    "verb",
    "event",
    "feeding"
-  ]
+  ],
+  "ingles": "mid-morning snack"
  },
  {
   "id": 4593,
@@ -93,7 +102,8 @@
    "verb",
    "event",
    "feeding"
-  ]
+  ],
+  "ingles": "eat dinner"
  },
  {
   "id": 2381,
@@ -101,7 +111,8 @@
   "categorias": [
    "verb",
    "senses"
-  ]
+  ],
+  "ingles": "hear"
  },
  {
   "id": 2474,
@@ -109,7 +120,8 @@
   "categorias": [
    "verb",
    "senses"
-  ]
+  ],
+  "ingles": "see"
  },
  {
   "id": 6023,
@@ -117,7 +129,8 @@
   "categorias": [
    "verb",
    "human response"
-  ]
+  ],
+  "ingles": "embrace"
  },
  {
   "id": 3082,
@@ -126,7 +139,8 @@
    "educational building",
    "educational_building",
    "educational institution"
-  ]
+  ],
+  "ingles": "school"
  },
  {
   "id": 2456,
@@ -134,14 +148,16 @@
   "categorias": [
    "educational staff",
    "education professionals"
-  ]
+  ],
+  "ingles": "teacher"
  },
  {
   "id": 2423,
   "palabra": "hermano",
   "categorias": [
    "family"
-  ]
+  ],
+  "ingles": "brother"
  },
  {
   "id": 2242,
@@ -150,7 +166,8 @@
    "clothes",
    "core vocabulary-object",
    "fashion"
-  ]
+  ],
+  "ingles": "coat"
  },
  {
   "id": 23710,
@@ -159,7 +176,8 @@
    "elderly",
    "family",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "grandmother"
  },
  {
   "id": 23718,
@@ -168,7 +186,8 @@
    "elderly",
    "family",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "grandfather"
  },
  {
   "id": 37195,
@@ -176,7 +195,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "caress"
  },
  {
   "id": 2874,
@@ -184,7 +204,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "olives"
  },
  {
   "id": 5898,
@@ -192,7 +213,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "diary"
  },
  {
   "id": 2648,
@@ -200,7 +222,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "yellow"
  },
  {
   "id": 5379,
@@ -211,7 +234,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "core vocabulary-movement"
-  ]
+  ],
+  "ingles": "park"
  },
  {
   "id": 2258,
@@ -219,7 +243,8 @@
   "categorias": [
    "furniture",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "wardrobe"
  },
  {
   "id": 4869,
@@ -227,7 +252,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "blue"
  },
  {
   "id": 2270,
@@ -240,7 +266,8 @@
    "beach",
    "core vocabulary-object",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "swimsuit"
  },
  {
   "id": 8043,
@@ -248,7 +275,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "white"
  },
  {
   "id": 4935,
@@ -257,7 +285,8 @@
    "toy",
    "educational material",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "construction"
  },
  {
   "id": 5929,
@@ -265,7 +294,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "bounce"
  },
  {
   "id": 2291,
@@ -280,7 +310,8 @@
    "core vocabulary-living being",
    "core vocabulary-time",
    "agriculture"
-  ]
+  ],
+  "ingles": "donkey"
  },
  {
   "id": 2294,
@@ -294,7 +325,8 @@
    "core vocabulary-living being",
    "animal",
    "sport"
-  ]
+  ],
+  "ingles": "horse"
  },
  {
   "id": 25887,
@@ -308,7 +340,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "goat"
  },
  {
   "id": 2298,
@@ -316,7 +349,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "socks"
  },
  {
   "id": 2303,
@@ -324,7 +358,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "underpants"
  },
  {
   "id": 8522,
@@ -338,7 +373,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "camel"
  },
  {
   "id": 13640,
@@ -346,7 +382,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "shirt"
  },
  {
   "id": 2309,
@@ -354,7 +391,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "T-shirt"
  },
  {
   "id": 2313,
@@ -366,7 +404,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "kangaroo"
  },
  {
   "id": 2316,
@@ -376,7 +415,8 @@
    "core vocabulary-feeding",
    "food",
    "animal"
-  ]
+  ],
+  "ingles": "meat"
  },
  {
   "id": 3233,
@@ -384,7 +424,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "folder"
  },
  {
   "id": 2324,
@@ -396,7 +437,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "zebra"
  },
  {
   "id": 2694,
@@ -406,7 +448,8 @@
    "routine",
    "core vocabulary-object",
    "odontology"
-  ]
+  ],
+  "ingles": "brush"
  },
  {
   "id": 24972,
@@ -420,7 +463,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "pig"
  },
  {
   "id": 2329,
@@ -428,7 +472,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "cherries"
  },
  {
   "id": 2698,
@@ -436,7 +481,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "waistcoat"
  },
  {
   "id": 2699,
@@ -446,7 +492,8 @@
    "routine",
    "core vocabulary-object",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "shampoo"
  },
  {
   "id": 4872,
@@ -455,7 +502,8 @@
    "clothes",
    "core vocabulary-object",
    "fashion"
-  ]
+  ],
+  "ingles": "jacket"
  },
  {
   "id": 2332,
@@ -465,7 +513,8 @@
    "clothes",
    "core vocabulary-leisure",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "tracksuit"
  },
  {
   "id": 4604,
@@ -475,7 +524,8 @@
    "color",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "clear"
  },
  {
   "id": 2342,
@@ -486,7 +536,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "cook"
  },
  {
   "id": 10148,
@@ -494,7 +545,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "take"
  },
  {
   "id": 13024,
@@ -504,7 +556,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "hand in hand"
  },
  {
   "id": 6888,
@@ -514,7 +567,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "take the arm"
  },
  {
   "id": 2709,
@@ -524,7 +578,8 @@
    "work tool",
    "carpentry",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "glue"
  },
  {
   "id": 4611,
@@ -533,7 +588,8 @@
    "event",
    "food",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "lunch"
  },
  {
   "id": 6457,
@@ -551,7 +607,8 @@
    "educational material",
    "sport material",
    "medicine"
-  ]
+  ],
+  "ingles": "buy"
  },
  {
   "id": 2351,
@@ -564,7 +621,8 @@
    "hunting",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "rabbit"
  },
  {
   "id": 24208,
@@ -572,7 +630,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "get"
  },
  {
   "id": 2714,
@@ -583,7 +642,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "mathematics"
-  ]
+  ],
+  "ingles": "count"
  },
  {
   "id": 2547,
@@ -595,7 +655,8 @@
    "core vocabulary-communication",
    "core vocabulary-education",
    "object"
-  ]
+  ],
+  "ingles": "cut out"
  },
  {
   "id": 2722,
@@ -607,7 +668,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "sew"
  },
  {
   "id": 2364,
@@ -617,7 +679,8 @@
    "library science",
    "educational material",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "tale"
  },
  {
   "id": 28431,
@@ -625,7 +688,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "give"
  },
  {
   "id": 11228,
@@ -633,7 +697,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "homework"
  },
  {
   "id": 2858,
@@ -643,7 +708,8 @@
    "routine",
    "core vocabulary-object",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "toothpaste"
  },
  {
   "id": 2735,
@@ -651,7 +717,8 @@
   "categorias": [
    "hygiene product",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "deodorant"
  },
  {
   "id": 8088,
@@ -664,7 +731,8 @@
    "core vocabulary-communication",
    "core vocabulary-education",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "draw"
  },
  {
   "id": 11227,
@@ -672,7 +740,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "dates"
  },
  {
   "id": 5447,
@@ -680,7 +749,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "drop"
  },
  {
   "id": 2372,
@@ -693,7 +763,8 @@
    "wild animal",
    "domestic animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "elephant"
  },
  {
   "id": 2380,
@@ -703,7 +774,8 @@
    "educational task",
    "core vocabulary-communication",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "write"
  },
  {
   "id": 8573,
@@ -711,7 +783,8 @@
   "categorias": [
    "hygiene product",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "mirror"
  },
  {
   "id": 2749,
@@ -720,7 +793,8 @@
    "hygiene product",
    "core vocabulary-object",
    "corporal hygiene"
-  ]
+  ],
+  "ingles": "sponge"
  },
  {
   "id": 5465,
@@ -728,7 +802,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "be"
  },
  {
   "id": 2391,
@@ -736,7 +811,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "skirt"
  },
  {
   "id": 2392,
@@ -744,7 +820,8 @@
   "categorias": [
    "family",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "family"
  },
  {
   "id": 10310,
@@ -752,7 +829,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "file"
  },
  {
   "id": 8587,
@@ -763,7 +841,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "core vocabulary-document"
-  ]
+  ],
+  "ingles": "photocopy"
  },
  {
   "id": 2400,
@@ -771,7 +850,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "strawberry"
  },
  {
   "id": 28339,
@@ -779,7 +859,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "fruit"
  },
  {
   "id": 2403,
@@ -793,7 +874,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "hen"
  },
  {
   "id": 2408,
@@ -801,7 +883,8 @@
   "categorias": [
    "toy",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "balloon"
  },
  {
   "id": 5514,
@@ -809,7 +892,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "put in"
  },
  {
   "id": 28485,
@@ -821,7 +905,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "worm"
  },
  {
   "id": 11749,
@@ -829,7 +914,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "make"
  },
  {
   "id": 2422,
@@ -837,7 +923,8 @@
   "categorias": [
    "family",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "sister"
  },
  {
   "id": 8094,
@@ -847,7 +934,8 @@
    "routine",
    "core vocabulary-object",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "soap"
  },
  {
   "id": 2436,
@@ -855,7 +943,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "jersey"
  },
  {
   "id": 2437,
@@ -867,7 +956,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "giraffe"
  },
  {
   "id": 2438,
@@ -875,7 +965,8 @@
   "categorias": [
    "vegetable",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "green beans"
  },
  {
   "id": 36405,
@@ -884,7 +975,8 @@
    "educational material",
    "game",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "educational games"
  },
  {
   "id": 9813,
@@ -896,7 +988,8 @@
    "core vocabulary-leisure",
    "core vocabulary-time",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "toys"
  },
  {
   "id": 2950,
@@ -908,7 +1001,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "wall lizard"
  },
  {
   "id": 25187,
@@ -920,7 +1014,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "lion"
  },
  {
   "id": 25191,
@@ -931,7 +1026,8 @@
    "literature",
    "core vocabulary-education",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "book"
  },
  {
   "id": 2940,
@@ -939,7 +1035,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "lilac"
  },
  {
   "id": 3351,
@@ -949,7 +1046,8 @@
    "cleaning product",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "clean"
  },
  {
   "id": 3022,
@@ -957,7 +1055,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "lemon"
  },
  {
   "id": 5892,
@@ -969,7 +1068,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "wolf"
  },
  {
   "id": 2440,
@@ -977,7 +1077,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "pencil"
  },
  {
   "id": 2458,
@@ -985,7 +1086,8 @@
   "categorias": [
    "family",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "mum"
  },
  {
   "id": 2462,
@@ -993,7 +1095,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "apple"
  },
  {
   "id": 2469,
@@ -1001,7 +1104,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "melon"
  },
  {
   "id": 3129,
@@ -1009,7 +1113,8 @@
   "categorias": [
    "furniture",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "table"
  },
  {
   "id": 2477,
@@ -1021,7 +1126,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "monkey"
  },
  {
   "id": 26238,
@@ -1029,7 +1135,8 @@
   "categorias": [
    "toy",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "doll"
  },
  {
   "id": 2483,
@@ -1038,7 +1145,8 @@
    "fruit",
    "core vocabulary-feeding",
    "food"
-  ]
+  ],
+  "ingles": "orange"
  },
  {
   "id": 37160,
@@ -1048,7 +1156,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "need"
  },
  {
   "id": 2886,
@@ -1056,7 +1165,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "black"
  },
  {
   "id": 4710,
@@ -1066,7 +1176,8 @@
    "color",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "dark"
  },
  {
   "id": 2489,
@@ -1080,7 +1191,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "sheep"
  },
  {
   "id": 2565,
@@ -1088,7 +1200,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "trousers"
  },
  {
   "id": 8349,
@@ -1096,7 +1209,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "paper"
  },
  {
   "id": 2862,
@@ -1106,7 +1220,8 @@
    "routine",
    "core vocabulary-object",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "toilet paper"
  },
  {
   "id": 31146,
@@ -1114,7 +1229,8 @@
   "categorias": [
    "family",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "dad"
  },
  {
   "id": 2503,
@@ -1122,7 +1238,8 @@
   "categorias": [
    "vegetable",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "potato"
  },
  {
   "id": 22017,
@@ -1130,7 +1247,8 @@
   "categorias": [
    "hygiene product",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "nappy"
  },
  {
   "id": 17288,
@@ -1140,7 +1258,8 @@
    "core vocabulary-object",
    "fashion",
    "clothes"
-  ]
+  ],
+  "ingles": "handkerchief"
  },
  {
   "id": 2511,
@@ -1151,7 +1270,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "paste"
  },
  {
   "id": 2852,
@@ -1161,7 +1281,8 @@
    "routine",
    "core vocabulary-object",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "comb"
  },
  {
   "id": 3241,
@@ -1170,7 +1291,8 @@
    "toy",
    "beach",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "ball"
  },
  {
   "id": 2561,
@@ -1179,7 +1301,8 @@
    "fruit",
    "core vocabulary-feeding",
    "feeding"
-  ]
+  ],
+  "ingles": "pear"
  },
  {
   "id": 35673,
@@ -1187,7 +1310,8 @@
   "categorias": [
    "hygiene product",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "perfume"
  },
  {
   "id": 7202,
@@ -1200,7 +1324,8 @@
    "pet",
    "domestic animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "dog"
  },
  {
   "id": 2522,
@@ -1208,7 +1333,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "pyjama"
  },
  {
   "id": 2523,
@@ -1216,7 +1342,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "paintbrush"
  },
  {
   "id": 2348,
@@ -1226,7 +1353,8 @@
    "educational task",
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "paint"
  },
  {
   "id": 2526,
@@ -1234,7 +1362,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "blackboard"
  },
  {
   "id": 2529,
@@ -1242,7 +1371,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "plasticine"
  },
  {
   "id": 2530,
@@ -1250,7 +1380,8 @@
   "categorias": [
    "fruit",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "banana"
  },
  {
   "id": 2533,
@@ -1264,7 +1395,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "chicken"
  },
  {
   "id": 6989,
@@ -1273,7 +1405,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "object"
-  ]
+  ],
+  "ingles": "put"
  },
  {
   "id": 26845,
@@ -1281,7 +1414,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "prize"
  },
  {
   "id": 2538,
@@ -1289,7 +1423,8 @@
   "categorias": [
    "educational material",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "hole punch"
  },
  {
   "id": 2540,
@@ -1299,7 +1434,8 @@
    "educational material",
    "core vocabulary-leisure",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "puzzle"
  },
  {
   "id": 5441,
@@ -1313,7 +1449,8 @@
    "educational material",
    "sport material",
    "toy"
-  ]
+  ],
+  "ingles": "want"
  },
  {
   "id": 28473,
@@ -1325,7 +1462,8 @@
    "river animal",
    "terrestrial animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "frog"
  },
  {
   "id": 7225,
@@ -1338,7 +1476,8 @@
    "object",
    "fashion",
    "clothes"
-  ]
+  ],
+  "ingles": "stripy"
  },
  {
   "id": 2816,
@@ -1348,7 +1487,8 @@
    "gardening",
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "water"
  },
  {
   "id": 7233,
@@ -1357,7 +1497,8 @@
    "clothes",
    "categorization",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "clothes"
  },
  {
   "id": 5568,
@@ -1365,7 +1506,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "take out"
  },
  {
   "id": 2566,
@@ -1376,7 +1518,8 @@
    "routine",
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "dry"
  },
  {
   "id": 2568,
@@ -1389,7 +1532,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "snake"
  },
  {
   "id": 6215,
@@ -1397,7 +1541,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "put down"
  },
  {
   "id": 2576,
@@ -1405,7 +1550,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "bra"
  },
  {
   "id": 7271,
@@ -1413,7 +1559,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "have"
  },
  {
   "id": 28429,
@@ -1421,7 +1568,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "finish"
  },
  {
   "id": 2590,
@@ -1433,7 +1581,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "tiger"
  },
  {
   "id": 36673,
@@ -1441,7 +1590,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "throw out"
  },
  {
   "id": 3293,
@@ -1451,7 +1601,8 @@
    "senses",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "touch"
  },
  {
   "id": 2594,
@@ -1459,7 +1610,8 @@
   "categorias": [
    "vegetable",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "tomato"
  },
  {
   "id": 17330,
@@ -1472,7 +1624,8 @@
    "core vocabulary-communication",
    "core vocabulary-object",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "toast"
  },
  {
   "id": 26897,
@@ -1480,7 +1633,8 @@
   "categorias": [
    "toy",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "puppet"
  },
  {
   "id": 2609,
@@ -1494,7 +1648,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "cow"
  },
  {
   "id": 6652,
@@ -1505,7 +1660,8 @@
    "usual verbs",
    "core vocabulary-work",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "sell"
  },
  {
   "id": 4887,
@@ -1513,7 +1669,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "green"
  },
  {
   "id": 29131,
@@ -1523,7 +1680,8 @@
    "categorization",
    "core vocabulary-feeding",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "vegetable"
  },
  {
   "id": 6156,
@@ -1537,7 +1695,8 @@
    "educational material",
    "sport material",
    "toy"
-  ]
+  ],
+  "ingles": "I do not want"
  },
  {
   "id": 24823,
@@ -1551,7 +1710,8 @@
    "domestic animal",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "bee"
  },
  {
   "id": 24825,
@@ -1559,7 +1719,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "open"
  },
  {
   "id": 35531,
@@ -1569,7 +1730,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "bored"
  },
  {
   "id": 34824,
@@ -1577,7 +1739,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "rinse"
  },
  {
   "id": 6027,
@@ -1587,7 +1750,8 @@
    "routine",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "go to bed"
  },
  {
   "id": 35533,
@@ -1597,7 +1761,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "happy"
  },
  {
   "id": 6898,
@@ -1607,7 +1772,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "love"
  },
  {
   "id": 6046,
@@ -1617,7 +1783,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "cheer up"
  },
  {
   "id": 6047,
@@ -1627,7 +1794,8 @@
    "birthday",
    "core vocabulary-communication",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "extinguish the candle"
  },
  {
   "id": 6905,
@@ -1635,7 +1803,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "pile up"
  },
  {
   "id": 37810,
@@ -1644,7 +1813,8 @@
    "usual verbs",
    "educational task",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "learn"
  },
  {
   "id": 2254,
@@ -1658,7 +1828,8 @@
    "wild animal",
    "core vocabulary-living being",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "spider"
  },
  {
   "id": 25815,
@@ -1670,7 +1841,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "squirrel"
  },
  {
   "id": 35535,
@@ -1680,7 +1852,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "scared"
  },
  {
   "id": 32648,
@@ -1689,7 +1862,8 @@
    "usual verbs",
    "human response",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "help"
  },
  {
   "id": 6052,
@@ -1699,7 +1873,8 @@
    "dance",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "dance"
  },
  {
   "id": 35747,
@@ -1709,7 +1884,8 @@
    "dance",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "dance"
  },
  {
   "id": 24723,
@@ -1717,7 +1893,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "descend"
  },
  {
   "id": 6058,
@@ -1728,7 +1905,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "building facility"
-  ]
+  ],
+  "ingles": "bathe"
  },
  {
   "id": 6061,
@@ -1738,7 +1916,8 @@
    "beverage",
    "basic needs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "drink"
  },
  {
   "id": 6947,
@@ -1746,7 +1925,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "search"
  },
  {
   "id": 6067,
@@ -1756,7 +1936,8 @@
    "work accident",
    "core vocabulary-communication",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "fall"
  },
  {
   "id": 25900,
@@ -1764,7 +1945,8 @@
   "categorias": [
    "furniture",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "bed"
  },
  {
   "id": 37360,
@@ -1773,7 +1955,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "object"
-  ]
+  ],
+  "ingles": "change"
  },
  {
   "id": 6044,
@@ -1783,7 +1966,8 @@
    "basic needs",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "walk"
  },
  {
   "id": 35537,
@@ -1797,7 +1981,8 @@
    "core vocabulary-knowledge",
    "core vocabulary-living being",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "tired"
  },
  {
   "id": 6960,
@@ -1806,7 +1991,8 @@
    "musical art",
    "usual verbs",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "sing"
  },
  {
   "id": 8061,
@@ -1817,7 +2003,8 @@
    "oviparous",
    "terrestrial animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "snail"
  },
  {
   "id": 2686,
@@ -1826,7 +2013,8 @@
    "sweets",
    "core vocabulary-feeding",
    "food"
-  ]
+  ],
+  "ingles": "sweet"
  },
  {
   "id": 8983,
@@ -1834,7 +2022,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "support"
  },
  {
   "id": 6964,
@@ -1845,7 +2034,8 @@
    "document",
    "person according to their age",
    "domestic animal"
-  ]
+  ],
+  "ingles": "house"
  },
  {
   "id": 24976,
@@ -1853,7 +2043,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "close"
  },
  {
   "id": 25940,
@@ -1862,7 +2053,8 @@
    "ultra-processed food",
    "core vocabulary-feeding",
    "food"
-  ]
+  ],
+  "ingles": "chocolate"
  },
  {
   "id": 4927,
@@ -1870,7 +2062,8 @@
   "categorias": [
    "clothes",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "raincoat"
  },
  {
   "id": 37361,
@@ -1880,7 +2073,8 @@
    "educational task",
    "core vocabulary-communication",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "classify"
  },
  {
   "id": 25966,
@@ -1888,7 +2082,8 @@
   "categorias": [
    "toy",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "toy kitchen"
  },
  {
   "id": 7075,
@@ -1896,7 +2091,8 @@
   "categorias": [
    "color",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "colour"
  },
  {
   "id": 5431,
@@ -1904,7 +2100,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "begin"
  },
  {
   "id": 6456,
@@ -1915,7 +2112,8 @@
    "basic needs",
    "core vocabulary-communication",
    "gastronomy"
-  ]
+  ],
+  "ingles": "eat"
  },
  {
   "id": 38900,
@@ -1923,7 +2121,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "share"
  },
  {
   "id": 6458,
@@ -1932,7 +2131,8 @@
    "usual verbs",
    "land transport",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "drive"
  },
  {
   "id": 35547,
@@ -1942,7 +2142,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "content"
  },
  {
   "id": 6465,
@@ -1953,7 +2154,8 @@
    "core vocabulary-communication",
    "animal",
    "person according to their age"
-  ]
+  ],
+  "ingles": "run"
  },
  {
   "id": 2361,
@@ -1962,7 +2164,8 @@
    "toy",
    "beach",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "bucket and spade"
  },
  {
   "id": 9693,
@@ -1972,7 +2175,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "say"
  },
  {
   "id": 6493,
@@ -1981,7 +2185,8 @@
    "verb",
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "disappear"
  },
  {
   "id": 11233,
@@ -1992,7 +2197,8 @@
    "routine",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "undress"
  },
  {
   "id": 8989,
@@ -2002,7 +2208,8 @@
    "routine",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "wake up"
  },
  {
   "id": 24733,
@@ -2012,7 +2219,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "fun"
  },
  {
   "id": 6479,
@@ -2022,7 +2230,8 @@
    "basic needs",
    "routine",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "sleep"
  },
  {
   "id": 26803,
@@ -2033,7 +2242,8 @@
    "routine",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "have a shower"
  },
  {
   "id": 6485,
@@ -2041,7 +2251,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "push"
  },
  {
   "id": 24742,
@@ -2049,7 +2260,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "find"
  },
  {
   "id": 35539,
@@ -2059,7 +2271,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "angry"
  },
  {
   "id": 34846,
@@ -2067,7 +2280,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "soap"
  },
  {
   "id": 11694,
@@ -2075,7 +2289,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "choose"
  },
  {
   "id": 16697,
@@ -2083,7 +2298,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "wait"
  },
  {
   "id": 13370,
@@ -2093,7 +2309,8 @@
    "body position",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "stand"
  },
  {
   "id": 13630,
@@ -2103,7 +2320,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "I am fine"
  },
  {
   "id": 37182,
@@ -2113,7 +2331,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "I'm not okay!"
  },
  {
   "id": 6495,
@@ -2123,7 +2342,8 @@
    "educational task",
    "core vocabulary-communication",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "study"
  },
  {
   "id": 34371,
@@ -2131,7 +2351,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "rub"
  },
  {
   "id": 7114,
@@ -2144,7 +2365,8 @@
    "pet",
    "domestic animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "cat"
  },
  {
   "id": 6552,
@@ -2153,7 +2375,8 @@
    "usual verbs",
    "disruptive behavior",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "shout"
  },
  {
   "id": 7124,
@@ -2164,7 +2387,8 @@
    "food",
    "core vocabulary-communication",
    "feeding"
-  ]
+  ],
+  "ingles": "like"
  },
  {
   "id": 9001,
@@ -2172,7 +2396,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "there is"
  },
  {
   "id": 6517,
@@ -2182,7 +2407,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "speak"
  },
  {
   "id": 35347,
@@ -2192,7 +2418,8 @@
    "basic needs",
    "routine",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "ca-ca"
  },
  {
   "id": 16713,
@@ -2202,7 +2429,8 @@
    "basic needs",
    "routine",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "pee"
  },
  {
   "id": 32528,
@@ -2212,7 +2440,8 @@
    "body sensation",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "uncomfortable"
  },
  {
   "id": 8142,
@@ -2220,7 +2449,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "go"
  },
  {
   "id": 6537,
@@ -2230,7 +2460,8 @@
    "traditional game",
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "play"
  },
  {
   "id": 8977,
@@ -2241,7 +2472,8 @@
    "routine",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "wash"
  },
  {
   "id": 7141,
@@ -2251,7 +2483,8 @@
    "educational task",
    "literature",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "read"
  },
  {
   "id": 6549,
@@ -2263,7 +2496,8 @@
    "core vocabulary-communication",
    "day time",
    "adverb of time"
-  ]
+  ],
+  "ingles": "get up"
  },
  {
   "id": 16807,
@@ -2271,7 +2505,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "arrive"
  },
  {
   "id": 6553,
@@ -2279,7 +2514,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "take"
  },
  {
   "id": 7147,
@@ -2289,7 +2525,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "cry"
  },
  {
   "id": 37364,
@@ -2297,7 +2534,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "wet"
  },
  {
   "id": 29863,
@@ -2307,7 +2545,8 @@
    "death",
    "core vocabulary-communication",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "die"
  },
  {
   "id": 16823,
@@ -2315,7 +2554,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "show"
  },
  {
   "id": 6568,
@@ -2327,7 +2567,8 @@
    "beach",
    "core vocabulary-communication",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "swim"
  },
  {
   "id": 30391,
@@ -2336,7 +2577,8 @@
    "human response",
    "feeling",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "jitters"
  },
  {
   "id": 7179,
@@ -2349,7 +2591,8 @@
    "food",
    "taste",
    "feeding"
-  ]
+  ],
+  "ingles": "dislike"
  },
  {
   "id": 2488,
@@ -2361,7 +2604,8 @@
    "terrestrial animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "bear"
  },
  {
   "id": 6572,
@@ -2371,7 +2615,8 @@
    "senses",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "hear"
  },
  {
   "id": 7196,
@@ -2381,7 +2626,8 @@
    "road safety",
    "core vocabulary-communication",
    "physical exercise"
-  ]
+  ],
+  "ingles": "stop"
  },
  {
   "id": 6829,
@@ -2389,7 +2635,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "pass"
  },
  {
   "id": 8649,
@@ -2397,7 +2644,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "stroll"
  },
  {
   "id": 6045,
@@ -2408,7 +2656,8 @@
    "land transport",
    "healthy habit",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "ride a bike"
  },
  {
   "id": 36330,
@@ -2416,7 +2665,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "order by phone"
  },
  {
   "id": 26947,
@@ -2432,7 +2682,8 @@
    "core vocabulary-living being",
    "core vocabulary-object",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "comb"
  },
  {
   "id": 8661,
@@ -2441,7 +2692,8 @@
    "usual verbs",
    "human response",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "think"
  },
  {
   "id": 24779,
@@ -2450,7 +2702,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "person according to their age"
-  ]
+  ],
+  "ingles": "lose"
  },
  {
   "id": 35949,
@@ -2458,7 +2711,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "be able to"
  },
  {
   "id": 9840,
@@ -2468,7 +2722,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "ask"
  },
  {
   "id": 32663,
@@ -2476,7 +2731,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "put in"
  },
  {
   "id": 37369,
@@ -2484,7 +2740,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "remember"
  },
  {
   "id": 29714,
@@ -2492,7 +2749,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "return"
  },
  {
   "id": 9031,
@@ -2502,7 +2760,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "answer"
  },
  {
   "id": 13354,
@@ -2512,7 +2771,8 @@
    "human response",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "laugh"
  },
  {
   "id": 6604,
@@ -2521,7 +2781,8 @@
    "verb",
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "break"
  },
  {
   "id": 16885,
@@ -2531,7 +2792,8 @@
    "students",
    "core vocabulary-communication",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "know"
  },
  {
   "id": 6607,
@@ -2542,7 +2804,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "jump"
  },
  {
   "id": 37190,
@@ -2552,7 +2815,8 @@
    "categorization",
    "core vocabulary-living being",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "feelings"
  },
  {
   "id": 6611,
@@ -2561,7 +2825,8 @@
    "verb",
    "usual verbs",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "sit"
  },
  {
   "id": 36480,
@@ -2570,7 +2835,8 @@
    "usual verbs",
    "core vocabulary-communication",
    "adjective"
-  ]
+  ],
+  "ingles": "be"
  },
  {
   "id": 3155,
@@ -2578,7 +2844,8 @@
   "categorias": [
    "furniture",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "chair"
  },
  {
   "id": 25479,
@@ -2586,7 +2853,8 @@
   "categorias": [
    "furniture",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "sofa"
  },
  {
   "id": 7258,
@@ -2594,7 +2862,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "blow"
  },
  {
   "id": 35529,
@@ -2603,7 +2872,8 @@
    "qualifying adjective",
    "feeling",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "surprised"
  },
  {
   "id": 24725,
@@ -2611,7 +2881,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "move up"
  },
  {
   "id": 6952,
@@ -2624,7 +2895,8 @@
    "core vocabulary-living being",
    "core vocabulary-miscellaneous",
    "beach"
-  ]
+  ],
+  "ingles": "be hot"
  },
  {
   "id": 35583,
@@ -2636,7 +2908,8 @@
    "core vocabulary-communication",
    "core vocabulary-living being",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "be cold"
  },
  {
   "id": 32814,
@@ -2646,7 +2919,8 @@
    "usual verbs",
    "core vocabulary-education",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "finish"
  },
  {
   "id": 26503,
@@ -2659,7 +2933,8 @@
    "aquatic animal",
    "domestic animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "tortoise"
  },
  {
   "id": 6624,
@@ -2671,7 +2946,8 @@
    "core vocabulary-communication",
    "core vocabulary-work",
    "core vocabulary-education"
-  ]
+  ],
+  "ingles": "work"
  },
  {
   "id": 7280,
@@ -2679,7 +2955,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "bring"
  },
  {
   "id": 35545,
@@ -2689,7 +2966,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "sad"
  },
  {
   "id": 15485,
@@ -2697,7 +2975,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "use"
  },
  {
   "id": 32669,
@@ -2705,7 +2984,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "come"
  },
  {
   "id": 6564,
@@ -2716,7 +2996,8 @@
    "basic needs",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "see"
  },
  {
   "id": 29123,
@@ -2726,7 +3007,8 @@
    "electrical appliance",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "watch television"
  },
  {
   "id": 6627,
@@ -2741,7 +3023,8 @@
    "fashion",
    "clothes",
    "accessories"
-  ]
+  ],
+  "ingles": "dress"
  },
  {
   "id": 28173,
@@ -2753,7 +3036,8 @@
    "core vocabulary-communication",
    "core vocabulary-movement",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "travel"
  },
  {
   "id": 27125,
@@ -2761,7 +3045,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "visit"
  },
  {
   "id": 11605,
@@ -2771,7 +3056,8 @@
    "basic needs",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "live"
  },
  {
   "id": 6246,
@@ -2783,7 +3069,8 @@
    "animal",
    "bird",
    "flying animal"
-  ]
+  ],
+  "ingles": "fly"
  },
  {
   "id": 6630,
@@ -2791,7 +3078,8 @@
   "categorias": [
    "usual verbs",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "return"
  },
  {
   "id": 10273,
@@ -2801,7 +3089,8 @@
    "feeling",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "how are you?"
  },
  {
   "id": 5377,
@@ -2809,7 +3098,8 @@
   "categorias": [
    "continent",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "America"
  },
  {
   "id": 5390,
@@ -2817,7 +3107,8 @@
   "categorias": [
    "continent",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "Asia"
  },
  {
   "id": 2322,
@@ -2825,7 +3116,8 @@
   "categorias": [
    "hardware",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "CD"
  },
  {
   "id": 2338,
@@ -2833,7 +3125,8 @@
   "categorias": [
    "beverage",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "Coca-Cola"
  },
  {
   "id": 4940,
@@ -2841,7 +3134,8 @@
   "categorias": [
    "beverage",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "Cola-Cao"
  },
  {
   "id": 3092,
@@ -2849,7 +3143,8 @@
   "categorias": [
    "christmas",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "Christmas Day"
  },
  {
   "id": 5528,
@@ -2857,7 +3152,8 @@
   "categorias": [
    "continent",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "Oceania"
  },
  {
   "id": 12305,
@@ -2867,7 +3163,8 @@
    "christmas",
    "core vocabulary-object",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "tronca"
  },
  {
   "id": 5355,
@@ -2877,7 +3174,8 @@
    "basic concepts",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "below"
  },
  {
   "id": 6024,
@@ -2885,7 +3183,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "April"
  },
  {
   "id": 4551,
@@ -2895,7 +3194,8 @@
    "traffic accident",
    "road safety",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "accident"
  },
  {
   "id": 2246,
@@ -2905,7 +3205,8 @@
    "cookery",
    "core vocabulary-feeding",
    "gastronomy"
-  ]
+  ],
+  "ingles": "olive oil"
  },
  {
   "id": 6034,
@@ -2913,7 +3214,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "August"
  },
  {
   "id": 3249,
@@ -2921,7 +3223,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "meatballs"
  },
  {
   "id": 2250,
@@ -2929,7 +3232,8 @@
   "categorias": [
    "trousseau",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "pillow"
  },
  {
   "id": 6901,
@@ -2939,7 +3243,8 @@
    "categorization",
    "core vocabulary-living being",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "animals"
  },
  {
   "id": 2260,
@@ -2950,7 +3255,8 @@
    "residential building",
    "core vocabulary-place",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "lift"
  },
  {
   "id": 2262,
@@ -2958,7 +3264,8 @@
   "categorias": [
    "land transport",
    "core vocabulary-movement"
-  ]
+  ],
+  "ingles": "bus"
  },
  {
   "id": 3180,
@@ -2967,7 +3274,8 @@
    "land transport",
    "core vocabulary-movement",
    "outdoor activity"
-  ]
+  ],
+  "ingles": "motor home"
  },
  {
   "id": 2264,
@@ -2975,7 +3283,8 @@
   "categorias": [
    "aerial transport",
    "core vocabulary-movement"
-  ]
+  ],
+  "ingles": "aeroplane"
  },
  {
   "id": 25560,
@@ -2984,7 +3293,8 @@
    "condiment",
    "cookery",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "sugar"
  },
  {
   "id": 6903,
@@ -2992,7 +3302,8 @@
   "categorias": [
    "unit of time",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "year"
  },
  {
   "id": 2268,
@@ -3004,7 +3315,8 @@
    "marine animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "whale"
  },
  {
   "id": 10166,
@@ -3013,7 +3325,8 @@
    "sport modality",
    "basketball",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "basketball"
  },
  {
   "id": 4575,
@@ -3021,7 +3334,8 @@
   "categorias": [
    "beverage",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "drink"
  },
  {
   "id": 6060,
@@ -3030,7 +3344,8 @@
    "baby",
    "childcare",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "baby"
  },
  {
   "id": 5397,
@@ -3038,7 +3353,8 @@
   "categorias": [
    "adverb of manner",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "well"
  },
  {
   "id": 8506,
@@ -3046,7 +3362,8 @@
   "categorias": [
    "bill",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "notes"
  },
  {
   "id": 4578,
@@ -3056,7 +3373,8 @@
    "texture",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "soft"
  },
  {
   "id": 2663,
@@ -3068,7 +3386,8 @@
    "covid-19",
    "core vocabulary-living being",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "mouth"
  },
  {
   "id": 2281,
@@ -3076,7 +3395,8 @@
   "categorias": [
    "processed food",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "sandwich"
  },
  {
   "id": 6065,
@@ -3084,7 +3404,8 @@
   "categorias": [
    "recycling",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "bin bag"
  },
  {
   "id": 8511,
@@ -3094,7 +3415,8 @@
    "sport material",
    "core vocabulary-object",
    "sport"
-  ]
+  ],
+  "ingles": "sport bag"
  },
  {
   "id": 2284,
@@ -3103,7 +3425,8 @@
    "accessories",
    "core vocabulary-object",
    "fashion"
-  ]
+  ],
+  "ingles": "handbag"
  },
  {
   "id": 2666,
@@ -3115,7 +3438,8 @@
    "core vocabulary-knowledge",
    "core vocabulary-living being",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "forest"
  },
  {
   "id": 2287,
@@ -3123,7 +3447,8 @@
   "categorias": [
    "footwear",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "boots"
  },
  {
   "id": 2668,
@@ -3131,7 +3456,8 @@
   "categorias": [
    "clothing industry",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "button"
  },
  {
   "id": 2669,
@@ -3139,7 +3465,8 @@
   "categorias": [
    "human anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "arm"
  },
  {
   "id": 2290,
@@ -3147,7 +3474,8 @@
   "categorias": [
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "scarf"
  },
  {
   "id": 6945,
@@ -3155,7 +3483,8 @@
   "categorias": [
    "miscellaneous",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "bubbles"
  },
  {
   "id": 3000,
@@ -3164,7 +3493,8 @@
    "human anatomy",
    "joint system",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "hip"
  },
  {
   "id": 24479,
@@ -3172,7 +3502,8 @@
   "categorias": [
    "beverage",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "coffee"
  },
  {
   "id": 5935,
@@ -3180,7 +3511,8 @@
   "categorias": [
    "container",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "box"
  },
  {
   "id": 4924,
@@ -3188,7 +3520,8 @@
   "categorias": [
    "percussion instrument",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "chinese box"
  },
  {
   "id": 2299,
@@ -3197,7 +3530,8 @@
    "urban area",
    "core vocabulary-place",
    "place"
-  ]
+  ],
+  "ingles": "street"
  },
  {
   "id": 3005,
@@ -3205,7 +3539,8 @@
   "categorias": [
    "traditional dish",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "cannellonis"
  },
  {
   "id": 2312,
@@ -3216,7 +3551,8 @@
    "oviparous",
    "marine animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "crab"
  },
  {
   "id": 2684,
@@ -3224,7 +3560,8 @@
   "categorias": [
    "human anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "face"
  },
  {
   "id": 2688,
@@ -3232,7 +3569,8 @@
   "categorias": [
    "mass media",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "letter"
  },
  {
   "id": 5949,
@@ -3240,7 +3578,8 @@
   "categorias": [
    "percussion instrument",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "bell"
  },
  {
   "id": 4592,
@@ -3250,7 +3589,8 @@
    "feeding",
    "core vocabulary-time",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "dinner"
  },
  {
   "id": 2328,
@@ -3258,7 +3598,8 @@
   "categorias": [
    "ultra-processed food",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "cereals"
  },
  {
   "id": 3012,
@@ -3266,7 +3607,8 @@
   "categorias": [
    "utensil",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "basket"
  },
  {
   "id": 30387,
@@ -3276,7 +3618,8 @@
    "cinema",
    "core vocabulary-place",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "cinema"
  },
  {
   "id": 2704,
@@ -3284,7 +3627,8 @@
   "categorias": [
    "urban area",
    "core vocabulary-place"
-  ]
+  ],
+  "ingles": "city"
  },
  {
   "id": 2339,
@@ -3293,7 +3637,8 @@
    "land transport",
    "road safety",
    "core vocabulary-movement"
-  ]
+  ],
+  "ingles": "car"
  },
  {
   "id": 2344,
@@ -3301,7 +3646,8 @@
   "categorias": [
    "aerial transport",
    "core vocabulary-movement"
-  ]
+  ],
+  "ingles": "rocket"
  },
  {
   "id": 8078,
@@ -3309,7 +3655,8 @@
   "categorias": [
    "trousseau",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "mattress"
  },
  {
   "id": 4608,
@@ -3319,7 +3666,8 @@
    "street furniture",
    "recreational facility",
    "core vocabulary-place"
-  ]
+  ],
+  "ingles": "swing"
  },
  {
   "id": 3083,
@@ -3329,7 +3677,8 @@
    "security and defense",
    "core vocabulary-place",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "police station"
  },
  {
   "id": 5971,
@@ -3337,7 +3686,8 @@
   "categorias": [
    "communication aid",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "communicator"
  },
  {
   "id": 4614,
@@ -3345,7 +3695,8 @@
   "categorias": [
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "tie"
  },
  {
   "id": 9140,
@@ -3355,7 +3706,8 @@
    "construction",
    "core vocabulary-object",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "crystal"
  },
  {
   "id": 2358,
@@ -3363,7 +3715,8 @@
   "categorias": [
    "baking",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "croissant"
  },
  {
   "id": 26016,
@@ -3371,7 +3724,8 @@
   "categorias": [
    "hobby",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "stamps"
  },
  {
   "id": 3020,
@@ -3379,7 +3733,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "croquettes"
  },
  {
   "id": 8545,
@@ -3387,7 +3742,8 @@
   "categorias": [
    "cutlery",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "place setting"
  },
  {
   "id": 2362,
@@ -3397,7 +3753,8 @@
    "cookery",
    "core vocabulary-object",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "spoon"
  },
  {
   "id": 4931,
@@ -3405,7 +3762,8 @@
   "categorias": [
    "cutlery",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "knife"
  },
  {
   "id": 2727,
@@ -3413,7 +3771,8 @@
   "categorias": [
    "human anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "neck"
  },
  {
   "id": 35117,
@@ -3421,7 +3780,8 @@
   "categorias": [
    "coin",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "cents"
  },
  {
   "id": 3298,
@@ -3429,7 +3789,8 @@
   "categorias": [
    "human anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "finger"
  },
  {
   "id": 2366,
@@ -3437,7 +3798,8 @@
   "categorias": [
    "workwear",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "apron"
  },
  {
   "id": 2732,
@@ -3449,7 +3811,8 @@
    "marine animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "dolphin"
  },
  {
   "id": 7010,
@@ -3457,7 +3820,8 @@
   "categorias": [
    "sport",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "sport"
  },
  {
   "id": 4626,
@@ -3467,7 +3831,8 @@
    "feeding",
    "core vocabulary-time",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "breakfast"
  },
  {
   "id": 11238,
@@ -3477,7 +3842,8 @@
    "drawing",
    "core vocabulary-education",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "drawing"
  },
  {
   "id": 6476,
@@ -3485,7 +3851,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "December"
  },
  {
   "id": 2737,
@@ -3496,7 +3863,8 @@
    "odontology",
    "core vocabulary-living being",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "teeth"
  },
  {
   "id": 4630,
@@ -3505,7 +3873,8 @@
    "money",
    "core vocabulary-knowledge",
    "trade"
-  ]
+  ],
+  "ingles": "money"
  },
  {
   "id": 2738,
@@ -3514,7 +3883,8 @@
    "dinosaur",
    "core vocabulary-living being",
    "extinct being"
-  ]
+  ],
+  "ingles": "dinosaur"
  },
  {
   "id": 5985,
@@ -3522,7 +3892,8 @@
   "categorias": [
    "costume",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "costume"
  },
  {
   "id": 4637,
@@ -3532,7 +3903,8 @@
    "texture",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "hard"
  },
  {
   "id": 4621,
@@ -3540,7 +3912,8 @@
   "categorias": [
    "gambling",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "lottery"
  },
  {
   "id": 8554,
@@ -3548,7 +3921,8 @@
   "categorias": [
    "cold meat",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "sausages"
  },
  {
   "id": 6488,
@@ -3556,7 +3930,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "January"
  },
  {
   "id": 11253,
@@ -3564,7 +3939,8 @@
   "categorias": [
    "baking",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "spiral-shaped pastry"
  },
  {
   "id": 2377,
@@ -3572,7 +3948,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "salad"
  },
  {
   "id": 8104,
@@ -3580,7 +3957,8 @@
   "categorias": [
    "traditional dish",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "russian salad"
  },
  {
   "id": 2379,
@@ -3592,7 +3970,8 @@
    "core vocabulary-knowledge",
    "core vocabulary-place",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "stairs"
  },
  {
   "id": 2748,
@@ -3600,7 +3979,8 @@
   "categorias": [
    "human anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "back"
  },
  {
   "id": 6498,
@@ -3608,7 +3988,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "February"
  },
  {
   "id": 13018,
@@ -3616,7 +3997,8 @@
   "categorias": [
    "expression",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "congratulations"
  },
  {
   "id": 4649,
@@ -3627,7 +4009,8 @@
    "core vocabulary-place",
    "core vocabulary-leisure",
    "popular event"
-  ]
+  ],
+  "ingles": "funfair"
  },
  {
   "id": 27329,
@@ -3635,7 +4018,8 @@
   "categorias": [
    "day",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "weekend"
  },
  {
   "id": 11264,
@@ -3645,7 +4029,8 @@
    "pattern",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "flowered"
  },
  {
   "id": 2397,
@@ -3657,7 +4042,8 @@
    "marine animal",
    "wild animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "seal"
  },
  {
   "id": 4651,
@@ -3666,7 +4052,8 @@
    "shape",
    "categorization",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "shapes"
  },
  {
   "id": 7107,
@@ -3674,7 +4061,8 @@
   "categorias": [
    "photography",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "pic"
  },
  {
   "id": 2399,
@@ -3684,7 +4072,8 @@
    "cookery",
    "core vocabulary-place",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "kitchen sink"
  },
  {
   "id": 4654,
@@ -3692,7 +4081,8 @@
   "categorias": [
    "chemistry",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "fire"
  },
  {
   "id": 5475,
@@ -3702,7 +4092,8 @@
    "basic concepts",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "outside"
  },
  {
   "id": 21878,
@@ -3713,7 +4104,8 @@
    "core vocabulary-movement",
    "core vocabulary-work",
    "trade"
-  ]
+  ],
+  "ingles": "van"
  },
  {
   "id": 3329,
@@ -3722,7 +4114,8 @@
    "accessories",
    "core vocabulary-object",
    "ophthalmology"
-  ]
+  ],
+  "ingles": "glasses"
  },
  {
   "id": 2402,
@@ -3730,7 +4123,8 @@
   "categorias": [
    "baking",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "biscuits"
  },
  {
   "id": 2405,
@@ -3738,7 +4132,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "chickpeas"
  },
  {
   "id": 2412,
@@ -3746,7 +4141,8 @@
   "categorias": [
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "cap"
  },
  {
   "id": 27817,
@@ -3756,7 +4152,8 @@
    "covid-19",
    "core vocabulary-knowledge",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "surgical gloves"
  },
  {
   "id": 7182,
@@ -3764,7 +4161,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "peas"
  },
  {
   "id": 2417,
@@ -3774,7 +4172,8 @@
    "fiestas del pilar",
    "core vocabulary-knowledge",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "guitar"
  },
  {
   "id": 3200,
@@ -3783,7 +4182,8 @@
    "orthographic sign",
    "mathematics",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "dash"
  },
  {
   "id": 2419,
@@ -3792,7 +4192,8 @@
    "ultra-processed food",
    "core vocabulary-feeding",
    "gastronomy"
-  ]
+  ],
+  "ingles": "hamburger"
  },
  {
   "id": 8600,
@@ -3800,7 +4201,8 @@
   "categorias": [
    "processed food",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "flour"
  },
  {
   "id": 3113,
@@ -3809,7 +4211,8 @@
    "herbaceous plant",
    "core vocabulary-living being",
    "herbivorous"
-  ]
+  ],
+  "ingles": "grass"
  },
  {
   "id": 5077,
@@ -3817,7 +4220,8 @@
   "categorias": [
    "plant anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "leaf"
  },
  {
   "id": 2974,
@@ -3827,7 +4231,8 @@
    "workplace",
    "agriculture",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "garden"
  },
  {
   "id": 2427,
@@ -3835,7 +4240,8 @@
   "categorias": [
    "egg product",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "egg"
  },
  {
   "id": 3118,
@@ -3846,7 +4252,8 @@
    "christianity",
    "core vocabulary-place",
    "core vocabulary-religion"
-  ]
+  ],
+  "ingles": "church"
  },
  {
   "id": 4667,
@@ -3856,7 +4263,8 @@
    "basic concepts",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "equal"
  },
  {
   "id": 5493,
@@ -3866,7 +4274,8 @@
    "winter",
    "core vocabulary-time",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "winter"
  },
  {
   "id": 9203,
@@ -3876,7 +4285,8 @@
    "basic concepts",
    "core vocabulary-communication",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "left"
  },
  {
   "id": 2433,
@@ -3884,7 +4294,8 @@
   "categorias": [
    "cold meat",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "ham"
  },
  {
   "id": 4673,
@@ -3892,7 +4303,8 @@
   "categorias": [
    "teenager",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "young"
  },
  {
   "id": 3294,
@@ -3900,7 +4312,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "beans"
  },
  {
   "id": 3421,
@@ -3908,7 +4321,8 @@
   "categorias": [
    "board game",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "snakes and ladders"
  },
  {
   "id": 9810,
@@ -3916,7 +4330,8 @@
   "categorias": [
    "board game",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "games"
  },
  {
   "id": 6538,
@@ -3924,7 +4339,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "July"
  },
  {
   "id": 6539,
@@ -3932,7 +4348,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "June"
  },
  {
   "id": 2445,
@@ -3941,7 +4358,8 @@
    "beverage",
    "dairy product",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "milk"
  },
  {
   "id": 30385,
@@ -3951,7 +4369,8 @@
    "basic concepts",
    "core vocabulary-communication",
    "qualifying adjective"
-  ]
+  ],
+  "ingles": "far"
  },
  {
   "id": 2944,
@@ -3961,7 +4380,8 @@
    "senses",
    "digestive system",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "tongue"
  },
  {
   "id": 2448,
@@ -3969,7 +4389,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "lentils"
  },
  {
   "id": 34361,
@@ -3977,7 +4398,8 @@
   "categorias": [
    "letter",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "letters"
  },
  {
   "id": 6551,
@@ -3985,7 +4407,8 @@
   "categorias": [
    "beverage",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "lemonade"
  },
  {
   "id": 4685,
@@ -3995,7 +4418,8 @@
    "texture",
    "core vocabulary-communication",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "smooth"
  },
  {
   "id": 7776,
@@ -4003,7 +4427,8 @@
   "categorias": [
    "pattern",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "dots"
  },
  {
   "id": 4936,
@@ -4011,7 +4436,8 @@
   "categorias": [
    "light fixture",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "lamp"
  },
  {
   "id": 2455,
@@ -4019,7 +4445,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "macaroni"
  },
  {
   "id": 6143,
@@ -4029,7 +4456,8 @@
    "carpentry",
    "core vocabulary-object",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "wood"
  },
  {
   "id": 5504,
@@ -4037,7 +4465,8 @@
   "categorias": [
    "adverb of manner",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "bad"
  },
  {
   "id": 2459,
@@ -4045,7 +4474,8 @@
   "categorias": [
    "trousseau",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "blanket"
  },
  {
   "id": 2461,
@@ -4053,7 +4483,8 @@
   "categorias": [
    "dairy product",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "butter"
  },
  {
   "id": 2925,
@@ -4062,7 +4493,8 @@
    "sea and oceans",
    "natural habitat",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "sea"
  },
  {
   "id": 2463,
@@ -4070,7 +4502,8 @@
   "categorias": [
    "percussion instrument",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "maracas"
  },
  {
   "id": 3127,
@@ -4079,7 +4512,8 @@
    "flower",
    "herbaceous plant",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "daisy"
  },
  {
   "id": 6558,
@@ -4087,7 +4521,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "March"
  },
  {
   "id": 6559,
@@ -4095,7 +4530,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "May"
  },
  {
   "id": 2466,
@@ -4103,7 +4539,8 @@
   "categorias": [
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "tights"
  },
  {
   "id": 8163,
@@ -4113,7 +4550,8 @@
    "covid-19",
    "core vocabulary-knowledge",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "medicines"
  },
  {
   "id": 4695,
@@ -4122,7 +4560,8 @@
    "event",
    "feeding",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "teatime"
  },
  {
   "id": 6148,
@@ -4130,7 +4569,8 @@
   "categorias": [
    "derived material",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "metal"
  },
  {
   "id": 24177,
@@ -4140,7 +4580,8 @@
    "islamism",
    "core vocabulary-place",
    "core vocabulary-religion"
-  ]
+  ],
+  "ingles": "mosque"
  },
  {
   "id": 2475,
@@ -4148,7 +4589,8 @@
   "categorias": [
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "rucksack"
  },
  {
   "id": 11306,
@@ -4160,7 +4602,8 @@
    "core vocabulary-living being",
    "core vocabulary-time",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "monster"
  },
  {
   "id": 2909,
@@ -4171,7 +4614,8 @@
    "core vocabulary-knowledge",
    "core vocabulary-place",
    "outdoor activity"
-  ]
+  ],
+  "ingles": "mountain"
  },
  {
   "id": 2479,
@@ -4182,7 +4626,8 @@
    "oviparous",
    "flying animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "mosquito"
  },
  {
   "id": 24621,
@@ -4190,7 +4635,8 @@
   "categorias": [
    "adult",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "woman"
  },
  {
   "id": 11590,
@@ -4198,7 +4644,8 @@
   "categorias": [
    "flower",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "mistletoe"
  },
  {
   "id": 25269,
@@ -4208,7 +4655,8 @@
    "hardware",
    "mass media",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "mobile phone"
  },
  {
   "id": 6569,
@@ -4216,7 +4664,8 @@
   "categorias": [
    "beverage",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "orangeade"
  },
  {
   "id": 2887,
@@ -4228,7 +4677,8 @@
    "covid-19",
    "core vocabulary-living being",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "nose"
  },
  {
   "id": 35049,
@@ -4236,7 +4686,8 @@
   "categorias": [
    "atmospheric phenomena",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "fog"
  },
  {
   "id": 11314,
@@ -4246,7 +4697,8 @@
    "core vocabulary-communication",
    "indefinite pronoun",
    "basic concepts"
-  ]
+  ],
+  "ingles": "none"
  },
  {
   "id": 27509,
@@ -4254,7 +4706,8 @@
   "categorias": [
    "child",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "girl"
  },
  {
   "id": 7176,
@@ -4262,7 +4715,8 @@
   "categorias": [
    "child",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "boy"
  },
  {
   "id": 11595,
@@ -4272,7 +4726,8 @@
    "senses",
    "core vocabulary-communication",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "not touch"
  },
  {
   "id": 6570,
@@ -4280,7 +4735,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "November"
  },
  {
   "id": 6571,
@@ -4288,7 +4744,8 @@
   "categorias": [
    "month",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "October"
  },
  {
   "id": 2876,
@@ -4299,7 +4756,8 @@
    "visual system",
    "covid-19",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "eyes"
  },
  {
   "id": 7190,
@@ -4309,7 +4767,8 @@
    "hardware",
    "core vocabulary-object",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "computer"
  },
  {
   "id": 2871,
@@ -4319,7 +4778,8 @@
    "senses",
    "auditory system",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "ear"
  },
  {
   "id": 6161,
@@ -4327,7 +4787,8 @@
   "categorias": [
    "mineral origin material",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "gold"
  },
  {
   "id": 5531,
@@ -4337,7 +4798,8 @@
    "autumn",
    "core vocabulary-time",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "autumn"
  },
  {
   "id": 11322,
@@ -4349,7 +4811,8 @@
    "core vocabulary-living being",
    "core vocabulary-object",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "stick"
  },
  {
   "id": 5534,
@@ -4357,7 +4820,8 @@
   "categorias": [
    "ultra-processed food",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "popcorn"
  },
  {
   "id": 2494,
@@ -4365,7 +4829,8 @@
   "categorias": [
    "ultra-processed food",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "bread"
  },
  {
   "id": 2564,
@@ -4375,7 +4840,8 @@
    "christmas",
    "core vocabulary-knowledge",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "tambourine"
  },
  {
   "id": 2500,
@@ -4383,7 +4849,8 @@
   "categorias": [
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "umbrella"
  },
  {
   "id": 2859,
@@ -4393,7 +4860,8 @@
    "entertainment facility",
    "core vocabulary-place",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "playground"
  },
  {
   "id": 28479,
@@ -4407,7 +4875,8 @@
    "hunting",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "duck"
  },
  {
   "id": 2851,
@@ -4417,7 +4886,8 @@
    "hairdresser",
    "core vocabulary-living being",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "hair"
  },
  {
   "id": 34320,
@@ -4426,7 +4896,8 @@
    "cinema",
    "core vocabulary-communication",
    "show"
-  ]
+  ],
+  "ingles": "watch a movie"
  },
  {
   "id": 2515,
@@ -4435,7 +4906,8 @@
    "jewelry",
    "accessories",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "ear-rings"
  },
  {
   "id": 2845,
@@ -4445,7 +4917,8 @@
    "mass media",
    "core vocabulary-object",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "newspaper"
  },
  {
   "id": 3287,
@@ -4453,7 +4926,8 @@
   "categorias": [
    "traditional game",
    "core vocabulary-leisure"
-  ]
+  ],
+  "ingles": "petanque"
  },
  {
   "id": 16851,
@@ -4461,7 +4935,8 @@
   "categorias": [
    "popular festival",
    "core vocabulary-time"
-  ]
+  ],
+  "ingles": "firecracker"
  },
  {
   "id": 2520,
@@ -4477,7 +4952,8 @@
    "river animal",
    "marine animal",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "fish"
  },
  {
   "id": 2521,
@@ -4486,7 +4962,8 @@
    "string instrument",
    "keyboard instrument",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "piano"
  },
  {
   "id": 25327,
@@ -4495,7 +4972,8 @@
    "human anatomy",
    "locomotor system",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "foot"
  },
  {
   "id": 2840,
@@ -4504,7 +4982,8 @@
    "human anatomy",
    "integumentary system",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "skin"
  },
  {
   "id": 8666,
@@ -4512,7 +4991,8 @@
   "categorias": [
    "human anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "leg"
  },
  {
   "id": 2527,
@@ -4520,7 +5000,8 @@
   "categorias": [
    "traditional dish",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "pizza"
  },
  {
   "id": 3143,
@@ -4529,7 +5010,8 @@
    "plant anatomy",
    "core vocabulary-living being",
    "gardening"
-  ]
+  ],
+  "ingles": "plant"
  },
  {
   "id": 6183,
@@ -4537,7 +5019,8 @@
   "categorias": [
    "mineral origin material",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "silver"
  },
  {
   "id": 16857,
@@ -4547,7 +5030,8 @@
    "cookery",
    "core vocabulary-object",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "plate"
  },
  {
   "id": 10288,
@@ -4555,7 +5039,8 @@
   "categorias": [
    "derived material",
    "core vocabulary-object"
-  ]
+  ],
+  "ingles": "plastic"
  },
  {
   "id": 4952,
@@ -4564,7 +5049,8 @@
    "meat",
    "core vocabulary-feeding",
    "gastronomy"
-  ]
+  ],
+  "ingles": "chicken"
  },
  {
   "id": 7215,
@@ -4572,7 +5058,8 @@
   "categorias": [
    "mass media",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "postal card"
  },
  {
   "id": 7216,
@@ -4582,7 +5069,8 @@
    "categorization",
    "core vocabulary-feeding",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "dessert"
  },
  {
   "id": 5553,
@@ -4592,7 +5080,8 @@
    "spring",
    "core vocabulary-time",
    "core vocabulary-miscellaneous"
-  ]
+  ],
+  "ingles": "spring"
  },
  {
   "id": 2823,
@@ -4600,7 +5089,8 @@
   "categorias": [
    "rural area",
    "core vocabulary-place"
-  ]
+  ],
+  "ingles": "village"
  },
  {
   "id": 6194,
@@ -4608,7 +5098,8 @@
   "categorias": [
    "infrastructure",
    "core vocabulary-place"
-  ]
+  ],
+  "ingles": "bridge"
  },
  {
   "id": 3244,
@@ -4619,7 +5110,8 @@
    "construction",
    "residential building",
    "core vocabulary-work"
-  ]
+  ],
+  "ingles": "door"
  },
  {
   "id": 6195,
@@ -4629,7 +5121,8 @@
    "communication aid",
    "core vocabulary-knowledge",
    "core vocabulary-communication"
-  ]
+  ],
+  "ingles": "switch"
  },
  {
   "id": 11352,
@@ -4637,7 +5130,8 @@
   "categorias": [
    "literature",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "bookmark"
  },
  {
   "id": 2539,
@@ -4645,7 +5139,8 @@
   "categorias": [
    "gastronomy",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "puree"
  },
  {
   "id": 2541,
@@ -4654,7 +5149,8 @@
    "dairy product",
    "processed food",
    "core vocabulary-feeding"
-  ]
+  ],
+  "ingles": "cheese"
  },
  {
   "id": 22799,
@@ -4664,7 +5160,8 @@
    "architectural element",
    "core vocabulary-place",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "ramp"
  },
  {
   "id": 34545,
@@ -4672,7 +5169,8 @@
   "categorias": [
    "atmospheric phenomena",
    "core vocabulary-knowledge"
-  ]
+  ],
+  "ingles": "lightning"
  },
  {
   "id": 3148,
@@ -4680,7 +5178,8 @@
   "categorias": [
    "plant anatomy",
    "core vocabulary-living being"
-  ]
+  ],
+  "ingles": "root"
  },
  {
   "id": 33064,
@@ -4690,6 +5189,7 @@
    "core vocabulary-education",
    "place",
    "facility"
-  ]
+  ],
+  "ingles": "schoolyard"
  }
 ]
