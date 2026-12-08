@@ -91,3 +91,8 @@ profile.json
 
 # Ajustes del equipo (rotacion de camara)
 device.json
+
+# Imagenes y catalogo de ARASAAC (CC BY-NC-SA): se descargan, no se suben
+experimentos/clip_webcam/arasaac/imagenes/
+experimentos/clip_webcam/arasaac/catalogo_es.json
+experimentos/clip_webcam/arasaac/indice.npz
