@@ -8,6 +8,9 @@ Uso (desde esta carpeta, con su entorno):
     .venv\\Scripts\\python.exe reconocer.py              # webcam
     .venv\\Scripts\\python.exe reconocer.py foto1.jpg    # imagenes sueltas
 
+Si existe arasaac/indice.npz (ver indexar.py) compara con las imagenes de
+ARASAAC; si no, o con --vocabulario, con las palabras de vocabulario.txt.
+
 En la ventana: pon el pictograma dentro del recuadro. Tecla Q o ESC: salir.
 Corre en la CPU a proposito, para parecerse a la Raspberry.
 """
@@ -24,7 +27,10 @@ from transformers import CLIPModel, CLIPProcessor
 MODELO = "openai/clip-vit-base-patch32"
 CARPETA = os.path.dirname(os.path.abspath(__file__))
 PLANTILLAS = ["a pictogram of {}", "a simple drawing of {}", "a photo of {}"]
-SEGURIDAD_MINIMA = 0.35      # por debajo de esto, "no estoy seguro"
+SEGURIDAD_MINIMA = 0.35      # modo vocabulario: por debajo, "no estoy seguro"
+SIMILITUD_MINIMA = 0.80      # modo ARASAAC: medido con evaluar.py (aciertos >= 0.87,
+                             # fotos que no son pictogramas <= 0.67)
+INDICE = os.path.join(CARPETA, "arasaac", "indice.npz")
 INTERVALO_S = 0.4            # cada cuanto clasificar en la webcam
 
 torch.set_num_threads(4)
@@ -48,6 +54,16 @@ class Reconocedor:
         t0 = time.perf_counter()
         self.modelo = CLIPModel.from_pretrained(MODELO).eval()
         self.proc = CLIPProcessor.from_pretrained(MODELO)
+        self.modo = "arasaac" if os.path.exists(INDICE) and "--vocabulario" not in sys.argv else "vocabulario"
+        self.minimo = SIMILITUD_MINIMA if self.modo == "arasaac" else SEGURIDAD_MINIMA
+        if self.modo == "arasaac":
+            # Compara con las imagenes de ARASAAC (ver indexar.py)
+            ind = np.load(INDICE)
+            self.indice = torch.from_numpy(ind["embeddings"])
+            self.palabras = [str(p) for p in ind["palabras"]]
+            print(f"Modelo listo en {time.perf_counter() - t0:.1f} s, "
+                  f"{len(set(self.palabras))} pictogramas de ARASAAC", flush=True)
+            return
         self.palabras, descripciones = leer_vocabulario()
         with torch.no_grad():
             textos = [p.format(d) for d in descripciones for p in PLANTILLAS]
@@ -67,15 +83,24 @@ class Reconocedor:
             emb = self.modelo.visual_projection(
                 self.modelo.vision_model(pixel_values=ent["pixel_values"]).pooler_output)
             emb = emb / emb.norm(dim=-1, keepdim=True)
-            prob = (100 * emb @ self.textos.T).softmax(dim=-1)[0]
+            if self.modo == "arasaac":
+                sims = (emb @ self.indice.T)[0]
+            else:
+                prob = (100 * emb @ self.textos.T).softmax(dim=-1)[0]
         ms = (time.perf_counter() - t0) * 1000
+        if self.modo == "arasaac":
+            mejor = {}                       # la mejor version de cada pictograma
+            for valor, palabra in zip(sims.tolist(), self.palabras):
+                if valor > mejor.get(palabra, -1.0):
+                    mejor[palabra] = valor
+            return sorted(mejor.items(), key=lambda x: -x[1])[:n], ms
         top = prob.topk(min(n, len(self.palabras)))
         return [(self.palabras[i], float(p)) for p, i in zip(top.values, top.indices)], ms
 
 
-def texto_resultado(resultados):
+def texto_resultado(resultados, minimo=SEGURIDAD_MINIMA):
     palabra, prob = resultados[0]
-    if prob < SEGURIDAD_MINIMA:
+    if prob < minimo:
         return "No estoy seguro"
     return palabra
 
@@ -84,17 +109,17 @@ def probar_imagenes(rec, rutas):
     for ruta in rutas:
         res, ms = rec.clasificar(Image.open(ruta).convert("RGB"))
         detalle = ", ".join(f"{p} {v:.0%}" for p, v in res)
-        print(f"{os.path.basename(ruta)}: {texto_resultado(res)}  ({detalle})  {ms:.0f} ms", flush=True)
+        print(f"{os.path.basename(ruta)}: {texto_resultado(res, rec.minimo)}  ({detalle})  {ms:.0f} ms", flush=True)
 
 
-def dibujar(frame, caja, resultados, ms, fuente, fuente_chica):
+def dibujar(frame, caja, resultados, ms, fuente, fuente_chica, minimo):
     x0, y0, x1, y1 = caja
     cv2.rectangle(frame, (x0, y0), (x1, y1), (60, 200, 60), 3)
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, img.width, 150), fill=(255, 246, 236))
     if resultados:
-        d.text((16, 8), texto_resultado(resultados), font=fuente, fill=(45, 53, 97))
+        d.text((16, 8), texto_resultado(resultados, minimo), font=fuente, fill=(45, 53, 97))
         y = 70
         for palabra, prob in resultados:
             d.text((16, y), f"{palabra}: {prob:.0%}", font=fuente_chica, fill=(80, 80, 80))
@@ -130,7 +155,7 @@ def webcam(rec, indice=0):
             resultados, ms = rec.clasificar(Image.fromarray(recorte))
             tiempos.append(ms)
             ultimo = time.time()
-        cv2.imshow("RobotUPS - prueba CLIP", dibujar(frame, caja, resultados, ms, fuente, fuente_chica))
+        cv2.imshow("RobotUPS - prueba CLIP", dibujar(frame, caja, resultados, ms, fuente, fuente_chica, rec.minimo))
         if cv2.waitKey(1) & 0xFF in (ord("q"), ord("Q"), 27):
             break
     cap.release()
@@ -141,7 +166,8 @@ def webcam(rec, indice=0):
 
 if __name__ == "__main__":
     reconocedor = Reconocedor()
-    if len(sys.argv) > 1:
-        probar_imagenes(reconocedor, sys.argv[1:])
+    fotos = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if fotos:
+        probar_imagenes(reconocedor, fotos)
     else:
         webcam(reconocedor)

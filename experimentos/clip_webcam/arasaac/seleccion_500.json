@@ -1,0 +1,4695 @@
+[
+ {
+  "id": 27489,
+  "palabra": "lavarse los dientes",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "hygiene product",
+   "routine"
+  ]
+ },
+ {
+  "id": 8975,
+  "palabra": "lavarse las manos",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "routine"
+  ]
+ },
+ {
+  "id": 2271,
+  "palabra": "bañarse",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "building facility"
+  ]
+ },
+ {
+  "id": 2371,
+  "palabra": "ducharse",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "routine"
+  ]
+ },
+ {
+  "id": 2430,
+  "palabra": "ir al baño",
+  "categorias": [
+   "building facility",
+   "construction",
+   "residential building"
+  ]
+ },
+ {
+  "id": 2781,
+  "palabra": "vestirse",
+  "categorias": [
+   "verb",
+   "clothes",
+   "basic needs",
+   "routine",
+   "fashion",
+   "accessories"
+  ]
+ },
+ {
+  "id": 2512,
+  "palabra": "peinarse",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "hygiene product",
+   "hairdresser",
+   "routine"
+  ]
+ },
+ {
+  "id": 4625,
+  "palabra": "desayunar",
+  "categorias": [
+   "verb",
+   "event",
+   "feeding"
+  ]
+ },
+ {
+  "id": 28206,
+  "palabra": "almorzar",
+  "categorias": [
+   "verb",
+   "event",
+   "feeding"
+  ]
+ },
+ {
+  "id": 4593,
+  "palabra": "cenar",
+  "categorias": [
+   "verb",
+   "event",
+   "feeding"
+  ]
+ },
+ {
+  "id": 2381,
+  "palabra": "escuchar",
+  "categorias": [
+   "verb",
+   "senses"
+  ]
+ },
+ {
+  "id": 2474,
+  "palabra": "mirar",
+  "categorias": [
+   "verb",
+   "senses"
+  ]
+ },
+ {
+  "id": 6023,
+  "palabra": "abrazar",
+  "categorias": [
+   "verb",
+   "human response"
+  ]
+ },
+ {
+  "id": 3082,
+  "palabra": "colegio",
+  "categorias": [
+   "educational building",
+   "educational_building",
+   "educational institution"
+  ]
+ },
+ {
+  "id": 2456,
+  "palabra": "maestra",
+  "categorias": [
+   "educational staff",
+   "education professionals"
+  ]
+ },
+ {
+  "id": 2423,
+  "palabra": "hermano",
+  "categorias": [
+   "family"
+  ]
+ },
+ {
+  "id": 2242,
+  "palabra": "abrigo",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object",
+   "fashion"
+  ]
+ },
+ {
+  "id": 23710,
+  "palabra": "abuela",
+  "categorias": [
+   "elderly",
+   "family",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 23718,
+  "palabra": "abuelo",
+  "categorias": [
+   "elderly",
+   "family",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 37195,
+  "palabra": "acariciar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2874,
+  "palabra": "aceitunas",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 5898,
+  "palabra": "agenda",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2648,
+  "palabra": "amarillo",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 5379,
+  "palabra": "aparcar",
+  "categorias": [
+   "verb",
+   "traffic",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-movement"
+  ]
+ },
+ {
+  "id": 2258,
+  "palabra": "armario",
+  "categorias": [
+   "furniture",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4869,
+  "palabra": "azul",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2270,
+  "palabra": "bañador",
+  "categorias": [
+   "clothes",
+   "swimming",
+   "sportswear",
+   "swimming pool",
+   "beach",
+   "core vocabulary-object",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 8043,
+  "palabra": "blanco",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4935,
+  "palabra": "bloques de construcción",
+  "categorias": [
+   "toy",
+   "educational material",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 5929,
+  "palabra": "botar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2291,
+  "palabra": "burro",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "christmas",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-time",
+   "agriculture"
+  ]
+ },
+ {
+  "id": 2294,
+  "palabra": "caballo",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "domestic animal",
+   "core vocabulary-living being",
+   "animal",
+   "sport"
+  ]
+ },
+ {
+  "id": 25887,
+  "palabra": "cabra",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2298,
+  "palabra": "calcetines",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2303,
+  "palabra": "calzoncillo",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 8522,
+  "palabra": "camello",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 13640,
+  "palabra": "camisa",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2309,
+  "palabra": "camiseta",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2313,
+  "palabra": "canguro",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2316,
+  "palabra": "carne",
+  "categorias": [
+   "meat",
+   "core vocabulary-feeding",
+   "food",
+   "animal"
+  ]
+ },
+ {
+  "id": 3233,
+  "palabra": "carpeta",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2324,
+  "palabra": "cebra",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2694,
+  "palabra": "cepillo",
+  "categorias": [
+   "hygiene product",
+   "routine",
+   "core vocabulary-object",
+   "odontology"
+  ]
+ },
+ {
+  "id": 24972,
+  "palabra": "cerdo",
+  "categorias": [
+   "omnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2329,
+  "palabra": "cerezas",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2698,
+  "palabra": "chaleco",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2699,
+  "palabra": "champú",
+  "categorias": [
+   "hygiene product",
+   "routine",
+   "core vocabulary-object",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 4872,
+  "palabra": "chaqueta",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object",
+   "fashion"
+  ]
+ },
+ {
+  "id": 2332,
+  "palabra": "chándal",
+  "categorias": [
+   "sportswear",
+   "clothes",
+   "core vocabulary-leisure",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4604,
+  "palabra": "claro",
+  "categorias": [
+   "qualifying adjective",
+   "color",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2342,
+  "palabra": "cocinar",
+  "categorias": [
+   "verb",
+   "cookery",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 10148,
+  "palabra": "coger",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 13024,
+  "palabra": "coger de la mano",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6888,
+  "palabra": "coger del brazo",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2709,
+  "palabra": "cola",
+  "categorias": [
+   "educational material",
+   "work tool",
+   "carpentry",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 4611,
+  "palabra": "comida",
+  "categorias": [
+   "event",
+   "food",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 6457,
+  "palabra": "comprar",
+  "categorias": [
+   "verb",
+   "trade",
+   "money",
+   "usual verbs",
+   "core vocabulary-communication",
+   "object",
+   "mode of transport",
+   "toy",
+   "game",
+   "educational material",
+   "sport material",
+   "medicine"
+  ]
+ },
+ {
+  "id": 2351,
+  "palabra": "conejo",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "hunting",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 24208,
+  "palabra": "conseguir",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2714,
+  "palabra": "contar",
+  "categorias": [
+   "verb",
+   "educational task",
+   "usual verbs",
+   "core vocabulary-communication",
+   "mathematics"
+  ]
+ },
+ {
+  "id": 2547,
+  "palabra": "cortar",
+  "categorias": [
+   "verb",
+   "educational task",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-education",
+   "object"
+  ]
+ },
+ {
+  "id": 2722,
+  "palabra": "coser",
+  "categorias": [
+   "verb",
+   "work tool",
+   "clothing industry",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2364,
+  "palabra": "cuento",
+  "categorias": [
+   "literacy genre",
+   "library science",
+   "educational material",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 28431,
+  "palabra": "dar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 11228,
+  "palabra": "deberes",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2858,
+  "palabra": "dentífrico",
+  "categorias": [
+   "hygiene product",
+   "routine",
+   "core vocabulary-object",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2735,
+  "palabra": "desodorante",
+  "categorias": [
+   "hygiene product",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 8088,
+  "palabra": "dibujar",
+  "categorias": [
+   "verb",
+   "educational task",
+   "drawing",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-education",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 11227,
+  "palabra": "dátiles",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 5447,
+  "palabra": "echar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2372,
+  "palabra": "elefante",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "domestic animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2380,
+  "palabra": "escribir",
+  "categorias": [
+   "usual verbs",
+   "educational task",
+   "core vocabulary-communication",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 8573,
+  "palabra": "espejo",
+  "categorias": [
+   "hygiene product",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2749,
+  "palabra": "esponja",
+  "categorias": [
+   "hygiene product",
+   "core vocabulary-object",
+   "corporal hygiene"
+  ]
+ },
+ {
+  "id": 5465,
+  "palabra": "estar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2391,
+  "palabra": "falda",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2392,
+  "palabra": "familia",
+  "categorias": [
+   "family",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 10310,
+  "palabra": "ficha",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 8587,
+  "palabra": "fotocopiar",
+  "categorias": [
+   "verb",
+   "document",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-document"
+  ]
+ },
+ {
+  "id": 2400,
+  "palabra": "fresa",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 28339,
+  "palabra": "fruta",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2403,
+  "palabra": "gallina",
+  "categorias": [
+   "omnivorous",
+   "bird",
+   "oviparous",
+   "terrestrial animal",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2408,
+  "palabra": "globo",
+  "categorias": [
+   "toy",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 5514,
+  "palabra": "guardar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 28485,
+  "palabra": "gusano",
+  "categorias": [
+   "annelid",
+   "omnivorous",
+   "oviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 11749,
+  "palabra": "hacer",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2422,
+  "palabra": "hermana",
+  "categorias": [
+   "family",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 8094,
+  "palabra": "jabón",
+  "categorias": [
+   "hygiene product",
+   "routine",
+   "core vocabulary-object",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2436,
+  "palabra": "jersey",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2437,
+  "palabra": "jirafa",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2438,
+  "palabra": "judías verdes",
+  "categorias": [
+   "vegetable",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 36405,
+  "palabra": "juegos didácticos",
+  "categorias": [
+   "educational material",
+   "game",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 9813,
+  "palabra": "juguetes",
+  "categorias": [
+   "toy",
+   "christmas",
+   "categorization",
+   "core vocabulary-leisure",
+   "core vocabulary-time",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 2950,
+  "palabra": "lagartija",
+  "categorias": [
+   "carnivorous",
+   "reptile",
+   "oviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 25187,
+  "palabra": "león",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 25191,
+  "palabra": "libro",
+  "categorias": [
+   "educational material",
+   "library science",
+   "literature",
+   "core vocabulary-education",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2940,
+  "palabra": "lila",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 3351,
+  "palabra": "limpiar",
+  "categorias": [
+   "usual verbs",
+   "cleaning product",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 3022,
+  "palabra": "limón",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 5892,
+  "palabra": "lobo",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2440,
+  "palabra": "lápiz",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2458,
+  "palabra": "mamá",
+  "categorias": [
+   "family",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2462,
+  "palabra": "manzana",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2469,
+  "palabra": "melón",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3129,
+  "palabra": "mesa",
+  "categorias": [
+   "furniture",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2477,
+  "palabra": "mono",
+  "categorias": [
+   "omnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 26238,
+  "palabra": "muñeca",
+  "categorias": [
+   "toy",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 2483,
+  "palabra": "naranja",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding",
+   "food"
+  ]
+ },
+ {
+  "id": 37160,
+  "palabra": "necesitar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2886,
+  "palabra": "negro",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4710,
+  "palabra": "oscuro",
+  "categorias": [
+   "qualifying adjective",
+   "color",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2489,
+  "palabra": "oveja",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "terrestrial animal",
+   "viviparous",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2565,
+  "palabra": "pantalón",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 8349,
+  "palabra": "papel",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2862,
+  "palabra": "papel higiénico",
+  "categorias": [
+   "hygiene product",
+   "routine",
+   "core vocabulary-object",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 31146,
+  "palabra": "papá",
+  "categorias": [
+   "family",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2503,
+  "palabra": "patata",
+  "categorias": [
+   "vegetable",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 22017,
+  "palabra": "pañal",
+  "categorias": [
+   "hygiene product",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 17288,
+  "palabra": "pañuelo",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object",
+   "fashion",
+   "clothes"
+  ]
+ },
+ {
+  "id": 2511,
+  "palabra": "pegar",
+  "categorias": [
+   "verb",
+   "educational task",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2852,
+  "palabra": "peine",
+  "categorias": [
+   "hygiene product",
+   "routine",
+   "core vocabulary-object",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 3241,
+  "palabra": "pelota",
+  "categorias": [
+   "toy",
+   "beach",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 2561,
+  "palabra": "pera",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding",
+   "feeding"
+  ]
+ },
+ {
+  "id": 35673,
+  "palabra": "perfume",
+  "categorias": [
+   "hygiene product",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 7202,
+  "palabra": "perro",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "pet",
+   "domestic animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2522,
+  "palabra": "pijama",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2523,
+  "palabra": "pincel",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2348,
+  "palabra": "pintar",
+  "categorias": [
+   "verb",
+   "educational task",
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2526,
+  "palabra": "pizarra",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2529,
+  "palabra": "plastilina",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2530,
+  "palabra": "plátano",
+  "categorias": [
+   "fruit",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2533,
+  "palabra": "pollo",
+  "categorias": [
+   "herbivorous",
+   "bird",
+   "oviparous",
+   "terrestrial animal",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 6989,
+  "palabra": "poner",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication",
+   "object"
+  ]
+ },
+ {
+  "id": 26845,
+  "palabra": "premio",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2538,
+  "palabra": "punzón",
+  "categorias": [
+   "educational material",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2540,
+  "palabra": "puzzle",
+  "categorias": [
+   "toy",
+   "educational material",
+   "core vocabulary-leisure",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 5441,
+  "palabra": "querer",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication",
+   "human response",
+   "feeding",
+   "mode of transport",
+   "educational material",
+   "sport material",
+   "toy"
+  ]
+ },
+ {
+  "id": 28473,
+  "palabra": "rana",
+  "categorias": [
+   "carnivorous",
+   "amphibian",
+   "oviparous",
+   "river animal",
+   "terrestrial animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 7225,
+  "palabra": "rayado",
+  "categorias": [
+   "qualifying adjective",
+   "pattern",
+   "core vocabulary-communication",
+   "core vocabulary-object",
+   "object",
+   "fashion",
+   "clothes"
+  ]
+ },
+ {
+  "id": 2816,
+  "palabra": "regar",
+  "categorias": [
+   "verb",
+   "gardening",
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 7233,
+  "palabra": "ropa",
+  "categorias": [
+   "clothes",
+   "categorization",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 5568,
+  "palabra": "sacar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2566,
+  "palabra": "secar",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "routine",
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2568,
+  "palabra": "serpiente",
+  "categorias": [
+   "carnivorous",
+   "reptile",
+   "oviparous",
+   "ovoviviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6215,
+  "palabra": "soltar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2576,
+  "palabra": "sujetador",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 7271,
+  "palabra": "tener",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 28429,
+  "palabra": "terminar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2590,
+  "palabra": "tigre",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 36673,
+  "palabra": "tirar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 3293,
+  "palabra": "tocar",
+  "categorias": [
+   "usual verbs",
+   "senses",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2594,
+  "palabra": "tomate",
+  "categorias": [
+   "vegetable",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 17330,
+  "palabra": "tostar",
+  "categorias": [
+   "verb",
+   "electrical appliance",
+   "cookery",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-object",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 26897,
+  "palabra": "títere",
+  "categorias": [
+   "toy",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 2609,
+  "palabra": "vaca",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "cattle farming",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 6652,
+  "palabra": "vender",
+  "categorias": [
+   "trade",
+   "verb",
+   "usual verbs",
+   "core vocabulary-work",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 4887,
+  "palabra": "verde",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 29131,
+  "palabra": "verduras",
+  "categorias": [
+   "vegetable",
+   "categorization",
+   "core vocabulary-feeding",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 6156,
+  "palabra": "yo no quiero",
+  "categorias": [
+   "expression",
+   "core vocabulary-communication",
+   "object",
+   "feeding",
+   "mode of transport",
+   "educational material",
+   "sport material",
+   "toy"
+  ]
+ },
+ {
+  "id": 24823,
+  "palabra": "abeja",
+  "categorias": [
+   "herbivorous",
+   "insect",
+   "oviparous",
+   "flying animal",
+   "apiculture",
+   "domestic animal",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 24825,
+  "palabra": "abrir",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 35531,
+  "palabra": "aburrido",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 34824,
+  "palabra": "aclarar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6027,
+  "palabra": "acostar",
+  "categorias": [
+   "usual verbs",
+   "routine",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 35533,
+  "palabra": "alegre",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6898,
+  "palabra": "amar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6046,
+  "palabra": "animar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6047,
+  "palabra": "apagar la vela",
+  "categorias": [
+   "usual verbs",
+   "birthday",
+   "core vocabulary-communication",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 6905,
+  "palabra": "apilar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 37810,
+  "palabra": "aprender",
+  "categorias": [
+   "usual verbs",
+   "educational task",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 2254,
+  "palabra": "araña",
+  "categorias": [
+   "arachnid",
+   "oviparous",
+   "terrestrial animal",
+   "carnivorous",
+   "halloween",
+   "wild animal",
+   "core vocabulary-living being",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 25815,
+  "palabra": "ardilla",
+  "categorias": [
+   "herbivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 35535,
+  "palabra": "asustado",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 32648,
+  "palabra": "ayudar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6052,
+  "palabra": "bailar",
+  "categorias": [
+   "usual verbs",
+   "dance",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 35747,
+  "palabra": "baile",
+  "categorias": [
+   "usual verbs",
+   "dance",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 24723,
+  "palabra": "bajar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6058,
+  "palabra": "bañar",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "usual verbs",
+   "core vocabulary-communication",
+   "building facility"
+  ]
+ },
+ {
+  "id": 6061,
+  "palabra": "beber",
+  "categorias": [
+   "usual verbs",
+   "beverage",
+   "basic needs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6947,
+  "palabra": "buscar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6067,
+  "palabra": "caer",
+  "categorias": [
+   "usual verbs",
+   "work accident",
+   "core vocabulary-communication",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 25900,
+  "palabra": "cama",
+  "categorias": [
+   "furniture",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 37360,
+  "palabra": "cambiar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication",
+   "object"
+  ]
+ },
+ {
+  "id": 6044,
+  "palabra": "caminar",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 35537,
+  "palabra": "cansado",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "body sensation",
+   "covid-19",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 6960,
+  "palabra": "cantar",
+  "categorias": [
+   "musical art",
+   "usual verbs",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 8061,
+  "palabra": "caracol",
+  "categorias": [
+   "herbivorous",
+   "mollusc",
+   "oviparous",
+   "terrestrial animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2686,
+  "palabra": "caramelo",
+  "categorias": [
+   "sweets",
+   "core vocabulary-feeding",
+   "food"
+  ]
+ },
+ {
+  "id": 8983,
+  "palabra": "cargar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6964,
+  "palabra": "casa",
+  "categorias": [
+   "residential building",
+   "core vocabulary-place",
+   "document",
+   "person according to their age",
+   "domestic animal"
+  ]
+ },
+ {
+  "id": 24976,
+  "palabra": "cerrar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 25940,
+  "palabra": "chocolate",
+  "categorias": [
+   "ultra-processed food",
+   "core vocabulary-feeding",
+   "food"
+  ]
+ },
+ {
+  "id": 4927,
+  "palabra": "chubasquero",
+  "categorias": [
+   "clothes",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 37361,
+  "palabra": "clasificar",
+  "categorias": [
+   "usual verbs",
+   "educational task",
+   "core vocabulary-communication",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 25966,
+  "palabra": "cocinita",
+  "categorias": [
+   "toy",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 7075,
+  "palabra": "color",
+  "categorias": [
+   "color",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 5431,
+  "palabra": "comenzar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6456,
+  "palabra": "comer",
+  "categorias": [
+   "verb",
+   "food",
+   "basic needs",
+   "core vocabulary-communication",
+   "gastronomy"
+  ]
+ },
+ {
+  "id": 38900,
+  "palabra": "compartir",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6458,
+  "palabra": "conducir",
+  "categorias": [
+   "usual verbs",
+   "land transport",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 35547,
+  "palabra": "contento",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6465,
+  "palabra": "correr",
+  "categorias": [
+   "usual verbs",
+   "physical exercise",
+   "core vocabulary-communication",
+   "animal",
+   "person according to their age"
+  ]
+ },
+ {
+  "id": 2361,
+  "palabra": "cubo y pala",
+  "categorias": [
+   "toy",
+   "beach",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 9693,
+  "palabra": "decir",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6493,
+  "palabra": "desaparecer",
+  "categorias": [
+   "verb",
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 11233,
+  "palabra": "desnudar",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "routine",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 8989,
+  "palabra": "despertar",
+  "categorias": [
+   "usual verbs",
+   "routine",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 24733,
+  "palabra": "divertido",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6479,
+  "palabra": "dormir",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "routine",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 26803,
+  "palabra": "duchar",
+  "categorias": [
+   "usual verbs",
+   "corporal hygiene",
+   "routine",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6485,
+  "palabra": "empujar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 24742,
+  "palabra": "encontrar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 35539,
+  "palabra": "enfadado",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 34846,
+  "palabra": "enjabonar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 11694,
+  "palabra": "escoger",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 16697,
+  "palabra": "esperar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 13370,
+  "palabra": "estar de pie",
+  "categorias": [
+   "usual verbs",
+   "body position",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 13630,
+  "palabra": "estoy bien",
+  "categorias": [
+   "expression",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 37182,
+  "palabra": "estoy mal",
+  "categorias": [
+   "expression",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6495,
+  "palabra": "estudiar",
+  "categorias": [
+   "usual verbs",
+   "educational task",
+   "core vocabulary-communication",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 34371,
+  "palabra": "frotar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 7114,
+  "palabra": "gato",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "pet",
+   "domestic animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6552,
+  "palabra": "gritar",
+  "categorias": [
+   "usual verbs",
+   "disruptive behavior",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 7124,
+  "palabra": "gustar",
+  "categorias": [
+   "usual verbs",
+   "senses",
+   "food",
+   "core vocabulary-communication",
+   "feeding"
+  ]
+ },
+ {
+  "id": 9001,
+  "palabra": "haber",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6517,
+  "palabra": "hablar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 35347,
+  "palabra": "hacer caca",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "routine",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 16713,
+  "palabra": "hacer pis",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "routine",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 32528,
+  "palabra": "incómodo",
+  "categorias": [
+   "qualifying adjective",
+   "body sensation",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 8142,
+  "palabra": "ir",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6537,
+  "palabra": "jugar",
+  "categorias": [
+   "verb",
+   "traditional game",
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 8977,
+  "palabra": "lavar",
+  "categorias": [
+   "usual verbs",
+   "corporal hygiene",
+   "routine",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 7141,
+  "palabra": "leer",
+  "categorias": [
+   "usual verbs",
+   "educational task",
+   "literature",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6549,
+  "palabra": "levantar",
+  "categorias": [
+   "usual verbs",
+   "routine",
+   "furniture",
+   "core vocabulary-communication",
+   "day time",
+   "adverb of time"
+  ]
+ },
+ {
+  "id": 16807,
+  "palabra": "llegar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6553,
+  "palabra": "llevar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 7147,
+  "palabra": "llorar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 37364,
+  "palabra": "mojar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 29863,
+  "palabra": "morir",
+  "categorias": [
+   "usual verbs",
+   "death",
+   "core vocabulary-communication",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 16823,
+  "palabra": "mostrar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6568,
+  "palabra": "nadar",
+  "categorias": [
+   "usual verbs",
+   "swimming",
+   "swimming pool",
+   "beach",
+   "core vocabulary-communication",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 30391,
+  "palabra": "nervioso",
+  "categorias": [
+   "human response",
+   "feeling",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 7179,
+  "palabra": "no gustar",
+  "categorias": [
+   "usual verbs",
+   "senses",
+   "core vocabulary-communication",
+   "core vocabulary-living being",
+   "food",
+   "taste",
+   "feeding"
+  ]
+ },
+ {
+  "id": 2488,
+  "palabra": "oso",
+  "categorias": [
+   "omnivorous",
+   "mammal",
+   "viviparous",
+   "terrestrial animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6572,
+  "palabra": "oír",
+  "categorias": [
+   "usual verbs",
+   "senses",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 7196,
+  "palabra": "parar",
+  "categorias": [
+   "usual verbs",
+   "road safety",
+   "core vocabulary-communication",
+   "physical exercise"
+  ]
+ },
+ {
+  "id": 6829,
+  "palabra": "pasar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 8649,
+  "palabra": "pasear",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6045,
+  "palabra": "pasear en bicicleta",
+  "categorias": [
+   "usual verbs",
+   "outdoor activity",
+   "land transport",
+   "healthy habit",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 36330,
+  "palabra": "pedir por teléfono",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 26947,
+  "palabra": "peinar",
+  "categorias": [
+   "verb",
+   "corporal hygiene",
+   "hygiene product",
+   "hairdresser",
+   "routine",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-living being",
+   "core vocabulary-object",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 8661,
+  "palabra": "pensar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 24779,
+  "palabra": "perder",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication",
+   "person according to their age"
+  ]
+ },
+ {
+  "id": 35949,
+  "palabra": "poder",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 9840,
+  "palabra": "preguntar",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 32663,
+  "palabra": "recoger",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 37369,
+  "palabra": "recordar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 29714,
+  "palabra": "regresar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 9031,
+  "palabra": "responder",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 13354,
+  "palabra": "reír",
+  "categorias": [
+   "usual verbs",
+   "human response",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6604,
+  "palabra": "romper",
+  "categorias": [
+   "verb",
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 16885,
+  "palabra": "saber",
+  "categorias": [
+   "usual verbs",
+   "students",
+   "core vocabulary-communication",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 6607,
+  "palabra": "saltar",
+  "categorias": [
+   "verb",
+   "physical exercise",
+   "usual verbs",
+   "core vocabulary-communication",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 37190,
+  "palabra": "sensación",
+  "categorias": [
+   "body sensation",
+   "categorization",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 6611,
+  "palabra": "sentar",
+  "categorias": [
+   "verb",
+   "usual verbs",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 36480,
+  "palabra": "ser",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication",
+   "adjective"
+  ]
+ },
+ {
+  "id": 3155,
+  "palabra": "silla",
+  "categorias": [
+   "furniture",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 25479,
+  "palabra": "sofá",
+  "categorias": [
+   "furniture",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 7258,
+  "palabra": "soplar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 35529,
+  "palabra": "sorprendido",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 24725,
+  "palabra": "subir",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6952,
+  "palabra": "tener calor",
+  "categorias": [
+   "verb",
+   "body sensation",
+   "summer",
+   "core vocabulary-communication",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous",
+   "beach"
+  ]
+ },
+ {
+  "id": 35583,
+  "palabra": "tener frío",
+  "categorias": [
+   "verb",
+   "body sensation",
+   "winter",
+   "core vocabulary-communication",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 32814,
+  "palabra": "terminar la tarea",
+  "categorias": [
+   "educational task",
+   "usual verbs",
+   "core vocabulary-education",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 26503,
+  "palabra": "tortuga",
+  "categorias": [
+   "herbivorous",
+   "reptile",
+   "oviparous",
+   "terrestrial animal",
+   "aquatic animal",
+   "domestic animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6624,
+  "palabra": "trabajar",
+  "categorias": [
+   "usual verbs",
+   "professional",
+   "educational task",
+   "core vocabulary-communication",
+   "core vocabulary-work",
+   "core vocabulary-education"
+  ]
+ },
+ {
+  "id": 7280,
+  "palabra": "traer",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 35545,
+  "palabra": "triste",
+  "categorias": [
+   "qualifying adjective",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 15485,
+  "palabra": "utilizar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 32669,
+  "palabra": "venir",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6564,
+  "palabra": "ver",
+  "categorias": [
+   "usual verbs",
+   "senses",
+   "basic needs",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 29123,
+  "palabra": "ver la televisión",
+  "categorias": [
+   "usual verbs",
+   "electrical appliance",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 6627,
+  "palabra": "vestir",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "routine",
+   "core vocabulary-communication",
+   "core vocabulary-object",
+   "core vocabulary-living being",
+   "fashion",
+   "clothes",
+   "accessories"
+  ]
+ },
+ {
+  "id": 28173,
+  "palabra": "viajar",
+  "categorias": [
+   "usual verbs",
+   "land transport",
+   "tourism",
+   "core vocabulary-communication",
+   "core vocabulary-movement",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 27125,
+  "palabra": "visitar",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 11605,
+  "palabra": "vivir",
+  "categorias": [
+   "usual verbs",
+   "basic needs",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6246,
+  "palabra": "volar",
+  "categorias": [
+   "usual verbs",
+   "animal physiology",
+   "core vocabulary-communication",
+   "animal",
+   "bird",
+   "flying animal"
+  ]
+ },
+ {
+  "id": 6630,
+  "palabra": "volver",
+  "categorias": [
+   "usual verbs",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 10273,
+  "palabra": "¿cómo estás?",
+  "categorias": [
+   "expression",
+   "feeling",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 5377,
+  "palabra": "América",
+  "categorias": [
+   "continent",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 5390,
+  "palabra": "Asia",
+  "categorias": [
+   "continent",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2322,
+  "palabra": "CD",
+  "categorias": [
+   "hardware",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2338,
+  "palabra": "Coca-Cola",
+  "categorias": [
+   "beverage",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 4940,
+  "palabra": "ColaCao",
+  "categorias": [
+   "beverage",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3092,
+  "palabra": "Día de Navidad",
+  "categorias": [
+   "christmas",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 5528,
+  "palabra": "Oceanía",
+  "categorias": [
+   "continent",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 12305,
+  "palabra": "Tronca de Navidad",
+  "categorias": [
+   "decorative item",
+   "christmas",
+   "core vocabulary-object",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 5355,
+  "palabra": "abajo",
+  "categorias": [
+   "adverb of place",
+   "basic concepts",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6024,
+  "palabra": "abril",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 4551,
+  "palabra": "accidente",
+  "categorias": [
+   "verb",
+   "traffic accident",
+   "road safety",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2246,
+  "palabra": "aceite",
+  "categorias": [
+   "condiment",
+   "cookery",
+   "core vocabulary-feeding",
+   "gastronomy"
+  ]
+ },
+ {
+  "id": 6034,
+  "palabra": "agosto",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 3249,
+  "palabra": "albóndigas",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2250,
+  "palabra": "almohada",
+  "categorias": [
+   "trousseau",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 6901,
+  "palabra": "animales",
+  "categorias": [
+   "animal",
+   "categorization",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 2260,
+  "palabra": "ascensor",
+  "categorias": [
+   "building facility",
+   "construction",
+   "residential building",
+   "core vocabulary-place",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2262,
+  "palabra": "autobús",
+  "categorias": [
+   "land transport",
+   "core vocabulary-movement"
+  ]
+ },
+ {
+  "id": 3180,
+  "palabra": "autocaravana",
+  "categorias": [
+   "land transport",
+   "core vocabulary-movement",
+   "outdoor activity"
+  ]
+ },
+ {
+  "id": 2264,
+  "palabra": "avión",
+  "categorias": [
+   "aerial transport",
+   "core vocabulary-movement"
+  ]
+ },
+ {
+  "id": 25560,
+  "palabra": "azúcar",
+  "categorias": [
+   "condiment",
+   "cookery",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 6903,
+  "palabra": "año",
+  "categorias": [
+   "unit of time",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2268,
+  "palabra": "ballena",
+  "categorias": [
+   "omnivorous",
+   "mammal",
+   "viviparous",
+   "marine animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 10166,
+  "palabra": "baloncesto",
+  "categorias": [
+   "sport modality",
+   "basketball",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 4575,
+  "palabra": "bebida",
+  "categorias": [
+   "beverage",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 6060,
+  "palabra": "bebé",
+  "categorias": [
+   "baby",
+   "childcare",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 5397,
+  "palabra": "bien",
+  "categorias": [
+   "adverb of manner",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 8506,
+  "palabra": "billetes",
+  "categorias": [
+   "bill",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 4578,
+  "palabra": "blando",
+  "categorias": [
+   "qualifying adjective",
+   "texture",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2663,
+  "palabra": "boca",
+  "categorias": [
+   "human anatomy",
+   "digestive system",
+   "respiratory system",
+   "covid-19",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 2281,
+  "palabra": "bocadillo",
+  "categorias": [
+   "processed food",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 6065,
+  "palabra": "bolsa de basura",
+  "categorias": [
+   "recycling",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 8511,
+  "palabra": "bolsa de deporte",
+  "categorias": [
+   "accessories",
+   "sport material",
+   "core vocabulary-object",
+   "sport"
+  ]
+ },
+ {
+  "id": 2284,
+  "palabra": "bolso",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object",
+   "fashion"
+  ]
+ },
+ {
+  "id": 2666,
+  "palabra": "bosque",
+  "categorias": [
+   "natural habitat",
+   "tree",
+   "mountain",
+   "core vocabulary-knowledge",
+   "core vocabulary-living being",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 2287,
+  "palabra": "botas",
+  "categorias": [
+   "footwear",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2668,
+  "palabra": "botón",
+  "categorias": [
+   "clothing industry",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2669,
+  "palabra": "brazo",
+  "categorias": [
+   "human anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2290,
+  "palabra": "bufanda",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 6945,
+  "palabra": "burbujas",
+  "categorias": [
+   "miscellaneous",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 3000,
+  "palabra": "cadera",
+  "categorias": [
+   "human anatomy",
+   "joint system",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 24479,
+  "palabra": "café",
+  "categorias": [
+   "beverage",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 5935,
+  "palabra": "caja",
+  "categorias": [
+   "container",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4924,
+  "palabra": "caja china",
+  "categorias": [
+   "percussion instrument",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2299,
+  "palabra": "calle",
+  "categorias": [
+   "urban area",
+   "core vocabulary-place",
+   "place"
+  ]
+ },
+ {
+  "id": 3005,
+  "palabra": "canelones",
+  "categorias": [
+   "traditional dish",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2312,
+  "palabra": "cangrejo",
+  "categorias": [
+   "carnivorous",
+   "crustacean",
+   "oviparous",
+   "marine animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2684,
+  "palabra": "cara",
+  "categorias": [
+   "human anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2688,
+  "palabra": "carta",
+  "categorias": [
+   "mass media",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 5949,
+  "palabra": "cascabel",
+  "categorias": [
+   "percussion instrument",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 4592,
+  "palabra": "cena",
+  "categorias": [
+   "event",
+   "feeding",
+   "core vocabulary-time",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2328,
+  "palabra": "cereales",
+  "categorias": [
+   "ultra-processed food",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3012,
+  "palabra": "cesta",
+  "categorias": [
+   "utensil",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 30387,
+  "palabra": "cine",
+  "categorias": [
+   "cultural building",
+   "cinema",
+   "core vocabulary-place",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2704,
+  "palabra": "ciudad",
+  "categorias": [
+   "urban area",
+   "core vocabulary-place"
+  ]
+ },
+ {
+  "id": 2339,
+  "palabra": "coche",
+  "categorias": [
+   "land transport",
+   "road safety",
+   "core vocabulary-movement"
+  ]
+ },
+ {
+  "id": 2344,
+  "palabra": "cohete",
+  "categorias": [
+   "aerial transport",
+   "core vocabulary-movement"
+  ]
+ },
+ {
+  "id": 8078,
+  "palabra": "colchón",
+  "categorias": [
+   "trousseau",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4608,
+  "palabra": "columpio",
+  "categorias": [
+   "playground",
+   "street furniture",
+   "recreational facility",
+   "core vocabulary-place"
+  ]
+ },
+ {
+  "id": 3083,
+  "palabra": "comisaría",
+  "categorias": [
+   "service building",
+   "security and defense",
+   "core vocabulary-place",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 5971,
+  "palabra": "comunicador",
+  "categorias": [
+   "communication aid",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 4614,
+  "palabra": "corbata",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 9140,
+  "palabra": "cristal",
+  "categorias": [
+   "derived material",
+   "construction",
+   "core vocabulary-object",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2358,
+  "palabra": "croissant",
+  "categorias": [
+   "baking",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 26016,
+  "palabra": "cromos",
+  "categorias": [
+   "hobby",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 3020,
+  "palabra": "croquetas",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 8545,
+  "palabra": "cubiertos",
+  "categorias": [
+   "cutlery",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2362,
+  "palabra": "cuchara",
+  "categorias": [
+   "cutlery",
+   "cookery",
+   "core vocabulary-object",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 4931,
+  "palabra": "cuchillo",
+  "categorias": [
+   "cutlery",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2727,
+  "palabra": "cuello",
+  "categorias": [
+   "human anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 35117,
+  "palabra": "céntimos",
+  "categorias": [
+   "coin",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 3298,
+  "palabra": "dedo",
+  "categorias": [
+   "human anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2366,
+  "palabra": "delantal",
+  "categorias": [
+   "workwear",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2732,
+  "palabra": "delfín",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "marine animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 7010,
+  "palabra": "deporte",
+  "categorias": [
+   "sport",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 4626,
+  "palabra": "desayuno",
+  "categorias": [
+   "event",
+   "feeding",
+   "core vocabulary-time",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 11238,
+  "palabra": "dibujo",
+  "categorias": [
+   "educational task",
+   "drawing",
+   "core vocabulary-education",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 6476,
+  "palabra": "diciembre",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2737,
+  "palabra": "dientes",
+  "categorias": [
+   "human anatomy",
+   "digestive system",
+   "odontology",
+   "core vocabulary-living being",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 4630,
+  "palabra": "dinero",
+  "categorias": [
+   "money",
+   "core vocabulary-knowledge",
+   "trade"
+  ]
+ },
+ {
+  "id": 2738,
+  "palabra": "dinosaurio",
+  "categorias": [
+   "dinosaur",
+   "core vocabulary-living being",
+   "extinct being"
+  ]
+ },
+ {
+  "id": 5985,
+  "palabra": "disfraz",
+  "categorias": [
+   "costume",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4637,
+  "palabra": "duro",
+  "categorias": [
+   "qualifying adjective",
+   "texture",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4621,
+  "palabra": "décimo de lotería",
+  "categorias": [
+   "gambling",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 8554,
+  "palabra": "embutidos",
+  "categorias": [
+   "cold meat",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 6488,
+  "palabra": "enero",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 11253,
+  "palabra": "ensaimada",
+  "categorias": [
+   "baking",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2377,
+  "palabra": "ensalada",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 8104,
+  "palabra": "ensaladilla",
+  "categorias": [
+   "traditional dish",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2379,
+  "palabra": "escalera",
+  "categorias": [
+   "architectural element",
+   "building facility",
+   "construction",
+   "core vocabulary-knowledge",
+   "core vocabulary-place",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2748,
+  "palabra": "espalda",
+  "categorias": [
+   "human anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6498,
+  "palabra": "febrero",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 13018,
+  "palabra": "felicidades",
+  "categorias": [
+   "expression",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 4649,
+  "palabra": "feria",
+  "categorias": [
+   "recreational facility",
+   "entertainment facility",
+   "core vocabulary-place",
+   "core vocabulary-leisure",
+   "popular event"
+  ]
+ },
+ {
+  "id": 27329,
+  "palabra": "fin de semana",
+  "categorias": [
+   "day",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 11264,
+  "palabra": "floreado",
+  "categorias": [
+   "qualifying adjective",
+   "pattern",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2397,
+  "palabra": "foca",
+  "categorias": [
+   "carnivorous",
+   "mammal",
+   "viviparous",
+   "marine animal",
+   "wild animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 4651,
+  "palabra": "formas",
+  "categorias": [
+   "shape",
+   "categorization",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 7107,
+  "palabra": "foto",
+  "categorias": [
+   "photography",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2399,
+  "palabra": "fregadero",
+  "categorias": [
+   "building facility",
+   "cookery",
+   "core vocabulary-place",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 4654,
+  "palabra": "fuego",
+  "categorias": [
+   "chemistry",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 5475,
+  "palabra": "fuera",
+  "categorias": [
+   "adverb of place",
+   "basic concepts",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 21878,
+  "palabra": "furgoneta",
+  "categorias": [
+   "land transport",
+   "transport services",
+   "core vocabulary-movement",
+   "core vocabulary-work",
+   "trade"
+  ]
+ },
+ {
+  "id": 3329,
+  "palabra": "gafas",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object",
+   "ophthalmology"
+  ]
+ },
+ {
+  "id": 2402,
+  "palabra": "galletas",
+  "categorias": [
+   "baking",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2405,
+  "palabra": "garbanzos",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2412,
+  "palabra": "gorro",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 27817,
+  "palabra": "guantes de cirujano",
+  "categorias": [
+   "medical equipment",
+   "covid-19",
+   "core vocabulary-knowledge",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 7182,
+  "palabra": "guisantes",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2417,
+  "palabra": "guitarra",
+  "categorias": [
+   "string instrument",
+   "fiestas del pilar",
+   "core vocabulary-knowledge",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 3200,
+  "palabra": "guión",
+  "categorias": [
+   "orthographic sign",
+   "mathematics",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2419,
+  "palabra": "hamburguesa",
+  "categorias": [
+   "ultra-processed food",
+   "core vocabulary-feeding",
+   "gastronomy"
+  ]
+ },
+ {
+  "id": 8600,
+  "palabra": "harina",
+  "categorias": [
+   "processed food",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3113,
+  "palabra": "hierba",
+  "categorias": [
+   "herbaceous plant",
+   "core vocabulary-living being",
+   "herbivorous"
+  ]
+ },
+ {
+  "id": 5077,
+  "palabra": "hoja",
+  "categorias": [
+   "plant anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2974,
+  "palabra": "huerto",
+  "categorias": [
+   "worksite",
+   "workplace",
+   "agriculture",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2427,
+  "palabra": "huevo",
+  "categorias": [
+   "egg product",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3118,
+  "palabra": "iglesia",
+  "categorias": [
+   "religious building",
+   "religious place",
+   "christianity",
+   "core vocabulary-place",
+   "core vocabulary-religion"
+  ]
+ },
+ {
+  "id": 4667,
+  "palabra": "igual",
+  "categorias": [
+   "qualifying adjective",
+   "basic concepts",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 5493,
+  "palabra": "invierno",
+  "categorias": [
+   "season",
+   "winter",
+   "core vocabulary-time",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 9203,
+  "palabra": "izquierda",
+  "categorias": [
+   "qualifying adjective",
+   "basic concepts",
+   "core vocabulary-communication",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2433,
+  "palabra": "jamón",
+  "categorias": [
+   "cold meat",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 4673,
+  "palabra": "joven",
+  "categorias": [
+   "teenager",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 3294,
+  "palabra": "judías",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3421,
+  "palabra": "juego de la Oca",
+  "categorias": [
+   "board game",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 9810,
+  "palabra": "juegos",
+  "categorias": [
+   "board game",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 6538,
+  "palabra": "julio",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 6539,
+  "palabra": "junio",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2445,
+  "palabra": "leche",
+  "categorias": [
+   "beverage",
+   "dairy product",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 30385,
+  "palabra": "lejos",
+  "categorias": [
+   "adverb of place",
+   "basic concepts",
+   "core vocabulary-communication",
+   "qualifying adjective"
+  ]
+ },
+ {
+  "id": 2944,
+  "palabra": "lengua",
+  "categorias": [
+   "human anatomy",
+   "senses",
+   "digestive system",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2448,
+  "palabra": "lentejas",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 34361,
+  "palabra": "letras",
+  "categorias": [
+   "letter",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 6551,
+  "palabra": "limonada",
+  "categorias": [
+   "beverage",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 4685,
+  "palabra": "liso",
+  "categorias": [
+   "qualifying adjective",
+   "texture",
+   "core vocabulary-communication",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 7776,
+  "palabra": "lunares",
+  "categorias": [
+   "pattern",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4936,
+  "palabra": "lámpara",
+  "categorias": [
+   "light fixture",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2455,
+  "palabra": "macarrones",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 6143,
+  "palabra": "madera",
+  "categorias": [
+   "vegetal origin material",
+   "carpentry",
+   "core vocabulary-object",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 5504,
+  "palabra": "mal",
+  "categorias": [
+   "adverb of manner",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 2459,
+  "palabra": "manta",
+  "categorias": [
+   "trousseau",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2461,
+  "palabra": "mantequilla",
+  "categorias": [
+   "dairy product",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2925,
+  "palabra": "mar",
+  "categorias": [
+   "sea and oceans",
+   "natural habitat",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2463,
+  "palabra": "maracas",
+  "categorias": [
+   "percussion instrument",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 3127,
+  "palabra": "margarita",
+  "categorias": [
+   "flower",
+   "herbaceous plant",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6558,
+  "palabra": "marzo",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 6559,
+  "palabra": "mayo",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2466,
+  "palabra": "medias",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 8163,
+  "palabra": "medicinas",
+  "categorias": [
+   "medicament",
+   "covid-19",
+   "core vocabulary-knowledge",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 4695,
+  "palabra": "merienda",
+  "categorias": [
+   "event",
+   "feeding",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 6148,
+  "palabra": "metal",
+  "categorias": [
+   "derived material",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 24177,
+  "palabra": "mezquita",
+  "categorias": [
+   "religious building",
+   "islamism",
+   "core vocabulary-place",
+   "core vocabulary-religion"
+  ]
+ },
+ {
+  "id": 2475,
+  "palabra": "mochila",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 11306,
+  "palabra": "monstruo",
+  "categorias": [
+   "tale character",
+   "halloween",
+   "costume",
+   "core vocabulary-living being",
+   "core vocabulary-time",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2909,
+  "palabra": "montaña",
+  "categorias": [
+   "landform",
+   "rural area",
+   "core vocabulary-knowledge",
+   "core vocabulary-place",
+   "outdoor activity"
+  ]
+ },
+ {
+  "id": 2479,
+  "palabra": "mosquito",
+  "categorias": [
+   "omnivorous",
+   "insect",
+   "oviparous",
+   "flying animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 24621,
+  "palabra": "mujer",
+  "categorias": [
+   "adult",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 11590,
+  "palabra": "muérdago",
+  "categorias": [
+   "flower",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 25269,
+  "palabra": "móvil",
+  "categorias": [
+   "electrical appliance",
+   "hardware",
+   "mass media",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 6569,
+  "palabra": "naranjada",
+  "categorias": [
+   "beverage",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2887,
+  "palabra": "nariz",
+  "categorias": [
+   "human anatomy",
+   "senses",
+   "respiratory system",
+   "covid-19",
+   "core vocabulary-living being",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 35049,
+  "palabra": "niebla",
+  "categorias": [
+   "atmospheric phenomena",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 11314,
+  "palabra": "ninguno",
+  "categorias": [
+   "indefinite adjective",
+   "core vocabulary-communication",
+   "indefinite pronoun",
+   "basic concepts"
+  ]
+ },
+ {
+  "id": 27509,
+  "palabra": "niña",
+  "categorias": [
+   "child",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 7176,
+  "palabra": "niño",
+  "categorias": [
+   "child",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 11595,
+  "palabra": "no tocar",
+  "categorias": [
+   "verb",
+   "senses",
+   "core vocabulary-communication",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6570,
+  "palabra": "noviembre",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 6571,
+  "palabra": "octubre",
+  "categorias": [
+   "month",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2876,
+  "palabra": "ojos",
+  "categorias": [
+   "human anatomy",
+   "senses",
+   "visual system",
+   "covid-19",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 7190,
+  "palabra": "ordenador",
+  "categorias": [
+   "electrical appliance",
+   "hardware",
+   "core vocabulary-object",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2871,
+  "palabra": "oreja",
+  "categorias": [
+   "human anatomy",
+   "senses",
+   "auditory system",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 6161,
+  "palabra": "oro",
+  "categorias": [
+   "mineral origin material",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 5531,
+  "palabra": "otoño",
+  "categorias": [
+   "season",
+   "autumn",
+   "core vocabulary-time",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 11322,
+  "palabra": "palo",
+  "categorias": [
+   "plant anatomy",
+   "vegetal origin material",
+   "carpentry",
+   "core vocabulary-living being",
+   "core vocabulary-object",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 5534,
+  "palabra": "palomitas",
+  "categorias": [
+   "ultra-processed food",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2494,
+  "palabra": "pan",
+  "categorias": [
+   "ultra-processed food",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2564,
+  "palabra": "pandereta",
+  "categorias": [
+   "percussion instrument",
+   "christmas",
+   "core vocabulary-knowledge",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2500,
+  "palabra": "paraguas",
+  "categorias": [
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2859,
+  "palabra": "parque",
+  "categorias": [
+   "playground",
+   "entertainment facility",
+   "core vocabulary-place",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 28479,
+  "palabra": "pato",
+  "categorias": [
+   "omnivorous",
+   "bird",
+   "oviparous",
+   "river animal",
+   "flying animal",
+   "hunting",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 2851,
+  "palabra": "pelo",
+  "categorias": [
+   "human anatomy",
+   "hairdresser",
+   "core vocabulary-living being",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 34320,
+  "palabra": "película",
+  "categorias": [
+   "cinema",
+   "core vocabulary-communication",
+   "show"
+  ]
+ },
+ {
+  "id": 2515,
+  "palabra": "pendientes",
+  "categorias": [
+   "jewelry",
+   "accessories",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 2845,
+  "palabra": "periódico",
+  "categorias": [
+   "publication",
+   "mass media",
+   "core vocabulary-object",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 3287,
+  "palabra": "petanca",
+  "categorias": [
+   "traditional game",
+   "core vocabulary-leisure"
+  ]
+ },
+ {
+  "id": 16851,
+  "palabra": "petardo",
+  "categorias": [
+   "popular festival",
+   "core vocabulary-time"
+  ]
+ },
+ {
+  "id": 2520,
+  "palabra": "pez",
+  "categorias": [
+   "carnivorous",
+   "herbivorous",
+   "omnivorous",
+   "fish-animal",
+   "oviparous",
+   "ovoviviparous",
+   "aquatic animal",
+   "river animal",
+   "marine animal",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2521,
+  "palabra": "piano",
+  "categorias": [
+   "string instrument",
+   "keyboard instrument",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 25327,
+  "palabra": "pie",
+  "categorias": [
+   "human anatomy",
+   "locomotor system",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2840,
+  "palabra": "piel",
+  "categorias": [
+   "human anatomy",
+   "integumentary system",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 8666,
+  "palabra": "pierna",
+  "categorias": [
+   "human anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 2527,
+  "palabra": "pizza",
+  "categorias": [
+   "traditional dish",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 3143,
+  "palabra": "planta",
+  "categorias": [
+   "plant anatomy",
+   "core vocabulary-living being",
+   "gardening"
+  ]
+ },
+ {
+  "id": 6183,
+  "palabra": "plata",
+  "categorias": [
+   "mineral origin material",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 16857,
+  "palabra": "plato",
+  "categorias": [
+   "crockery",
+   "cookery",
+   "core vocabulary-object",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 10288,
+  "palabra": "plástico",
+  "categorias": [
+   "derived material",
+   "core vocabulary-object"
+  ]
+ },
+ {
+  "id": 4952,
+  "palabra": "pollo asado",
+  "categorias": [
+   "meat",
+   "core vocabulary-feeding",
+   "gastronomy"
+  ]
+ },
+ {
+  "id": 7215,
+  "palabra": "postal",
+  "categorias": [
+   "mass media",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 7216,
+  "palabra": "postre",
+  "categorias": [
+   "dessert",
+   "categorization",
+   "core vocabulary-feeding",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 5553,
+  "palabra": "primavera",
+  "categorias": [
+   "season",
+   "spring",
+   "core vocabulary-time",
+   "core vocabulary-miscellaneous"
+  ]
+ },
+ {
+  "id": 2823,
+  "palabra": "pueblo",
+  "categorias": [
+   "rural area",
+   "core vocabulary-place"
+  ]
+ },
+ {
+  "id": 6194,
+  "palabra": "puente",
+  "categorias": [
+   "infrastructure",
+   "core vocabulary-place"
+  ]
+ },
+ {
+  "id": 3244,
+  "palabra": "puerta",
+  "categorias": [
+   "building facility",
+   "architectural element",
+   "construction",
+   "residential building",
+   "core vocabulary-work"
+  ]
+ },
+ {
+  "id": 6195,
+  "palabra": "pulsador",
+  "categorias": [
+   "hardware",
+   "communication aid",
+   "core vocabulary-knowledge",
+   "core vocabulary-communication"
+  ]
+ },
+ {
+  "id": 11352,
+  "palabra": "punto de lectura",
+  "categorias": [
+   "literature",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 2539,
+  "palabra": "puré",
+  "categorias": [
+   "gastronomy",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 2541,
+  "palabra": "queso",
+  "categorias": [
+   "dairy product",
+   "processed food",
+   "core vocabulary-feeding"
+  ]
+ },
+ {
+  "id": 22799,
+  "palabra": "rampa",
+  "categorias": [
+   "building facility",
+   "architectural element",
+   "core vocabulary-place",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 34545,
+  "palabra": "rayo",
+  "categorias": [
+   "atmospheric phenomena",
+   "core vocabulary-knowledge"
+  ]
+ },
+ {
+  "id": 3148,
+  "palabra": "raíz",
+  "categorias": [
+   "plant anatomy",
+   "core vocabulary-living being"
+  ]
+ },
+ {
+  "id": 33064,
+  "palabra": "recreo",
+  "categorias": [
+   "educational space",
+   "core vocabulary-education",
+   "place",
+   "facility"
+  ]
+ }
+]
