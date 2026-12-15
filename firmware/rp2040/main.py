@@ -11,7 +11,7 @@
 #   M <izq> <der>    -> mover las ruedas, velocidad -100..100 (se detiene solo
 #                       si no recibe otra orden en 1 segundo)
 #   S                -> detener todo
-#   V <grados>       -> mover el servo, 0..180
+#   V <grados> [vel] -> mover la cabeza, de 40 a 140 grados, suave (vel en °/s)
 #   T A | T B [vel]  -> probar un motor: 1 s adelante, 1 s atrás (vel por defecto 50)
 #   I                -> leer el MPU6050 (aceleración en g e inclinación)
 #   HELP             -> lista de órdenes
@@ -55,15 +55,29 @@ UART_BAUD = 115200
 # ----------------------------------------------------------------------
 # Bailes de cada emoción: lista de (izquierda, derecha, milisegundos)
 # ----------------------------------------------------------------------
+# Cada paso: (rueda izquierda, rueda derecha, ms[, cabeza en grados[, velocidad de la cabeza °/s]])
 DANCES = {
-    "happy":     [(45, -45, 180), (-45, 45, 180)] * 3,
-    "sad":       [(-35, -35, 1000)],
-    "angry":     [(60, 60, 250), (0, 0, 100), (-60, -60, 250), (0, 0, 100)] * 2,
-    "bored":     [(35, -35, 350), (0, 0, 500), (-35, 35, 350)],
-    "relaxed":   [(35, -35, 1200)],
-    "surprised": [(-60, -60, 300), (0, 0, 150), (35, 35, 200)],
-    "neutral":   [],
+    # mira hacia el lado al que gira, rápido, como diciendo "¡sí!"
+    "happy":     [(45, -45, 180, 60), (-45, 45, 180, 120)] * 3,
+    # retrocede despacio y gira la cabeza lento hacia un lado
+    "sad":       [(-35, -35, 1000, 65, 40), (0, 0, 600, 65)],
+    # "no" rápido mientras sacude adelante y atrás
+    "angry":     [(60, 60, 250, 65, 300), (0, 0, 100, 115, 300),
+                  (-60, -60, 250, 65, 300), (0, 0, 100, 115, 300)] * 2,
+    # mira a un lado, se queda un rato, y mira al otro
+    "bored":     [(35, -35, 350, 60, 80), (0, 0, 500, 60), (-35, 35, 350, 120, 80)],
+    # gira lento con la cabeza acompañando
+    "relaxed":   [(35, -35, 1200, 115, 50)],
+    # salto atrás con la cabeza girando de golpe, y vuelve
+    "surprised": [(-60, -60, 300, 130, 300), (0, 0, 150, 130), (35, 35, 200, 90, 150)],
+    "neutral":   [(0, 0, 10, 90, 80)],
 }
+
+HEAD_CENTER = 90      # grados
+HEAD_MIN = 40         # límites de giro de la cabeza (probados en el robot)
+HEAD_MAX = 140
+HEAD_SPEED = 200      # °/s por defecto: se mueve suave, nunca de golpe
+HEAD_SLOW = 60        # °/s para volver al centro al terminar
 
 COLORS = {
     "happy": (255, 180, 0),
@@ -171,6 +185,12 @@ class Robot:
         self.imu = IMU(SoftI2C(sda=Pin(PIN_SDA), scl=Pin(PIN_SCL), freq=400000))
         self.led = Led(PIN_LED)
         self.steps = []          # pasos pendientes del baile
+        # Cabeza: posición actual y objetivo; update() la acerca de a poco
+        self.head = float(HEAD_CENTER)
+        self.head_target = float(HEAD_CENTER)
+        self.head_speed = HEAD_SLOW
+        self.head_last = time.ticks_ms()
+        self.servo.set(HEAD_CENTER)
         self.step_end = 0
         self.manual_until = 0    # vigilancia de la orden "M"
         self.tipped = False
@@ -196,6 +216,24 @@ class Robot:
         self.steps = []
         self.manual_until = 0
         self.drive(0, 0)
+
+    def look(self, angle, speed=HEAD_SPEED):
+        """Pide a la cabeza ir a 'angle' a 'speed' °/s, dentro de los límites."""
+        self.head_target = float(max(HEAD_MIN, min(HEAD_MAX, int(angle))))
+        self.head_speed = max(10, int(speed))
+        return int(self.head_target)
+
+    def _mover_cabeza(self, now):
+        dt = time.ticks_diff(now, self.head_last)
+        self.head_last = now
+        falta = self.head_target - self.head
+        if falta == 0 or dt <= 0:
+            return
+        paso = self.head_speed * dt / 1000
+        self.head = self.head_target if abs(falta) <= paso else self.head + (paso if falta > 0 else -paso)
+        angulo = int(round(self.head))
+        if angulo != self.servo.angle:
+            self.servo.set(angulo)
 
     def emotion(self, name):
         if name not in DANCES:
@@ -231,12 +269,18 @@ class Robot:
             self.drive(0, 0)           # no llegaron más órdenes: frenar
 
         if self.steps and time.ticks_diff(now, self.step_end) >= 0:
-            left, right, ms = self.steps.pop(0)
+            paso = self.steps.pop(0)
+            left, right, ms = paso[0], paso[1], paso[2]
+            if len(paso) > 3:
+                self.look(paso[3], paso[4] if len(paso) > 4 else HEAD_SPEED)
             self.drive(left, right)
-            self.step_end = time.ticks_add(now, ms)
+            self.step_end = time.ticks_add(time.ticks_ms(), ms)
         elif not self.steps and self.step_end and time.ticks_diff(now, self.step_end) >= 0:
             self.step_end = 0
             self.drive(0, 0)           # terminó el baile
+            self.look(HEAD_CENTER, HEAD_SLOW)
+
+        self._mover_cabeza(time.ticks_ms())
 
         if self.imu.ok and time.ticks_diff(now, self.next_imu) >= 0:
             self.next_imu = time.ticks_add(now, 100)
@@ -268,9 +312,9 @@ class Robot:
             if cmd == "M" and len(parts) == 3:
                 self.manual(int(parts[1]), int(parts[2]))
                 return "OK M"
-            if cmd == "V" and len(parts) == 2:
-                self.servo.set(int(parts[1]))
-                return "OK V %d" % self.servo.angle
+            if cmd == "V" and len(parts) in (2, 3):
+                vel = int(parts[2]) if len(parts) == 3 else HEAD_SPEED
+                return "OK V %d" % self.look(int(parts[1]), vel)
             if cmd == "T" and len(parts) in (2, 3) and parts[1].upper() in ("A", "B"):
                 speed = int(parts[2]) if len(parts) == 3 else 50
                 self.test_motor(parts[1].upper(), speed)
