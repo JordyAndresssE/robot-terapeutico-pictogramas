@@ -11,7 +11,7 @@
 #   M <izq> <der>    -> mover las ruedas, velocidad -100..100 (se detiene solo
 #                       si no recibe otra orden en 1 segundo)
 #   S                -> detener todo
-#   V <grados> [vel] -> mover la cabeza, de 40 a 140 grados, suave (vel en °/s)
+#   V <grados> [vel] -> mover la cabeza, de 70 a 110 grados, suave (vel en °/s)
 #   T A | T B [vel]  -> probar un motor: 1 s adelante, 1 s atrás (vel por defecto 50)
 #   I                -> leer el MPU6050 (aceleración en g e inclinación)
 #   HELP             -> lista de órdenes
@@ -74,8 +74,9 @@ DANCES = {
 }
 
 HEAD_CENTER = 90      # grados
-HEAD_MIN = 40         # límites de giro de la cabeza (probados en el robot)
-HEAD_MAX = 140
+HEAD_MIN = 70         # límites de giro: con 40-140 el servo se sobrecalentaba
+HEAD_MAX = 110
+HEAD_RELEASE_MS = 500 # quieta este tiempo, el servo deja de hacer fuerza (0 = sostener siempre)
 HEAD_SPEED = 200      # °/s por defecto: se mueve suave, nunca de golpe
 HEAD_SLOW = 60        # °/s para volver al centro al terminar
 
@@ -137,6 +138,11 @@ class Servo:
         self.pwm.duty_u16(pulse_us * 65535 // 20000)
         self.angle = angle
 
+    def release(self):
+        """Sin pulsos: el servo deja de hacer fuerza y se enfría."""
+        self.pwm.duty_u16(0)
+        self.angle = None
+
 
 class IMU:
     """MPU6050 mínimo: solo acelerómetro, para saber si el robot se volcó."""
@@ -190,6 +196,7 @@ class Robot:
         self.head_target = float(HEAD_CENTER)
         self.head_speed = HEAD_SLOW
         self.head_last = time.ticks_ms()
+        self.head_moved = self.head_last   # último momento en que se movió
         self.servo.set(HEAD_CENTER)
         self.step_end = 0
         self.manual_until = 0    # vigilancia de la orden "M"
@@ -227,7 +234,13 @@ class Robot:
         dt = time.ticks_diff(now, self.head_last)
         self.head_last = now
         falta = self.head_target - self.head
-        if falta == 0 or dt <= 0:
+        if falta == 0:
+            if (HEAD_RELEASE_MS and self.servo.angle is not None
+                    and time.ticks_diff(now, self.head_moved) >= HEAD_RELEASE_MS):
+                self.servo.release()
+            return
+        self.head_moved = now
+        if dt <= 0:
             return
         paso = self.head_speed * dt / 1000
         self.head = self.head_target if abs(falta) <= paso else self.head + (paso if falta > 0 else -paso)
