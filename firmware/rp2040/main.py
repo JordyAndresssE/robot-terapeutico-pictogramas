@@ -11,7 +11,7 @@
 #   M <izq> <der>    -> mover las ruedas, velocidad -100..100 (se detiene solo
 #                       si no recibe otra orden en 1 segundo)
 #   S                -> detener todo
-#   V <grados> [vel] -> mover la cabeza, de 70 a 110 grados, suave (vel en °/s)
+#   V <grados> [vel] -> mover la cabeza, entre HEAD_MIN y HEAD_MAX, suave (vel en °/s)
 #   T A | T B [vel]  -> probar un motor: 1 s adelante, 1 s atrás (vel por defecto 50)
 #   I                -> leer el MPU6050 (aceleración en g e inclinación)
 #   HELP             -> lista de órdenes
@@ -55,27 +55,34 @@ UART_BAUD = 115200
 # ----------------------------------------------------------------------
 # Bailes de cada emoción: lista de (izquierda, derecha, milisegundos)
 # ----------------------------------------------------------------------
-# Cada paso: (rueda izquierda, rueda derecha, ms[, cabeza en grados[, velocidad de la cabeza °/s]])
+# Alturas de la cabeza, en grados del servo (número más alto = más ARRIBA)
+HEAD_MIN = 40
+HEAD_CENTER = 160     # mirando al frente: ahí descansa
+HEAD_MAX = 168        # el máximo real es 171; se deja margen para no empujar el tope
+
+# Ruedas: (izquierda, derecha, milisegundos)
 DANCES = {
-    # mira hacia el lado al que gira, rápido, como diciendo "¡sí!"
-    "happy":     [(45, -45, 180, 60), (-45, 45, 180, 120)] * 3,
-    # retrocede despacio y gira la cabeza lento hacia un lado
-    "sad":       [(-35, -35, 1000, 65, 40), (0, 0, 600, 65)],
-    # "no" rápido mientras sacude adelante y atrás
-    "angry":     [(60, 60, 250, 65, 300), (0, 0, 100, 115, 300),
-                  (-60, -60, 250, 65, 300), (0, 0, 100, 115, 300)] * 2,
-    # mira a un lado, se queda un rato, y mira al otro
-    "bored":     [(35, -35, 350, 60, 80), (0, 0, 500, 60), (-35, 35, 350, 120, 80)],
-    # gira lento con la cabeza acompañando
-    "relaxed":   [(35, -35, 1200, 115, 50)],
-    # salto atrás con la cabeza girando de golpe, y vuelve
-    "surprised": [(-60, -60, 300, 130, 300), (0, 0, 150, 130), (35, 35, 200, 90, 150)],
-    "neutral":   [(0, 0, 10, 90, 80)],
+    "happy":     [(45, -45, 180), (-45, 45, 180)] * 3,
+    "sad":       [(-35, -35, 1000)],
+    "angry":     [(60, 60, 250), (0, 0, 100), (-60, -60, 250), (0, 0, 100)] * 2,
+    "bored":     [(35, -35, 350), (0, 0, 500), (-35, 35, 350)],
+    "relaxed":   [(35, -35, 1200)],
+    "surprised": [(-60, -60, 300), (0, 0, 150), (35, 35, 200)],
+    "neutral":   [],
 }
 
-HEAD_CENTER = 90      # grados
-HEAD_MIN = 70         # límites de giro: con 40-140 el servo se sobrecalentaba
-HEAD_MAX = 110
+# Cabeza, al mismo tiempo que las ruedas pero a su propio ritmo:
+# (altura, velocidad en °/s, milisegundos que se queda ahí)
+HEAD_MOVES = {
+    "happy":     [(40, 160, 150), (168, 160, 150)] * 3 + [(160, 40, 0)],   # dice que sí
+    "sad":       [(40, 40, 1500), (160, 50, 0)],                           # baja lento y vuelve
+    "angry":     [(100, 250, 80), (160, 250, 80)] * 4,                     # cabezazos
+    "bored":     [(130, 40, 500), (100, 40, 500), (70, 40, 1000), (160, 100, 0)],  # se duerme
+    "relaxed":   [(110, 36, 300), (160, 36, 300)] * 2,                     # respira tranquilo
+    "surprised": [(110, 125, 150), (168, 330, 1300), (160, 50, 0)],        # sube de golpe
+    "neutral":   [(160, 60, 0)],
+}
+
 HEAD_RELEASE_MS = 500 # quieta este tiempo, el servo deja de hacer fuerza (0 = sostener siempre)
 HEAD_SPEED = 200      # °/s por defecto: se mueve suave, nunca de golpe
 HEAD_SLOW = 60        # °/s para volver al centro al terminar
@@ -197,6 +204,8 @@ class Robot:
         self.head_speed = HEAD_SLOW
         self.head_last = time.ticks_ms()
         self.head_moved = self.head_last   # último momento en que se movió
+        self.head_moves = []     # movimientos de cabeza pendientes
+        self.head_wait = 0       # pausa al llegar a la altura actual
         self.servo.set(HEAD_CENTER)
         self.step_end = 0
         self.manual_until = 0    # vigilancia de la orden "M"
@@ -215,13 +224,19 @@ class Robot:
                 motor.set(KICK_SPEED if target > 0 else -KICK_SPEED)
                 kick = True
         if kick:
-            time.sleep_ms(KICK_MS)
+            fin = time.ticks_add(time.ticks_ms(), KICK_MS)
+            while time.ticks_diff(fin, time.ticks_ms()) > 0:
+                self._mover_cabeza(time.ticks_ms())   # la cabeza no se frena
+                time.sleep_ms(5)
         self.left.set(left)
         self.right.set(right)
 
     def stop(self):
         self.steps = []
         self.manual_until = 0
+        self.head_moves = []
+        self.head_wait = 0
+        self.look(self.head)     # se queda donde está
         self.drive(0, 0)
 
     def look(self, angle, speed=HEAD_SPEED):
@@ -234,9 +249,14 @@ class Robot:
         dt = time.ticks_diff(now, self.head_last)
         self.head_last = now
         falta = self.head_target - self.head
+        if falta == 0 and self.head_moves:
+            if time.ticks_diff(now, self.head_moved) >= self.head_wait:
+                altura, vel, self.head_wait = self.head_moves.pop(0)
+                self.look(altura, vel)
+            return
         if falta == 0:
             if (HEAD_RELEASE_MS and self.servo.angle is not None
-                    and time.ticks_diff(now, self.head_moved) >= HEAD_RELEASE_MS):
+                    and time.ticks_diff(now, self.head_moved) >= max(HEAD_RELEASE_MS, self.head_wait)):
                 self.servo.release()
             return
         self.head_moved = now
@@ -254,6 +274,7 @@ class Robot:
         self.stop()
         self.led.set(COLORS[name])
         self.steps = list(DANCES[name])
+        self.head_moves = list(HEAD_MOVES[name])
         self.step_end = 0
         return True
 
@@ -282,16 +303,12 @@ class Robot:
             self.drive(0, 0)           # no llegaron más órdenes: frenar
 
         if self.steps and time.ticks_diff(now, self.step_end) >= 0:
-            paso = self.steps.pop(0)
-            left, right, ms = paso[0], paso[1], paso[2]
-            if len(paso) > 3:
-                self.look(paso[3], paso[4] if len(paso) > 4 else HEAD_SPEED)
+            left, right, ms = self.steps.pop(0)
             self.drive(left, right)
             self.step_end = time.ticks_add(time.ticks_ms(), ms)
         elif not self.steps and self.step_end and time.ticks_diff(now, self.step_end) >= 0:
             self.step_end = 0
             self.drive(0, 0)           # terminó el baile
-            self.look(HEAD_CENTER, HEAD_SLOW)
 
         self._mover_cabeza(time.ticks_ms())
 
@@ -318,6 +335,7 @@ class Robot:
                 return "OK RobotUPS"
             if cmd == "S":
                 self.stop()
+                self.look(HEAD_CENTER, HEAD_SLOW)
                 return "OK S"
             if cmd == "E" and len(parts) == 2:
                 name = parts[1].lower()
@@ -327,6 +345,8 @@ class Robot:
                 return "OK M"
             if cmd == "V" and len(parts) in (2, 3):
                 vel = int(parts[2]) if len(parts) == 3 else HEAD_SPEED
+                self.head_moves = []
+                self.head_wait = 0
                 return "OK V %d" % self.look(int(parts[1]), vel)
             if cmd == "T" and len(parts) in (2, 3) and parts[1].upper() in ("A", "B"):
                 speed = int(parts[2]) if len(parts) == 3 else 50

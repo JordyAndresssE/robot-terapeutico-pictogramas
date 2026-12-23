@@ -102,3 +102,6 @@ experimentos/clip_webcam/arasaac/indice_textos.npz
 # Modelos CLIP (grandes; se copian a mano a la Raspberry)
 experimentos/clip_webcam/modelos/
 models/clip/
+
+# Alturas de prueba de la cabeza
+firmware/rp2040/calibracion_cabeza.json
